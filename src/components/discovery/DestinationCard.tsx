@@ -1,7 +1,17 @@
 import Link from "next/link";
 import type { Destination } from "@/types/content";
-import { ScenePlaceholder } from "@/components/ui/ScenePlaceholder";
-export function DestinationCard({ destination }: { destination: Destination }) {
-  return <article className="card destination-card"><Link className="card-link" href={`/destinations/nepal/${destination.slug}`}><ScenePlaceholder scene={destination.scene} label={destination.title} className="card-art" /><div className="card-body"><p className="eyebrow">Nepal</p><h3>{destination.title}<span className="card-arrow" aria-hidden="true">↗</span></h3><p className="muted">{destination.subtitle}</p><span className="destination-caption">Original illustration</span></div></Link></article>;
-}
+import { destinationMedia, homepageMedia } from "@/data/homepage-media";
+import { TravelPhoto } from "@/components/ui/TravelPhoto";
+import styles from "./Discovery.module.css";
 
+export function DestinationCard({ destination }: { destination: Destination }) {
+  return <article className={styles.card}>
+    <Link href={`/destinations/nepal/${destination.slug}`} prefetch={false}>
+      <TravelPhoto media={destinationMedia[destination.slug] || homepageMedia.nepal} ratio="destination" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1279px) 48vw, 584px" decorative />
+      <div className={styles.cardBody}>
+        <h3>{destination.title}<span className={styles.arrow} aria-hidden="true">→</span></h3>
+        <p>{destination.subtitle}</p>
+      </div>
+    </Link>
+  </article>;
+}

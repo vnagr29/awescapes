@@ -1,16 +1,41 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { destinations, experiences, faqs } from "@/data/content";
-import { PageIntro } from "@/components/ui/PageIntro";
-import { ScenePlaceholder } from "@/components/ui/ScenePlaceholder";
+import { destinations, experiences, faqs, guides } from "@/data/content";
+import { destinationMedia, homepageMedia } from "@/data/homepage-media";
 import { ExperienceCard } from "@/components/discovery/ExperienceCard";
+import { DestinationCard } from "@/components/discovery/DestinationCard";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
-import { InquiryCTA } from "@/components/home/InquiryCTA";
+import { ConceptNotice, TravelMasthead, PlanningInvitation } from "@/components/discovery/TravelPageElements";
+import styles from "@/components/discovery/Discovery.module.css";
 import { pageMetadata } from "@/lib/seo";
+
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() { return destinations.map(item => ({ slug:item.slug })); }
-export async function generateMetadata({ params }: Props) { const { slug } = await params; const item = destinations.find(item => item.slug === slug); return item ? pageMetadata(item.title, item.description, `/destinations/nepal/${slug}`) : {}; }
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const item = destinations.find(item => item.slug === slug);
+  return item ? pageMetadata(`Explore ${item.title}, Nepal`, item.description, `/destinations/nepal/${slug}`) : {};
+}
 export default async function DestinationPage({ params }: Props) {
-  const { slug } = await params; const item = destinations.find(item => item.slug === slug); if (!item) notFound();
-  return <><PageIntro eyebrow="Nepal through places" title={item.title} description={item.subtitle} breadcrumbs={[{ label:"Destinations", href:"/destinations" }, { label:"Nepal", href:"/destinations/nepal" }, { label:item.title }]} /><div className="container"><ScenePlaceholder scene={item.scene} label={item.title} className="detail-art" /><div className="prose"><h2>A first look</h2><p>{item.description}</p><h2>What might draw you here</h2><ul>{item.interests.map(interest => <li key={interest}>{interest}</li>)}</ul><h2>Shape your time here</h2><p>{item.planning}</p><h3>Getting there and staying</h3><p>Travel time, access, accommodation styles, and facilities are details to be confirmed for the chosen itinerary.</p><h3>When to go</h3><p>Review current seasonal conditions and activity suitability before confirming dates.</p><p className="sample-note">Original sample destination content. Operational information has not yet been verified.</p></div></div><section className="container section"><p className="eyebrow">A possible next chapter</p><h2>Experience ideas in {item.title}</h2><div className="cards experience-grid">{experiences.filter(experience => experience.destination === slug).map(experience => <ExperienceCard key={experience.slug} experience={experience} />)}</div></section><section className="container"><h2>Before you go</h2><FAQAccordion items={faqs.slice(0,3)} /></section><InquiryCTA /></>;
+  const { slug } = await params;
+  const item = destinations.find(item => item.slug === slug);
+  if (!item) notFound();
+  const planHref = `/plan-your-trip?experience=${encodeURIComponent(item.title)}`;
+  return <div className={styles.page}><div className={styles.wrap}>
+    <TravelMasthead title={item.title} description={item.subtitle + ". " + item.description} media={destinationMedia[item.slug] || homepageMedia.nepal} breadcrumbs={[{label:"Destinations",href:"/destinations"},{label:"Nepal",href:"/destinations/nepal"},{label:item.title}]} actions={[{href:"#experiences",label:"Explore journey ideas"},{href:planHref,label:"Plan your visit",secondary:true}]} />
+    <ConceptNotice />
+    <div className={styles.detailLayout}>
+      <div className={styles.article}>
+        <nav className={styles.contents} aria-label="Destination sections"><a href="#overview">Overview</a><a href="#planning">Planning</a><a href="#experiences">Journey ideas</a><a href="#questions">FAQs</a></nav>
+        <section id="overview"><h2>What might draw you here</h2><ul>{item.interests.map(interest=><li key={interest}>{interest}</li>)}</ul></section>
+        <section id="planning"><h2>Shape your time in {item.title}</h2><p>{item.planning}</p><h3>Getting there and staying</h3><p>Travel time, access, accommodation styles and facilities need confirmation for the chosen itinerary.</p><h3>When to go</h3><p>Review current seasonal conditions and activity suitability before confirming dates.</p><ul>{guides.map(guide=><li key={guide.slug}><Link className={styles.textLink} href={`/guides/${guide.slug}`}>{guide.title}</Link></li>)}</ul></section>
+        <section id="questions"><h2>Before you go</h2><FAQAccordion items={faqs.slice(0,3)} /></section>
+      </div>
+      <aside className={styles.side}><h2>Plan your visit.</h2><p>Share your travel interests and preferred pace.</p><Link href={planHref} className={styles.primary}>Plan your visit</Link><p className={styles.small}>Preview only; no booking or team notification.</p></aside>
+    </div>
+    <section className={styles.section} id="experiences"><h2>Experience ideas in {item.title}</h2><div className={styles.grid}>{experiences.filter(experience=>experience.destination===slug).map(experience=><ExperienceCard key={experience.slug} experience={experience} />)}</div></section>
+    <section className={styles.section}><div className={styles.headingRow}><h2>More places in Nepal</h2><Link className={styles.textLink} href="/destinations/nepal">All destinations →</Link></div><div className={styles.grid}>{destinations.filter(destination=>destination.slug!==slug).slice(0,2).map(destination=><DestinationCard key={destination.slug} destination={destination} />)}</div></section>
+    <PlanningInvitation href={planHref} label="Plan your visit" />
+  </div></div>;
 }

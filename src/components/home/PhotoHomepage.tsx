@@ -1,26 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { categories, destinations, experiences, guides } from "@/data/content";
-import { homepageMedia, type TravelMedia } from "@/data/homepage-media";
+import { homepageMedia, experienceMedia, destinationMedia, type TravelMedia } from "@/data/homepage-media";
 import { TravelPhoto } from "@/components/ui/TravelPhoto";
 import styles from "@/app/home.module.css";
 
 const media = homepageMedia;
 const twoColumnSizes = "(max-width: 767px) calc(100vw - 32px), (max-width: 1279px) 48vw, 584px";
 const threeColumnSizes = "(max-width: 479px) calc(100vw - 32px), (max-width: 767px) 46vw, (max-width: 1279px) 30vw, 384px";
-const experiencePhotos: Record<string, TravelMedia> = {
-  "annapurna-trail-days": media.trail,
-  "kathmandu-at-your-pace": media.courtyard,
-  "pokhara-slow-mornings": media.lake,
-  "chitwan-nature-pause": media.wildlife,
-};
-const destinationPhotos: Record<string, TravelMedia> = {
-  "kathmandu-valley": media.stupa,
-  pokhara: media.lake,
-  "annapurna-region": media.ridge,
-  chitwan: media.wildlife,
-};
-
 function Arrow() { return <span className={styles.arrow} aria-hidden="true">→</span>; }
 function SectionHeading({ title, href, link }: { title: string; href?: string; link?: string }) {
   return <div className={styles.sectionHeading}><h2>{title}</h2>{href && link && <Link className={styles.textLink} href={href}>{link}<Arrow /></Link>}</div>;
@@ -78,7 +65,7 @@ export function PhotoHomepage() {
           <SectionHeading title="Find your next escape" href="/experiences" link="All experiences" />
           <div className={styles.twoColumn}>
             {featured.map(experience => (
-              <PhotoCard key={experience.slug} title={experience.title} href={`/experiences/${experience.slug}`} photo={experiencePhotos[experience.slug]}>
+              <PhotoCard key={experience.slug} title={experience.title} href={`/experiences/${experience.slug}`} photo={experienceMedia[experience.slug]}>
                 <p className={styles.meta}>{experience.duration} <span>·</span> {experience.category}</p>
                 <p>{experience.description}</p>
                 <p className={styles.suitability}>{experience.suitability}</p>
@@ -91,7 +78,7 @@ export function PhotoHomepage() {
           <SectionHeading title="Places to discover" href="/destinations/nepal" link="Explore Nepal" />
           <div className={styles.threeColumn}>
             {destinations.slice(0, 3).map(destination => (
-              <PhotoCard key={destination.slug} title={destination.title} href={`/destinations/nepal/${destination.slug}`} photo={destinationPhotos[destination.slug]} style="destination" sizes={threeColumnSizes}>
+              <PhotoCard key={destination.slug} title={destination.title} href={`/destinations/nepal/${destination.slug}`} photo={destinationMedia[destination.slug]} style="destination" sizes={threeColumnSizes}>
                 <p>{destination.subtitle}</p>
               </PhotoCard>
             ))}
@@ -103,7 +90,7 @@ export function PhotoHomepage() {
           <div className={styles.editorialCopy}>
             <h2 id="editorial-title">Travel that brings you closer.</h2>
             <p>Meaningful journeys begin with curiosity. Make time for local life, conversations and the moments in between.</p>
-            <Link className={styles.textLink} href="/stories#a-journey-around-a-table">Read our stories<Arrow /></Link>
+            <Link className={styles.textLink} href="/stories/a-journey-around-a-table">Read our stories<Arrow /></Link>
             <Link className={styles.textLink} href="/about">Our approach<Arrow /></Link>
           </div>
         </section>
@@ -112,7 +99,7 @@ export function PhotoHomepage() {
           <SectionHeading title="Plan with confidence" href="/guides" link="All travel guides" />
           <div className={styles.guideGrid}>
             {guides.map(guide => <article key={guide.slug} className={styles.guideCard}>
-              <Link href={`/guides#${guide.slug}`} className={styles.guideLink}>
+              <Link href={`/guides/${guide.slug}`} className={styles.guideLink}>
                 <h3>{guide.title}<Arrow /></h3><p>{guide.description}</p>
               </Link>
             </article>)}
@@ -125,7 +112,7 @@ export function PhotoHomepage() {
           <h2 id="closing-title">Your next escape starts here.</h2>
           <p>Tell us where you want to go and how you want to travel.</p>
           <Link href="/plan-your-trip" className={styles.primary}>Plan your trip</Link>
-          <p className={styles.closingNote}>The planning form currently saves test enquiries locally only.</p>
+          <p className={styles.closingNote}>Enquiry submission is available only during local testing.</p>
         </div>
       </section>
     </div>

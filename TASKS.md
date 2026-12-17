@@ -120,3 +120,14 @@ Use the existing package scripts: `npm run typecheck`, `npm run build`, and `npm
 - [ ] Review actual desktop/mobile screenshots, keyboard navigation, real devices, accessibility and performance before merge/launch (browser runtime unavailable in this workspace).
 - [ ] Replace generated concepts with approved photography and the provisional wordmark with approved assets; verify trip inventory and business copy.
 - [ ] Complete trip listing/details and verified outbound offerings, real enquiry delivery, hosting configuration, and owner launch approval.
+
+## Complete design staging — 2026-12-17
+
+- [x] Update Next.js from 16.4.0 to 16.5.3; production dependency audit reports zero known vulnerabilities; clean production build.
+- [x] Apply consistent photo-led templates to experience index and all four experience pages, destination index and Nepal hub/four destination pages, outbound, guide/story indexes and five standalone articles, About, Contact, FAQs, responsible travel, review placeholder and planning form.
+- [x] Review rendered desktop and mobile screenshots; browser checks at 390 and 1440px across all 26 HTML pages, plus core routes at 320, 375, 768 and 1024px. No overflow or broken images; tested local anchor links, mobile keyboard navigation, itinerary disclosures and inquiry prefill.
+- [x] Automated axe WCAG 2.x A/AA checks on ten representative mobile pages: no violations reported. This is not a full accessibility audit.
+- [x] Local smoke tests for 26 HTML pages, preview noindex/sitemap guards, unknown-slug 404s and test inquiry validation/storage/retries; hosted-mode form is disabled and API returns 503.
+- [x] Owner approved separate temporary Hostinger staging and requested enquiries remain local; provision new staging domain without touching existing sites.
+- [ ] Verify the staged website after remote build and document verified release.
+- [ ] Before launch: obtain real assets and inventory, verified business details, production inquiry service, legal/policy approval, device/screen-reader and field performance review, final domain and approval.

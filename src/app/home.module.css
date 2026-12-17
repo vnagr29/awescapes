@@ -43,8 +43,8 @@
 .textLink { display: inline-flex; align-items: center; gap: 8px; color: #b52044; text-decoration: underline; text-underline-offset: 4px; font-weight: 600; min-height: 44px; font-size: 15px; }
 .textLink:hover { color: #941b38; }
 .editorial { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px; padding-block: 48px; border-block: 1px solid #dedfd4; }
-.editorial > div:first-child { border-radius: 12px; max-height: 480px; }
-.editorialCopy h2 { margin-bottom: 24px; max-width: 13ch; }
+.editorial > div:first-child { border-radius: 12px; width: min(100%, 384px); justify-self: center; }
+.editorialCopy h2 { margin-bottom: 24px; max-width: 18ch; }
 .editorialCopy p { font-size: 20px; line-height: 1.6; margin-bottom: 16px; max-width: 42ch; }
 .editorialCopy .textLink { margin-right: 24px; }
 .guideGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -84,6 +84,7 @@
   .categoryNav a:nth-child(2) { border-right: 0; }
   .categoryNav a:nth-child(-n+2) { border-bottom: 1px solid #dedfd4; }
   .editorial { padding-block: 32px; }
+  .editorial > div:first-child { width: 100%; }
   .editorialCopy h2 { max-width: none; margin-bottom: 16px; }
   .editorialCopy p { font-size: 18px; }
   .closing { padding: 48px 0; }

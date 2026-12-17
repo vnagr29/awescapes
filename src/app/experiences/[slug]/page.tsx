@@ -1,19 +1,84 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { destinations, experiences, faqs } from "@/data/content";
-import { PageIntro } from "@/components/ui/PageIntro";
-import { ScenePlaceholder } from "@/components/ui/ScenePlaceholder";
+import { destinations, experiences, faqs, guides } from "@/data/content";
+import { experienceMedia, homepageMedia } from "@/data/homepage-media";
+import { TravelPhoto } from "@/components/ui/TravelPhoto";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
-import { PlanningGuides } from "@/components/home/PlanningGuides";
+import { ExperienceCard } from "@/components/discovery/ExperienceCard";
+import { ConceptNotice, PlanningInvitation, TravelBreadcrumbs } from "@/components/discovery/TravelPageElements";
+import styles from "@/components/discovery/Discovery.module.css";
 import { pageMetadata } from "@/lib/seo";
+
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() { return experiences.map(item => ({ slug: item.slug })); }
-export async function generateMetadata({ params }: Props) { const { slug } = await params; const item = experiences.find(item => item.slug === slug); return item ? pageMetadata(item.title, item.description, `/experiences/${slug}`) : {}; }
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const item = experiences.find(item => item.slug === slug);
+  return item ? pageMetadata(item.title, item.description, `/experiences/${slug}`) : {};
+}
+const sections = [{id:"overview",label:"Overview"},{id:"itinerary",label:"Itinerary"},{id:"arrangements",label:"What’s included"},{id:"preparation",label:"Preparation"},{id:"questions",label:"FAQs"}];
+
 export default async function ExperiencePage({ params }: Props) {
   const { slug } = await params;
   const item = experiences.find(item => item.slug === slug);
   if (!item) notFound();
-  const destination = destinations.find(place => place.slug === item.destination)!;
-  return <><PageIntro eyebrow={item.category} title={item.title} description={item.description} breadcrumbs={[{ label:"Experiences", href:"/experiences" }, { label:item.title }]} /><div className="container"><ScenePlaceholder scene={item.scene} label={item.title} className="detail-art" /><p className="sample-note">Sample journey concept, not a confirmed offer. All operational details and prices are to be confirmed.</p><dl className="facts"><div><dt>Proposed duration</dt><dd>{item.duration}</dd></div><div><dt>Destination</dt><dd><Link className="underline" href={`/destinations/nepal/${destination.slug}`}>{destination.title}</Link></dd></div><div><dt>Who it may suit</dt><dd>{item.suitability}</dd></div><div><dt>Price & availability</dt><dd>Details to be confirmed</dd></div></dl><div className="detail-layout"><div className="prose"><nav className="anchor-nav" aria-label="Experience sections"><a href="#highlights">Highlights</a><a href="#itinerary">Itinerary idea</a><a href="#comfort">Comfort & inclusions</a><a href="#preparation">Preparation</a><a href="#questions">Questions</a></nav><section id="highlights"><h2>The shape of the journey</h2><ul>{item.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul><h3>Who it may suit</h3><p>{item.suitability}. Discuss your interests, activity preferences, and comfort expectations before selecting a route.</p></section><section id="itinerary"><h2>An itinerary idea</h2><p>This outline shows a possible rhythm. Daily times, activities, meals, accommodation, and transport are not confirmed.</p>{item.itinerary.map((day,index) => <div key={day.title}><p className="eyebrow">Chapter {String(index+1).padStart(2,"0")}</p><h3>{day.title}</h3><p>{day.description}</p></div>)}</section><section id="comfort"><h2>Everyday comfort & arrangements</h2><h3>Accommodation</h3><p>Properties, room types, facilities, and accessibility are details to be confirmed.</p><h3>Inclusions and exclusions</h3><p>Transport, meals, activities, support, taxes, and any permits will need a written, verified inclusion list before booking.</p><h3>Dates and pricing</h3><p>There are no confirmed departures or published prices. Season, group size, start and end points, and quotation conditions remain to be confirmed.</p></section><section id="preparation"><h2>Prepare for the journey</h2><p>Daily effort, route conditions, altitude where applicable, equipment, and support arrangements require review for your specific trip. This sample is not a safety assessment.</p><h3>People supporting your trip</h3><p>Local team, host, and guide information will be added once confirmed. Credentials and emergency procedures have not yet been supplied.</p></section><section><h2>Traveler feedback</h2><p>No verified feedback has been supplied for this concept.</p><Link className="text-link" href="/reviews">Our approach to reviews ↗</Link></section><section id="questions"><h2>A few useful answers</h2><FAQAccordion items={faqs.slice(0,3)} /></section></div><aside className="aside"><p className="eyebrow">Start with your interests</p><h2>Make it feel like you.</h2><p>Collect your ideas in the local planning form. Submissions are saved on this computer only; no email is sent.</p><Link href={`/plan-your-trip?experience=${encodeURIComponent(item.title)}`} className="button">Plan this journey ↗</Link><p className="mt-5 muted">Prices and availability: details to be confirmed.</p></aside></div></div><PlanningGuides /></>;
+  const destination = destinations.find(place => place.slug === item.destination);
+  if (!destination) notFound();
+  const planHref = `/plan-your-trip?experience=${encodeURIComponent(item.title)}`;
+  return <div className={styles.page}><div className={styles.wrap}>
+    <TravelBreadcrumbs items={[{label:"Experiences",href:"/experiences"},{label:item.title}]} />
+    <div className={styles.detailHead}><div className={styles.titleBlock}>
+      <p className={styles.kicker}>{item.category} · {destination.title}</p>
+      <h1>{item.title}</h1><p>{item.description}</p>
+      <div className={styles.actions}><Link className={styles.primary} href={planHref}>Plan this journey</Link><a className={styles.secondary} href="#itinerary">See the itinerary idea</a></div>
+    </div>
+    <div className={styles.detailPhoto}><TravelPhoto media={experienceMedia[item.slug] || homepageMedia.hero} ratio="landscape" sizes="(max-width: 767px) calc(100vw - 32px), 52vw" priority /></div></div>
+    <ConceptNotice>Sample journey concept, not a confirmed offer. AI-generated concept image. Operational details, prices and availability are to be confirmed.</ConceptNotice>
+    <dl className={styles.factGrid}>
+      <div><dt>Proposed duration</dt><dd>{item.duration}</dd></div>
+      <div><dt>Destination</dt><dd><Link href={`/destinations/nepal/${destination.slug}`}>{destination.title}</Link></dd></div>
+      <div><dt>Who it may suit</dt><dd>{item.suitability}</dd></div>
+      <div><dt>Price and departures</dt><dd>Not confirmed</dd></div>
+    </dl>
+    <div className={styles.detailLayout}>
+      <div className={styles.article}>
+        <nav className={styles.contents} aria-label="Journey sections">{sections.map(section => <a key={section.id} href={`#${section.id}`}>{section.label}</a>)}</nav>
+        <section id="overview">
+          <h2>Journey overview</h2><p>{item.description}</p>
+          <h3>What to look forward to</h3><ul>{item.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>
+          <h3>Is this idea right for you?</h3><p>{item.suitability}. Discuss your interests, activity preferences and comfort expectations before selecting a route.</p>
+        </section>
+        <section id="itinerary">
+          <h2>An itinerary idea</h2>
+          <p>This outline shows a possible rhythm, not a scheduled departure. Daily times, stops, meals, accommodation and transport are not confirmed.</p>
+          <ol className={styles.itinerary}>{item.itinerary.map((step,index) => <li key={step.title}>
+            <details open={index===0}><summary>{step.title}</summary><p>{step.description}</p></details>
+          </li>)}</ol>
+        </section>
+        <section id="arrangements">
+          <h2>What’s included and what to confirm</h2>
+          <h3>Accommodation and transport</h3><p>Properties, room types, transport, facilities and accessibility are details to be confirmed.</p>
+          <h3>Inclusions and exclusions</h3><p>Meals, activities, support, taxes, transport and any permits will require a written, verified inclusion list before booking.</p>
+          <h3>Dates and pricing</h3><p>No departures or prices have been confirmed. Season, group size, route, start and end points and quotation conditions need review.</p>
+        </section>
+        <section id="preparation">
+          <h2>Prepare for your journey</h2>
+          <p>Discuss route suitability, daily effort, terrain, equipment, accessibility and support for the specific journey. Where altitude applies, appropriate qualified advice and an operational plan are necessary.</p>
+          <p>Local hosts, guide details, credentials and emergency procedures have not yet been supplied. This sample is not a confirmed route or safety assessment.</p>
+          <ul>{guides.map(guide=><li key={guide.slug}><Link className={styles.textLink} href={`/guides/${guide.slug}`}>{guide.title}</Link></li>)}</ul>
+        </section>
+        <section id="questions"><h2>Frequently asked questions</h2><FAQAccordion items={faqs.slice(0,3)} /></section>
+      </div>
+      <aside className={styles.side} aria-label="Plan this journey">
+        <p className={styles.kicker}>{item.duration} · {destination.title}</p>
+        <h2>Make it feel like you.</h2><p>Tell us your ideal dates, group size, and interests to start shaping a journey.</p>
+        <Link href={planHref} className={styles.primary}>Plan this journey</Link>
+        <p className={styles.small}>Preview only. The form is for local testing only; hosted submission is disabled. No booking is made.</p>
+        <Link href={`/destinations/nepal/${destination.slug}`} className={styles.textLink}>Explore {destination.title}</Link>
+      </aside>
+    </div>
+    <section className={styles.section} aria-labelledby="related"><div className={styles.headingRow}><h2 id="related">Other journeys to consider</h2><Link className={styles.textLink} href="/experiences">All experiences →</Link></div><div className={styles.grid}>{experiences.filter(experience=>experience.slug!==item.slug).slice(0,2).map(experience=><ExperienceCard key={experience.slug} experience={experience} />)}</div></section>
+    <PlanningInvitation href={planHref} label="Plan this journey" />
+  </div></div>;
 }

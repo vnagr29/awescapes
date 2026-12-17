@@ -128,3 +128,8 @@ Passed: dependency installation, TypeScript compilation, optimized production bu
 Pending: visual browser and real-device testing, measured performance/accessibility audits, authorized photography, verified inventory/business/contact/team information, genuine reviews, approved policies, production inquiry storage/delivery, analytics, and follow-up ownership. The in-app browser execution tool was unavailable in this session. No deployment was performed.
 
 See `docs/IMPLEMENTATION.md` for decisions and local inquiry details.
+
+
+## December 2026 design review
+
+The original photo-led homepage and consistent experience, destination, overseas, story/guide and planning templates are implemented in this review branch. Next.js is pinned at 16.5.3. See [staging notes](docs/STAGING.md) for the separate Hostinger preview and security/indexing settings. The temporary site is not a confirmed travel service: images and journeys are labeled concepts. Enquiry saving is enabled during local development or explicit local-production testing only; hosted submissions are disabled.

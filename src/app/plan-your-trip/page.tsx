@@ -1,10 +1,19 @@
-import { PageIntro } from "@/components/ui/PageIntro";
+import Link from "next/link";
 import { InquiryForm } from "@/components/forms/InquiryForm";
+import { TravelBreadcrumbs } from "@/components/discovery/TravelPageElements";
+import styles from "@/components/discovery/Discovery.module.css";
 import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata("Plan your trip", "Shape your Nepal or overseas journey ideas with the AweEscapes planning form preview.", "/plan-your-trip");
+
 export default async function PlanPage({ searchParams }: { searchParams: Promise<{ experience?: string | string[] }> }) {
   const params = await searchParams;
   const experience = typeof params.experience === "string" ? params.experience.slice(0,150) : "";
-  return <><PageIntro eyebrow="Plan your trip" title="Start with what moves you." description="You do not need a finished itinerary. A place, an interest, or a sense of how you want to spend your days is enough to begin." /><section className="container pb-20"><div className="max-w-3xl"><h2 className="text-3xl mb-6">A few details about your ideas</h2><InquiryForm initialExperience={experience} /></div></section></>;
+  const allowLocalSave = process.env.NODE_ENV !== "production" || process.env.ENABLE_LOCAL_INQUIRIES === "true";
+  return <div className={styles.page}><div className={styles.wrap}>
+    <TravelBreadcrumbs items={[{label:"Plan your trip"}]} />
+    <div className={styles.titleBlock}><h1>Start with what moves you.</h1><p>A place, an interest, your ideal travel dates, or simply an idea is enough to begin.</p></div>
+    <div className={styles.detailLayout}><section className={styles.formPanel} aria-label="Trip enquiry form">
+      <h2>A few details about your trip</h2><InquiryForm initialExperience={experience} allowLocalSave={allowLocalSave} />
+    </section><aside className={styles.side}><h2>Before you enquire</h2><p>Tell us who is traveling, what you would like to experience, and your preferred pace. You do not need a finished itinerary.</p><p className={styles.small}>{allowLocalSave ? "This form is a local test preview. Do not submit sensitive personal information or payment details. It does not send an enquiry to the travel team." : "The hosted preview is for design review only. Enquiries are disabled here."}</p><Link className={styles.textLink} href="/experiences">Explore Nepal experiences →</Link><Link className={styles.textLink} href="/travel-abroad">Explore overseas travel →</Link></aside></div>
+  </div></div>;
 }
-

@@ -38,7 +38,7 @@ export const faqs: FAQ[] = [
   { question: "Are these experiences available to book?", answer: "These are sample journey concepts for the first AweEscapes website review. Availability, operating arrangements, and prices are details to be confirmed." },
   { question: "Can I shape a trip around my interests?", answer: "The proposed service is built around understanding your interests and pace. Customization options and delivery arrangements will be confirmed before launch." },
   { question: "Where can I find prices?", answer: "Verified prices are not available yet. No sample price or deposit is presented as a real offer." },
-  { question: "How does the planning form work?", answer: "The local planning form saves a test inquiry on this computer. It does not send email or notify the team. A production inquiry service will be connected before launch." },
+  { question: "How does the planning form work?", answer: "The form is enabled only during local testing. It does not send email or notify the team. Hosted preview submissions are disabled." },
   { question: "Are reviews and credentials verified?", answer: "No verified traveler reviews, memberships, awards, or credentials have been supplied. These details will only be added after verification." },
 ];
 

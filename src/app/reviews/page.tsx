@@ -1,5 +1,7 @@
-import { PageIntro } from "@/components/ui/PageIntro";
-import { TravelerFeedback } from "@/components/home/TravelerFeedback";
+import { TravelBreadcrumbs } from "@/components/discovery/TravelPageElements";
+import styles from "@/components/discovery/Discovery.module.css";
 import { pageMetadata } from "@/lib/seo";
-export const metadata = pageMetadata("Traveler feedback", "Learn how AweEscapes will present genuine, attributable traveler feedback once available.", "/reviews");
-export default function ReviewsPage() { return <><PageIntro eyebrow="Traveler feedback" title="Real journeys. Real voices." description="No verified traveler reviews have been supplied yet. We will add feedback with a clear source and appropriate permission when it becomes available." /><TravelerFeedback /><section className="container prose pb-20"><h2>How feedback will be presented</h2><p>Future reviews should identify their source, relate to a real experience, and preserve the traveler’s meaning. No sample ratings, review counts, or testimonials are used in this foundation.</p></section></>; }
+export const metadata = {...pageMetadata("Traveler feedback", "How AweEscapes will present genuine traveler feedback once available.", "/reviews"),robots:{index:false,follow:true}};
+export default function ReviewsPage() {
+  return <div className={styles.page}><div className={styles.wrap}><TravelBreadcrumbs items={[{label:"Traveler feedback"}]} /><div className={styles.titleBlock}><h1>Traveler feedback.</h1><p>No verified traveler reviews have been supplied yet. They will be added with a clear source and appropriate permission once available.</p></div></div></div>;
+}

@@ -38,3 +38,17 @@ export const homepageMedia = {
   pottery: concept("pottery", "an artisan and visitor sharing a pottery-making moment", "Fictional people and workshop", 341),
   courtyard: concept("kathmandu-courtyard", "traditional Newar-style heritage architecture", "Kathmandu-inspired concept", 341),
 } satisfies Record<string, TravelMedia>;
+
+// Shared image selection for homepage, discovery cards and detail pages.
+export const experienceMedia: Record<string, TravelMedia> = {
+  "annapurna-trail-days": homepageMedia.trail,
+  "kathmandu-at-your-pace": homepageMedia.courtyard,
+  "pokhara-slow-mornings": homepageMedia.lake,
+  "chitwan-nature-pause": homepageMedia.wildlife,
+};
+export const destinationMedia: Record<string, TravelMedia> = {
+  "kathmandu-valley": homepageMedia.stupa,
+  pokhara: homepageMedia.lake,
+  "annapurna-region": homepageMedia.ridge,
+  chitwan: homepageMedia.wildlife,
+};

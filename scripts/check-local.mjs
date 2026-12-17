@@ -25,12 +25,16 @@ for (let index = 0; index < routes.length; index++) {
   if (route === "/") {
     for (const text of ["Step out.", "Feel more.", "Curated journeys in Nepal and beyond.", "Explore Nepal", "Travel abroad", "Kathmandu, at your pace", "Website preview", "AI-generated concept imagery"]) assert.ok(html.includes(text), `Homepage HTML contains ${text}`);
   }
-  if (route === "/travel-abroad") assert.match(html, /noindex/, "Unverified outbound hub is not indexable");
+  assert.match(html, /name="robots" content="[^"]*noindex/, `${route} is not indexable in preview`);
+  if (route.startsWith("/guides/") || route.startsWith("/stories/")) assert.match(html, /Original editorial preview/, "Article is labeled as preview");
   if (route.startsWith("/experiences/")) assert.match(html, /An itinerary idea/, "Itinerary is in initial HTML");
 }
-for (const route of ["/experiences/not-a-real-journey", "/destinations/nepal/not-a-real-place"]) {
+for (const route of ["/experiences/not-a-real-journey", "/destinations/nepal/not-a-real-place", "/guides/not-a-real-article", "/stories/not-a-real-article"]) {
   assert.equal((await fetch(origin + route)).status, 404, `${route} returns 404`);
 }
+const sitemap = await fetch(origin + "/sitemap.xml");
+assert.equal(sitemap.status, 200);
+assert.ok(!(await sitemap.text()).includes("<loc>"), "Preview sitemap has no indexable URLs");
 const id = crypto.randomUUID();
 const inquiry = { id, name: "Local test traveler", email: "test@example.invalid", message: "Sample inquiry to verify local saving.", travelers: "2" };
 async function post(data, requestOrigin = origin) {

@@ -1,9 +1,29 @@
+import Link from "next/link";
 import { categories, experiences } from "@/data/content";
-import { PageIntro } from "@/components/ui/PageIntro";
+import { homepageMedia } from "@/data/homepage-media";
 import { ExperienceCard } from "@/components/discovery/ExperienceCard";
-import { InquiryCTA } from "@/components/home/InquiryCTA";
+import { ConceptNotice, PlanningInvitation, TravelMasthead } from "@/components/discovery/TravelPageElements";
+import styles from "@/components/discovery/Discovery.module.css";
 import { pageMetadata } from "@/lib/seo";
-export const metadata = pageMetadata("Nepal experiences", "Explore original Nepal journey concepts for walking, culture, nature, and slow travel.", "/experiences");
+
+export const metadata = pageMetadata("Nepal trekking, tours and travel experiences", "Browse original Nepal trekking, culture, nature and slow-travel journey concepts from AweEscapes.", "/experiences");
+
 export default function ExperiencesPage() {
-  return <><PageIntro eyebrow="Experiences" title="Find the feeling you came for." description="Follow a trail, explore a neighborhood, or leave a day wide open. Start with the way you want to travel." /><div className="container"><p className="sample-note">All journeys are sample concepts. Duration, routes, operating arrangements, and prices are details to be confirmed.</p><nav className="actions" aria-label="Experience categories">{categories.map(item => <a className="pill" href={`#${item.mark}`} key={item.mark}>{item.name}</a>)}</nav></div>{categories.map(category => <section key={category.name} id={category.mark} className="container section"><p className="eyebrow">{category.mark} · Your travel style</p><h2>{category.name}</h2><p className="muted">{category.description}</p><div className="cards experience-grid">{experiences.filter(item => item.category === category.name).map(item => <ExperienceCard key={item.slug} experience={item} />)}</div></section>)}<InquiryCTA /></>;
+  return <div className={styles.page}><div className={styles.wrap}>
+    <TravelMasthead title="Find your next escape in Nepal." description="From days on the trail to heritage walks, lakeside mornings and nature-focused journeys. Choose the way you want to travel." media={homepageMedia.hero} breadcrumbs={[{label:"Experiences"}]} actions={[{ href:"#journeys",label:"Browse journey ideas" },{ href:"/plan-your-trip",label:"Plan a custom trip",secondary:true }]} />
+    <ConceptNotice />
+    <nav className={styles.categoryNav} aria-label="Experience categories">
+      {categories.map(category => <a href={`#${category.mark}`} key={category.mark}>{category.name}</a>)}
+    </nav>
+    <section id="journeys" className={styles.section} aria-labelledby="journeys-heading">
+      <div className={styles.headingRow}><h2 id="journeys-heading">Explore Nepal experiences</h2><Link href="/destinations/nepal" className={styles.textLink}>Browse by destination <span aria-hidden="true">→</span></Link></div>
+      <div className={styles.grid}>
+        {categories.map(category => <section key={category.mark} id={category.mark} className={styles.categoryBlock} aria-labelledby={`category-${category.mark}`}>
+          <h2 id={`category-${category.mark}`}>{category.name}</h2>
+          {experiences.filter(item => item.category === category.name).map(item => <ExperienceCard key={item.slug} experience={item} />)}
+        </section>)}
+      </div>
+    </section>
+    <PlanningInvitation />
+  </div></div>;
 }

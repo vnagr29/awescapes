@@ -1,7 +1,20 @@
-import { PageIntro } from "@/components/ui/PageIntro";
-import { DestinationGrid } from "@/components/home/DestinationGrid";
-import { PlanningGuides } from "@/components/home/PlanningGuides";
-import { InquiryCTA } from "@/components/home/InquiryCTA";
+import Link from "next/link";
+import { destinations, experiences, guides } from "@/data/content";
+import { homepageMedia } from "@/data/homepage-media";
+import { DestinationCard } from "@/components/discovery/DestinationCard";
+import { ExperienceCard } from "@/components/discovery/ExperienceCard";
+import { ConceptNotice, TravelMasthead, PlanningInvitation } from "@/components/discovery/TravelPageElements";
+import styles from "@/components/discovery/Discovery.module.css";
 import { pageMetadata } from "@/lib/seo";
-export const metadata = pageMetadata("Discover Nepal", "Explore Kathmandu Valley, Pokhara, Annapurna, and Chitwan through original travel concepts.", "/destinations/nepal");
-export default function NepalPage() { return <><PageIntro eyebrow="Nepal" title="More than one kind of adventure." description="Let your interests shape the route: a city morning, an open trail, a lakeside pause, or time to watch the natural world." breadcrumbs={[{ label:"Destinations", href:"/destinations" }, { label:"Nepal" }]} /><section className="container prose"><h2>Build a journey around your pace</h2><p>Choose a small number of places and consider the time needed between them. Culture, walking, rest, and nature can each become the focus of a journey.</p><h2>Before you make plans</h2><p>Seasonal suitability, transport, entry requirements, accommodation, and operating arrangements must be checked against current sources and confirmed with your itinerary. This is a sample destination hub.</p></section><DestinationGrid title="Find your Nepal chapter." /><PlanningGuides /><InquiryCTA /></>; }
+
+export const metadata = pageMetadata("Nepal travel: trekking, culture and nature", "Discover Kathmandu Valley, Pokhara, Annapurna and Chitwan, and find Nepal trekking and holiday ideas.", "/destinations/nepal");
+export default function NepalPage() {
+  return <div className={styles.page}><div className={styles.wrap}>
+    <TravelMasthead title="Nepal, more than one kind of adventure." description="A Himalayan trail, a morning in Kathmandu, a lakeside pause or time in nature. Find the places and experiences that speak to you." breadcrumbs={[{label:"Destinations",href:"/destinations"},{label:"Nepal"}]} media={homepageMedia.nepal} actions={[{href:"#places",label:"Explore places"},{href:"/experiences",label:"Browse experiences",secondary:true}]} />
+    <ConceptNotice />
+    <section className={styles.section} id="places"><h2>Places to discover in Nepal</h2><div className={styles.grid}>{destinations.map(destination=><DestinationCard key={destination.slug} destination={destination} />)}</div></section>
+    <section className={styles.section}><div className={styles.headingRow}><h2>Journeys through Nepal</h2><Link href="/experiences" className={styles.textLink}>All journey ideas →</Link></div><div className={styles.grid}>{experiences.map(experience=><ExperienceCard key={experience.slug} experience={experience} />)}</div></section>
+    <section className={styles.section}><h2>Plan your Nepal journey</h2><p>Choose places around your available time, interests and pace. Confirm transfers, accommodation, current entry requirements and activity suitability before committing to a route.</p><ul>{guides.map(guide=><li key={guide.slug}><Link href={`/guides/${guide.slug}`} className={styles.textLink}>{guide.title}</Link></li>)}</ul></section>
+    <PlanningInvitation />
+  </div></div>;
+}
