@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const origin = process.env.TEST_ORIGIN || "http://localhost:3000";
-const routes = ["/", "/experiences", "/destinations", "/destinations/nepal", "/stories", "/guides", "/about", "/responsible-travel", "/reviews", "/plan-your-trip", "/contact", "/faqs"];
+const routes = ["/", "/experiences", "/destinations", "/destinations/nepal", "/travel-abroad", "/stories", "/guides", "/about", "/responsible-travel", "/reviews", "/plan-your-trip", "/contact", "/faqs"];
 const linkedPaths = new Set();
 for (let index = 0; index < routes.length; index++) {
   const route = routes[index];
@@ -23,8 +23,9 @@ for (let index = 0; index < routes.length; index++) {
     }
   }
   if (route === "/") {
-    for (const text of ["Step out.", "Feel more.", "Curated Nepal escapes shaped around adventure, culture, nature, and meaningful moments.", "Local planning", "Flexible journeys", "Experience-first design", "Kathmandu, at your pace", "Good stories deserve real voices."]) assert.ok(html.includes(text), `Homepage HTML contains ${text}`);
+    for (const text of ["Step out.", "Feel more.", "Curated journeys in Nepal and beyond.", "Explore Nepal", "Travel abroad", "Kathmandu, at your pace", "Website preview", "AI-generated concept imagery"]) assert.ok(html.includes(text), `Homepage HTML contains ${text}`);
   }
+  if (route === "/travel-abroad") assert.match(html, /noindex/, "Unverified outbound hub is not indexable");
   if (route.startsWith("/experiences/")) assert.match(html, /An itinerary idea/, "Itinerary is in initial HTML");
 }
 for (const route of ["/experiences/not-a-real-journey", "/destinations/nepal/not-a-real-place"]) {
@@ -45,4 +46,5 @@ assert.equal(saved.message, inquiry.message, "Record is on disk before confirmat
 assert.equal((await post(inquiry)).status, 201, "Retry uses same record");
 assert.equal((await post({ ...inquiry, message: "Changed" })).status, 409, "Changed retry rejected");
 console.log(`Passed: ${routes.length} HTML pages, linked routes, detail 404s, and inquiry validation/storage/retries. Sample test record: .local/inquiries/${id}.json`);
+
 

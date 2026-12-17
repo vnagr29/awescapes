@@ -355,3 +355,10 @@ After these gates pass, future work must implement the approved design and verif
 ### Document-only change record
 
 2026-10-09: Created this authority from the user's final direction, the five project guidance files, supporting local design references, and the limited public references disclosed above. This task changes only `design-system/awescapes/MASTER.md`. Existing code and historical project records are not rewritten. Application tests, browser validation, mockups, asset selection, and production approval are outside this document-only delivery.
+
+
+### 2026-12-17 — Scoped photo-led homepage preview decision
+
+The owner approved the original photo-led desktop and mobile concepts and explicitly asked to proceed with Node.js implementation, using Ace the Himalaya as an information-architecture benchmark. This authorizes a review-only homepage and shared-shell implementation, not launch, final business facts, or unrestricted redesign. The existing palette, system typography, photographic hero pattern, responsive grids and understated motion remain the baseline.
+
+For this preview only, Nepal inbound and outbound travel receive two prominent entry cards following the hero; navigation exposes both paths, and `/travel-abroad` leads to the existing planning form. The working introduction is “Curated journeys in Nepal and beyond.” The cards use the four existing sample experiences instead of the illustrative mockup names; the unsupported service/review blocks are omitted and approach context is combined with the editorial feature. The category navigation is text-only. The wordmark is a provisional typeset brand name; photos are generated concept illustrations, explicitly labeled, rather than verified photographs. The new outbound hub is always noindex and excluded from the sitemap until verified. No prices, credentials, reviews, real availability or booking claims are invented. Final asset permission, destination inventory, business copy, full visual/interaction testing, uploaded UI UX Pro Max reconciliation and production approval remain open gates. The owner may review and correct these execution choices before merge.

@@ -108,3 +108,15 @@ Payments, accounts, live booking inventory, advanced search and filters, saved t
 ## Check commands
 
 Use the existing package scripts: `npm run typecheck`, `npm run build`, and `npm run check:local`. The smoke check requires a running local server and writes a sample inquiry under `.local/inquiries/`. See README.md for the portable Node runtime and production-mode local testing setup. Documentation-only changes require document and diff review, not an application build.
+
+
+## Photo-led inbound/outbound homepage preview (2026-12-17)
+
+- [x] Implement the approved original photo-led composition and prominent links for Nepal inbound and outbound travel.
+- [x] Add responsive local concept images, source disclosures, featured sample trips, destination discovery, guides and planning actions.
+- [x] Implement a separate noindex outbound planning preview; preserve the existing inquiry backend and noindex defaults.
+- [x] Verify TypeScript and local HTML, linked routes, missing-page handling, and test inquiry storage/validation/retries.
+- [ ] Resolve Next.js security advisory reported by the build; repeat a clean successful production build.
+- [ ] Review actual desktop/mobile screenshots, keyboard navigation, real devices, accessibility and performance before merge/launch (browser runtime unavailable in this workspace).
+- [ ] Replace generated concepts with approved photography and the provisional wordmark with approved assets; verify trip inventory and business copy.
+- [ ] Complete trip listing/details and verified outbound offerings, real enquiry delivery, hosting configuration, and owner launch approval.

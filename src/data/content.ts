@@ -1,8 +1,11 @@
 import type { Destination, Editorial, Experience, FAQ } from "@/types/content";
 
 export const navigation = [
-  { href: "/experiences", label: "Experiences" }, { href: "/destinations", label: "Destinations" },
-  { href: "/stories", label: "Stories" }, { href: "/guides", label: "Travel guides" }, { href: "/about", label: "About" },
+  { href: "/destinations/nepal", label: "Explore Nepal" },
+  { href: "/travel-abroad", label: "Travel abroad" },
+  { href: "/experiences", label: "Experiences" },
+  { href: "/guides", label: "Travel guides" },
+  { href: "/about", label: "About" },
 ];
 export const categories = [
   { name: "Trekking & Hiking", description: "Find your rhythm on the trail.", mark: "01" },
@@ -38,3 +41,4 @@ export const faqs: FAQ[] = [
   { question: "How does the planning form work?", answer: "The local planning form saves a test inquiry on this computer. It does not send email or notify the team. A production inquiry service will be connected before launch." },
   { question: "Are reviews and credentials verified?", answer: "No verified traveler reviews, memberships, awards, or credentials have been supplied. These details will only be added after verification." },
 ];
+

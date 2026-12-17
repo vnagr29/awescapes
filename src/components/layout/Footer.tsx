@@ -1,37 +1,28 @@
 import Link from "next/link";
-import { navigation } from "@/data/content";
 import styles from "./SiteChrome.module.css";
+
+const footerGroups = [
+  { title: "Explore", links: [{ href: "/destinations/nepal", label: "Explore Nepal" }, { href: "/travel-abroad", label: "Travel abroad" }, { href: "/experiences", label: "Experiences" }, { href: "/destinations", label: "All destinations" }] },
+  { title: "Plan", links: [{ href: "/guides", label: "Travel guides" }, { href: "/stories", label: "Stories" }, { href: "/faqs", label: "Frequently asked questions" }, { href: "/plan-your-trip", label: "Plan your trip" }] },
+  { title: "About", links: [{ href: "/about", label: "About us" }, { href: "/responsible-travel", label: "Responsible travel" }, { href: "/contact", label: "Contact" }] },
+];
+
 export function Footer() {
   return (
-    <footer className={`footer ${styles.footer}`}>
-      <div className="container">
-        <div className={styles.footerPrelude}>
-          <p>For the places<br />that <em>stay with you.</em></p>
-          <span aria-hidden="true">✳</span>
-        </div>
-        <div className="footer-grid">
-          <div className="footer-brand">
-            <Link className="logo" href="/" aria-label="AweEscapes home">awe<span className="logo-dot">.</span>escapes</Link>
-            <p>Nepal journey ideas, at your own pace.</p>
-            <p className={styles.previewNote}>Sample website preview.<br />Operating details to be confirmed.</p>
+    <footer className={styles.footer}>
+      <div className={styles.footerInner}>
+        <div className={styles.footerGrid}>
+          <div className={styles.footerBrand}>
+            <Link href="/" className={styles.wordmark} aria-label="AweEscapes home">AweEscapes</Link>
+            <p>Curated journeys in Nepal and beyond.</p>
+            <p className={styles.previewNote}>Website preview. Operating details and photography are pending approval.</p>
           </div>
-          <nav aria-label="Explore footer">
-            <h2>Explore</h2>
-            {navigation.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}
-          </nav>
-          <nav aria-label="Useful links">
-            <h2>A little more</h2>
-            <Link href="/responsible-travel">Responsible travel</Link>
-            <Link href="/reviews">Traveler feedback</Link>
-            <Link href="/faqs">Questions & answers</Link>
-            <Link href="/contact">Contact</Link>
-            <Link href="/plan-your-trip">Plan your trip</Link>
-          </nav>
+          {footerGroups.map(group => <nav key={group.title} aria-label={group.title + " footer"}>
+            <h2>{group.title}</h2>
+            {group.links.map(link => <Link href={link.href} key={link.href} prefetch={false}>{link.label}</Link>)}
+          </nav>)}
         </div>
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} AweEscapes</span>
-          <span>Made for curiosity. Designed for a slower look.</span>
-        </div>
+        <div className={styles.footerBottom}>© {new Date().getFullYear()} AweEscapes</div>
       </div>
     </footer>
   );
