@@ -125,3 +125,12 @@
 @media (max-width: 767px) { .formPanel { padding: 16px; } .formPanel :global(.form-grid) { grid-template-columns: 1fr; } }
 
 .breadcrumbs :global(.breadcrumbs ol) { font-size: 14px; line-height: 1.5; }
+.collectionGroups { display: grid; gap: 48px; }
+.collectionGroups .categoryBlock { display: block; }
+.collectionGroups .categoryBlock h2 { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.75rem, 2.6vw, 2.25rem); font-weight: 400; }
+.collectionGroups .categoryBlock + .categoryBlock { border-top: 1px solid #dedfd4; padding-top: 32px; }
+.categoryNav a[aria-current="page"] { color: #b52044; text-decoration: underline; text-underline-offset: 4px; }
+.steps { list-style: decimal; padding-left: 1.5rem; max-width: 70ch; }
+.steps li { padding: 12px 0 16px 8px; border-bottom: 1px solid #dedfd4; }
+.steps li:last-child { border-bottom: 0; }
+.steps li::marker { color:#b52044; font-weight:600; }

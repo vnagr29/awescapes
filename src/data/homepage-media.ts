@@ -45,10 +45,15 @@ export const experienceMedia: Record<string, TravelMedia> = {
   "kathmandu-at-your-pace": homepageMedia.courtyard,
   "pokhara-slow-mornings": homepageMedia.lake,
   "chitwan-nature-pause": homepageMedia.wildlife,
+  "everest-region-trek": homepageMedia.hero,
+  "heritage-and-handmade": homepageMedia.pottery,
+  "chitwan-birdlife-and-quiet-mornings": homepageMedia.wildlife,
+  "pokhara-rest-and-explore": homepageMedia.lake,
 };
 export const destinationMedia: Record<string, TravelMedia> = {
   "kathmandu-valley": homepageMedia.stupa,
   pokhara: homepageMedia.lake,
   "annapurna-region": homepageMedia.ridge,
   chitwan: homepageMedia.wildlife,
+  "everest-region": homepageMedia.hero,
 };

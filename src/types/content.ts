@@ -7,6 +7,7 @@ export type Experience = {
 };
 export type Destination = {
   slug: string; title: string; subtitle: string; description: string; scene: Scene;
-  interests: string[]; planning: string;
+  interests: string[]; planning: string; source?: { label: string; href: string };
 };
 export type Editorial = { slug: string; title: string; category: string; description: string; paragraphs: string[] };
+

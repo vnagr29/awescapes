@@ -10,17 +10,17 @@ export const metadata = pageMetadata("Nepal trekking, tours and travel experienc
 
 export default function ExperiencesPage() {
   return <div className={styles.page}><div className={styles.wrap}>
-    <TravelMasthead title="Find your next escape in Nepal." description="From days on the trail to heritage walks, lakeside mornings and nature-focused journeys. Choose the way you want to travel." media={homepageMedia.hero} breadcrumbs={[{label:"Experiences"}]} actions={[{ href:"#journeys",label:"Browse journey ideas" },{ href:"/plan-your-trip",label:"Plan a custom trip",secondary:true }]} />
+    <TravelMasthead title="Find your next escape in Nepal." description="From days on the trail to heritage walks, lakeside mornings and nature-focused journeys. Choose the way you want to travel." media={homepageMedia.hero} breadcrumbs={[{label:"Experiences"}]} actions={[{ href:"#journeys",label:"Browse journey ideas" },{ href:"/tailor-made",label:"Plan a custom trip",secondary:true }]} />
     <ConceptNotice />
     <nav className={styles.categoryNav} aria-label="Experience categories">
-      {categories.map(category => <a href={`#${category.mark}`} key={category.mark}>{category.name}</a>)}
+      {categories.map(category => <Link href={`/experiences/${category.slug}`} key={category.slug}>{category.name}</Link>)}
     </nav>
     <section id="journeys" className={styles.section} aria-labelledby="journeys-heading">
       <div className={styles.headingRow}><h2 id="journeys-heading">Explore Nepal experiences</h2><Link href="/destinations/nepal" className={styles.textLink}>Browse by destination <span aria-hidden="true">→</span></Link></div>
-      <div className={styles.grid}>
+      <div className={styles.collectionGroups}>
         {categories.map(category => <section key={category.mark} id={category.mark} className={styles.categoryBlock} aria-labelledby={`category-${category.mark}`}>
-          <h2 id={`category-${category.mark}`}>{category.name}</h2>
-          {experiences.filter(item => item.category === category.name).map(item => <ExperienceCard key={item.slug} experience={item} />)}
+          <div className={styles.headingRow}><h2 id={`category-${category.mark}`}>{category.name}</h2><Link className={styles.textLink} href={`/experiences/${category.slug}`}>Explore collection →</Link></div>
+          <div className={styles.grid}>{experiences.filter(item => item.category === category.name).map(item => <ExperienceCard key={item.slug} experience={item} />)}</div>
         </section>)}
       </div>
     </section>

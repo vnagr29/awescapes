@@ -57,7 +57,7 @@ export function PhotoHomepage() {
             </PhotoCard>
           </div>
           <nav className={styles.categoryNav} aria-label="Travel by experience">
-            {categories.map(category => <Link key={category.mark} href={`/experiences#${category.mark}`}>{category.name.replace(" & Retreats", "")}</Link>)}
+            {categories.map(category => <Link key={category.mark} href={`/experiences/${category.slug}`}>{category.name.replace(" & Retreats", "")}</Link>)}
           </nav>
         </section>
 
@@ -98,7 +98,7 @@ export function PhotoHomepage() {
         <section className={styles.section} aria-label="Travel planning guides">
           <SectionHeading title="Plan with confidence" href="/guides" link="All travel guides" />
           <div className={styles.guideGrid}>
-            {guides.map(guide => <article key={guide.slug} className={styles.guideCard}>
+            {guides.slice(0,3).map(guide => <article key={guide.slug} className={styles.guideCard}>
               <Link href={`/guides/${guide.slug}`} className={styles.guideLink}>
                 <h3>{guide.title}<Arrow /></h3><p>{guide.description}</p>
               </Link>

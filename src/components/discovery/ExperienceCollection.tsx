@@ -1,0 +1,25 @@
+import Link from "next/link";
+import { experiences, guides } from "@/data/content";
+import { collections } from "@/data/collections";
+import { ExperienceCard } from "./ExperienceCard";
+import { ConceptNotice, PlanningInvitation, TravelMasthead } from "./TravelPageElements";
+import styles from "./Discovery.module.css";
+
+export function ExperienceCollection({ collection }: {collection: (typeof collections)[number]}) {
+  const guide = guides.find(item => item.slug === collection.guide);
+  const journeys = experiences.filter(item => item.category === collection.name);
+  return <div className={styles.page}><div className={styles.wrap}>
+    <TravelMasthead title={collection.title} description={collection.description} media={collection.media}
+      breadcrumbs={[{label:"Experiences",href:"/experiences"},{label:collection.name}]}
+      actions={[{href:"#journeys",label:"Explore journey ideas"},{href:"/tailor-made",label:"Design your own journey",secondary:true}]} />
+    <ConceptNotice />
+    <nav className={styles.categoryNav} aria-label="Experience categories">
+      {collections.map(item=><Link key={item.slug} href={`/experiences/${item.slug}`} aria-current={item.slug===collection.slug?"page":undefined}>{item.name}</Link>)}
+    </nav>
+    <section className={styles.section} id="journeys"><div className={styles.headingRow}><h2>Journey ideas</h2><Link className={styles.textLink} href="/experiences">All experiences →</Link></div><div className={styles.grid}>{journeys.map(item=><ExperienceCard key={item.slug} experience={item}/>)}</div></section>
+    <div className={styles.detailLayout}><article className={styles.article}><section><h2>What to consider when planning</h2><ul>{collection.considerations.map(text=><li key={text}>{text}</li>)}</ul><p>All itineraries, arrangements and suitability remain subject to confirmation before booking.</p></section></article>
+      {guide&&<aside className={styles.side}><h2>Helpful reading</h2><p>{guide.description}</p><Link className={styles.textLink} href={`/guides/${guide.slug}`}>{guide.title} →</Link></aside>}
+    </div>
+    <PlanningInvitation href={`/plan-your-trip?experience=${encodeURIComponent(collection.name)}`} label="Plan a journey"/>
+  </div></div>;
+}

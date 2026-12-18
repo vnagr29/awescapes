@@ -3,8 +3,8 @@ import styles from "./SiteChrome.module.css";
 
 const footerGroups = [
   { title: "Explore", links: [{ href: "/destinations/nepal", label: "Explore Nepal" }, { href: "/travel-abroad", label: "Travel abroad" }, { href: "/experiences", label: "Experiences" }, { href: "/destinations", label: "All destinations" }] },
-  { title: "Plan", links: [{ href: "/guides", label: "Travel guides" }, { href: "/stories", label: "Stories" }, { href: "/faqs", label: "Frequently asked questions" }, { href: "/plan-your-trip", label: "Plan your trip" }] },
-  { title: "About", links: [{ href: "/about", label: "About us" }, { href: "/responsible-travel", label: "Responsible travel" }, { href: "/contact", label: "Contact" }] },
+  { title: "Plan", links: [{ href: "/guides", label: "Travel guides" }, { href: "/stories", label: "Stories" }, { href: "/faqs", label: "Frequently asked questions" }, { href: "/tailor-made", label: "Tailor-made travel" }, { href: "/plan-your-trip", label: "Plan your trip" }] },
+  { title: "About", links: [{ href: "/about", label: "About us" }, { href: "/responsible-travel", label: "Responsible travel" }, { href: "/contact", label: "Contact" }, { href: "/privacy", label: "Preview privacy notice" }] },
 ];
 
 export function Footer() {

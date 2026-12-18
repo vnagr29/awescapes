@@ -11,6 +11,9 @@ const editorialMedia: Record<string, TravelMedia> = {
   "your-first-nepal-journey": homepageMedia.ridge,
   "choose-your-travel-pace": homepageMedia.lake,
   "before-you-pack": homepageMedia.trail,
+  "choosing-a-nepal-trek": homepageMedia.trail,
+  "nepal-itinerary-planning": homepageMedia.stupa,
+  "planning-an-overseas-holiday": homepageMedia.outbound,
 };
 export function getEditorialMedia(slug: string) { return editorialMedia[slug] || homepageMedia.hero; }
 
@@ -18,7 +21,7 @@ export function EditorialIndex({ kind, title, description, items, base }: { kind
   return <div className={styles.page}><div className={styles.wrap}>
     <TravelMasthead title={title} description={description} media={base==="/guides" ? homepageMedia.hero : homepageMedia.pottery} breadcrumbs={[{label:kind}]} />
     <ConceptNotice>Original AweEscapes editorial preview with AI-generated concept imagery. Review content before launch.</ConceptNotice>
-    <section className={styles.section}><h2>{base==="/guides" ? "Planning advice" : "Travel stories"}</h2><div className={styles.grid}>{items.map(item=><article id={item.slug} className={styles.card} key={item.slug}>
+    <section className={styles.section}><div className={styles.headingRow}><h2>{base==="/guides" ? "Planning advice" : "Travel stories"}</h2>{base==="/guides"&&<Link className={styles.textLink} href="/guides/nepal">Nepal guide hub →</Link>}</div><div className={styles.grid}>{items.map(item=><article id={item.slug} className={styles.card} key={item.slug}>
       <Link href={`${base}/${item.slug}`} prefetch={false}>
         <TravelPhoto media={getEditorialMedia(item.slug)} decorative sizes="(max-width: 767px) calc(100vw - 32px), 48vw" />
         <div className={styles.cardBody}>

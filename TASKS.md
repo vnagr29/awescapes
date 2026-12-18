@@ -129,5 +129,14 @@ Use the existing package scripts: `npm run typecheck`, `npm run build`, and `npm
 - [x] Automated axe WCAG 2.x A/AA checks on ten representative mobile pages: no violations reported. This is not a full accessibility audit.
 - [x] Local smoke tests for 26 HTML pages, preview noindex/sitemap guards, unknown-slug 404s and test inquiry validation/storage/retries; hosted-mode form is disabled and API returns 503.
 - [x] Owner approved separate temporary Hostinger staging and requested enquiries remain local; provision new staging domain without touching existing sites.
-- [ ] Verify the staged website after remote build and document verified release.
+- [x] Verified first staged release: all 26 HTML pages returned HTTP 200, noindex, one H1 and correct canonicals; sitemap empty, hosted enquiry API 503 and optimized image loads.
 - [ ] Before launch: obtain real assets and inventory, verified business details, production inquiry service, legal/policy approval, device/screen-reader and field performance review, final domain and approval.
+
+
+## Expanded staging architecture — 2026-12-17
+
+- [x] Four experience collections, eight Nepal journey concepts, five Nepal destination pages including Everest Region.
+- [x] Nepal guide hub, three added planning articles, four outbound style detail templates, tailor-made planning page and staging privacy notice.
+- [x] All 45 local production HTML pages, discovery links, unknown-route 404s, noindex and empty sitemap checked; local-only enquiry validation, storage and retry smoke tests passed.
+- [ ] Deploy and verify the expanded release on the dedicated staging hostname.
+- [ ] Replace preview photos and provisional wordmark; confirm actual inbound and outbound inventory, details, operating and contact information; approve legal policies, production enquiry delivery and indexing before launch.

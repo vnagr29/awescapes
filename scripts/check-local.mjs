@@ -15,8 +15,8 @@ for (let index = 0; index < routes.length; index++) {
   assert.match(html, /rel="canonical"/, `${route} has a canonical`);
   for (const match of html.matchAll(/href="(\/[^" ]*)"/g)) {
     const href = match[1].replaceAll("&amp;", "&");
-    if (href.startsWith("/_next") || href.endsWith(".svg")) continue;
     const pathname = href.split(/[?#]/)[0];
+    if (pathname.startsWith("/_next") || pathname.endsWith(".svg")) continue;
     if (!linkedPaths.has(pathname)) {
       linkedPaths.add(pathname);
       if (!routes.includes(pathname)) routes.push(pathname);
@@ -27,14 +27,17 @@ for (let index = 0; index < routes.length; index++) {
   }
   assert.match(html, /name="robots" content="[^"]*noindex/, `${route} is not indexable in preview`);
   if (route.startsWith("/guides/") || route.startsWith("/stories/")) assert.match(html, /Original editorial preview/, "Article is labeled as preview");
-  if (route.startsWith("/experiences/")) assert.match(html, /An itinerary idea/, "Itinerary is in initial HTML");
+  if (route.startsWith("/experiences/") && !["/experiences/trekking","/experiences/culture","/experiences/wildlife","/experiences/slow-travel"].includes(route)) assert.match(html, /An itinerary idea/, "Itinerary is in initial HTML");
 }
-for (const route of ["/experiences/not-a-real-journey", "/destinations/nepal/not-a-real-place", "/guides/not-a-real-article", "/stories/not-a-real-article"]) {
+for (const route of ["/experiences/not-a-real-journey", "/destinations/nepal/not-a-real-place", "/guides/not-a-real-article", "/stories/not-a-real-article", "/travel-abroad/not-a-real-style"]) {
   assert.equal((await fetch(origin + route)).status, 404, `${route} returns 404`);
 }
 const sitemap = await fetch(origin + "/sitemap.xml");
 assert.equal(sitemap.status, 200);
 assert.ok(!(await sitemap.text()).includes("<loc>"), "Preview sitemap has no indexable URLs");
+for (const route of ["/experiences/trekking","/experiences/culture","/experiences/wildlife","/experiences/slow-travel","/experiences/everest-region-trek","/destinations/nepal/everest-region","/guides/nepal","/travel-abroad/beach-and-island","/tailor-made","/privacy"]) {
+  assert.ok(routes.includes(route), `${route} is reachable from internal navigation`);
+}
 const id = crypto.randomUUID();
 const inquiry = { id, name: "Local test traveler", email: "test@example.invalid", message: "Sample inquiry to verify local saving.", travelers: "2" };
 async function post(data, requestOrigin = origin) {

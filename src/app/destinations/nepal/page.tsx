@@ -7,7 +7,7 @@ import { ConceptNotice, TravelMasthead, PlanningInvitation } from "@/components/
 import styles from "@/components/discovery/Discovery.module.css";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata("Nepal travel: trekking, culture and nature", "Discover Kathmandu Valley, Pokhara, Annapurna and Chitwan, and find Nepal trekking and holiday ideas.", "/destinations/nepal");
+export const metadata = pageMetadata("Nepal travel: trekking, culture and nature", "Discover Kathmandu Valley, Pokhara, Annapurna, Everest and Chitwan, and find Nepal trekking and holiday ideas.", "/destinations/nepal");
 export default function NepalPage() {
   return <div className={styles.page}><div className={styles.wrap}>
     <TravelMasthead title="Nepal, more than one kind of adventure." description="A Himalayan trail, a morning in Kathmandu, a lakeside pause or time in nature. Find the places and experiences that speak to you." breadcrumbs={[{label:"Destinations",href:"/destinations"},{label:"Nepal"}]} media={homepageMedia.nepal} actions={[{href:"#places",label:"Explore places"},{href:"/experiences",label:"Browse experiences",secondary:true}]} />

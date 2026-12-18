@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { destinations, experiences, faqs, guides } from "@/data/content";
+import { collections } from "@/data/collections";
+import { ExperienceCollection } from "@/components/discovery/ExperienceCollection";
 import { experienceMedia, homepageMedia } from "@/data/homepage-media";
 import { TravelPhoto } from "@/components/ui/TravelPhoto";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
@@ -11,9 +13,11 @@ import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
-export function generateStaticParams() { return experiences.map(item => ({ slug: item.slug })); }
+export function generateStaticParams() { return [...experiences, ...collections].map(item => ({ slug: item.slug })); }
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
+  const collection = collections.find(item => item.slug === slug);
+  if (collection) return {...pageMetadata(collection.title,collection.description,`/experiences/${slug}`),robots:{index:false,follow:true}};
   const item = experiences.find(item => item.slug === slug);
   return item ? pageMetadata(item.title, item.description, `/experiences/${slug}`) : {};
 }
@@ -21,13 +25,16 @@ const sections = [{id:"overview",label:"Overview"},{id:"itinerary",label:"Itiner
 
 export default async function ExperiencePage({ params }: Props) {
   const { slug } = await params;
+  const collection = collections.find(item => item.slug === slug);
+  if (collection) return <ExperienceCollection collection={collection}/>;
   const item = experiences.find(item => item.slug === slug);
   if (!item) notFound();
   const destination = destinations.find(place => place.slug === item.destination);
   if (!destination) notFound();
+  const category = collections.find(entry=>entry.name===item.category);
   const planHref = `/plan-your-trip?experience=${encodeURIComponent(item.title)}`;
   return <div className={styles.page}><div className={styles.wrap}>
-    <TravelBreadcrumbs items={[{label:"Experiences",href:"/experiences"},{label:item.title}]} />
+    <TravelBreadcrumbs items={[{label:"Experiences",href:"/experiences"},...(category?[{label:category.name,href:`/experiences/${category.slug}`}]:[]),{label:item.title}]} />
     <div className={styles.detailHead}><div className={styles.titleBlock}>
       <p className={styles.kicker}>{item.category} · {destination.title}</p>
       <h1>{item.title}</h1><p>{item.description}</p>
@@ -78,7 +85,7 @@ export default async function ExperiencePage({ params }: Props) {
         <Link href={`/destinations/nepal/${destination.slug}`} className={styles.textLink}>Explore {destination.title}</Link>
       </aside>
     </div>
-    <section className={styles.section} aria-labelledby="related"><div className={styles.headingRow}><h2 id="related">Other journeys to consider</h2><Link className={styles.textLink} href="/experiences">All experiences →</Link></div><div className={styles.grid}>{experiences.filter(experience=>experience.slug!==item.slug).slice(0,2).map(experience=><ExperienceCard key={experience.slug} experience={experience} />)}</div></section>
+    <section className={styles.section} aria-labelledby="related"><div className={styles.headingRow}><h2 id="related">Other journeys to consider</h2><Link className={styles.textLink} href="/experiences">All experiences →</Link></div><div className={styles.grid}>{experiences.filter(experience=>experience.slug!==item.slug).sort((a,b)=>Number(b.category===item.category)-Number(a.category===item.category)).slice(0,2).map(experience=><ExperienceCard key={experience.slug} experience={experience} />)}</div></section>
     <PlanningInvitation href={planHref} label="Plan this journey" />
   </div></div>;
 }
