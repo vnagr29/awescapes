@@ -15,7 +15,7 @@ Use unchecked tasks as remaining work or verification needs. Complete tasks only
 - [x] Implement approved original discovery homepage, new hero concept, destination selector and functional collection filters.
 - [x] Apply new shared palette, typography and discovery cards while preserving page architecture.
 - [x] Verify production build, all route smoke checks and desktop/mobile browser interactions; final CSS refinements verified on staging.
-- [ ] Deploy and verify only the approved temporary Hostinger staging site.
+- [x] Deploy and verify only the approved temporary Hostinger staging site.
 - [ ] Confirm genuine brand identity, photo permissions, package data, operating details, launch domain and production enquiry service before live launch.
 
 ## Documentation baseline
