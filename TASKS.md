@@ -138,5 +138,5 @@ Use the existing package scripts: `npm run typecheck`, `npm run build`, and `npm
 - [x] Four experience collections, eight Nepal journey concepts, five Nepal destination pages including Everest Region.
 - [x] Nepal guide hub, three added planning articles, four outbound style detail templates, tailor-made planning page and staging privacy notice.
 - [x] All 45 local production HTML pages, discovery links, unknown-route 404s, noindex and empty sitemap checked; local-only enquiry validation, storage and retry smoke tests passed.
-- [ ] Deploy and verify the expanded release on the dedicated staging hostname.
+- [x] Expanded release deployed and verified on dedicated staging: 45 hosted pages, canonical/noindex, linked routes, 404s, empty sitemap, optimized image delivery and disabled enquiries. Live desktop collection-to-trip navigation verified.
 - [ ] Replace preview photos and provisional wordmark; confirm actual inbound and outbound inventory, details, operating and contact information; approve legal policies, production enquiry delivery and indexing before launch.

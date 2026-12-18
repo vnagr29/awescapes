@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const origin = process.env.TEST_ORIGIN || "http://localhost:3000";
+const hosted = process.env.TEST_HOSTED === "true";
 const routes = ["/", "/experiences", "/destinations", "/destinations/nepal", "/travel-abroad", "/stories", "/guides", "/about", "/responsible-travel", "/reviews", "/plan-your-trip", "/contact", "/faqs"];
 const linkedPaths = new Set();
 for (let index = 0; index < routes.length; index++) {
@@ -13,6 +14,7 @@ for (let index = 0; index < routes.length; index++) {
   assert.match(html, /<title>[^<]+<\/title>/, `${route} has a title`);
   assert.match(html, /name="description"/, `${route} has a description`);
   assert.match(html, /rel="canonical"/, `${route} has a canonical`);
+  if (hosted) assert.ok(html.includes(`rel="canonical" href="${origin}${route === "/" ? "" : route}"`) || (route === "/" && html.includes(`rel="canonical" href="${origin}/"`)), `${route} canonical matches staging origin`);
   for (const match of html.matchAll(/href="(\/[^" ]*)"/g)) {
     const href = match[1].replaceAll("&amp;", "&");
     const pathname = href.split(/[?#]/)[0];
@@ -42,6 +44,16 @@ const id = crypto.randomUUID();
 const inquiry = { id, name: "Local test traveler", email: "test@example.invalid", message: "Sample inquiry to verify local saving.", travelers: "2" };
 async function post(data, requestOrigin = origin) {
   return fetch(origin + "/api/inquiries", { method: "POST", headers: { "Content-Type": "application/json", Origin: requestOrigin }, body: JSON.stringify(data) });
+}
+if (hosted) {
+  assert.equal((await post(inquiry)).status, 503, "Hosted enquiry submission is disabled");
+  const form = await (await fetch(origin + "/plan-your-trip")).text();
+  assert.ok(form.includes("Enquiries not enabled") && form.includes("fieldset disabled"), "Hosted form controls disabled");
+  const hero = await fetch(origin + "/_next/image?url=%2Fimages%2Fhome%2Fhero.webp&w=1080&q=75");
+  assert.equal(hero.status, 200, "Optimized hero image loads");
+  assert.ok(hero.headers.get("content-type")?.startsWith("image/"), "Optimized image is an image");
+  console.log(`Passed: ${routes.length} hosted pages, canonicals, noindex, linked routes, 404s, image optimization and disabled enquiries.`);
+  process.exit(0);
 }
 assert.equal((await post({ ...inquiry, email: "invalid" })).status, 400, "Invalid email rejected");
 assert.equal((await post({ ...inquiry, travelers: "0" })).status, 400, "Invalid traveler count rejected");
