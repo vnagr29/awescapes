@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const origin = process.env.TEST_ORIGIN || "http://localhost:3000";
-const routes = ["/", "/experiences", "/destinations", "/destinations/nepal", "/stories", "/guides", "/about", "/responsible-travel", "/reviews", "/plan-your-trip", "/contact", "/faqs"];
+const hosted = process.env.TEST_HOSTED === "true";
+const routes = ["/", "/experiences", "/destinations", "/destinations/nepal", "/travel-abroad", "/stories", "/guides", "/about", "/responsible-travel", "/reviews", "/plan-your-trip", "/contact", "/faqs"];
 const linkedPaths = new Set();
 for (let index = 0; index < routes.length; index++) {
   const route = routes[index];
@@ -13,27 +14,46 @@ for (let index = 0; index < routes.length; index++) {
   assert.match(html, /<title>[^<]+<\/title>/, `${route} has a title`);
   assert.match(html, /name="description"/, `${route} has a description`);
   assert.match(html, /rel="canonical"/, `${route} has a canonical`);
+  if (hosted) assert.ok(html.includes(`rel="canonical" href="${origin}${route === "/" ? "" : route}"`) || (route === "/" && html.includes(`rel="canonical" href="${origin}/"`)), `${route} canonical matches staging origin`);
   for (const match of html.matchAll(/href="(\/[^" ]*)"/g)) {
     const href = match[1].replaceAll("&amp;", "&");
-    if (href.startsWith("/_next") || href.endsWith(".svg")) continue;
     const pathname = href.split(/[?#]/)[0];
+    if (pathname.startsWith("/_next") || pathname.endsWith(".svg")) continue;
     if (!linkedPaths.has(pathname)) {
       linkedPaths.add(pathname);
       if (!routes.includes(pathname)) routes.push(pathname);
     }
   }
   if (route === "/") {
-    for (const text of ["Step out.", "Feel more.", "Curated Nepal escapes shaped around adventure, culture, nature, and meaningful moments.", "Local planning", "Flexible journeys", "Experience-first design", "Kathmandu, at your pace", "Good stories deserve real voices."]) assert.ok(html.includes(text), `Homepage HTML contains ${text}`);
+    for (const text of ["Nepal is just", "the beginning", "Find your next adventure, near or far.", "Where do you want to go?", "Travel your way", "Explore Nepal", "Travel abroad", "Kathmandu, at your pace", "Website preview", "AI-generated concept imagery"]) assert.ok(html.includes(text), `Homepage HTML contains ${text}`);
   }
-  if (route.startsWith("/experiences/")) assert.match(html, /An itinerary idea/, "Itinerary is in initial HTML");
+  assert.match(html, /name="robots" content="[^"]*noindex/, `${route} is not indexable in preview`);
+  if (route.startsWith("/guides/") || route.startsWith("/stories/")) assert.match(html, /Original editorial preview/, "Article is labeled as preview");
+  if (route.startsWith("/experiences/") && !["/experiences/trekking","/experiences/culture","/experiences/wildlife","/experiences/slow-travel"].includes(route)) assert.match(html, /An itinerary idea/, "Itinerary is in initial HTML");
 }
-for (const route of ["/experiences/not-a-real-journey", "/destinations/nepal/not-a-real-place"]) {
+for (const route of ["/experiences/not-a-real-journey", "/destinations/nepal/not-a-real-place", "/guides/not-a-real-article", "/stories/not-a-real-article", "/travel-abroad/not-a-real-style"]) {
   assert.equal((await fetch(origin + route)).status, 404, `${route} returns 404`);
+}
+const sitemap = await fetch(origin + "/sitemap.xml");
+assert.equal(sitemap.status, 200);
+assert.ok(!(await sitemap.text()).includes("<loc>"), "Preview sitemap has no indexable URLs");
+for (const route of ["/experiences/trekking","/experiences/culture","/experiences/wildlife","/experiences/slow-travel","/experiences/everest-region-trek","/destinations/nepal/everest-region","/guides/nepal","/travel-abroad/beach-and-island","/tailor-made","/privacy"]) {
+  assert.ok(routes.includes(route), `${route} is reachable from internal navigation`);
 }
 const id = crypto.randomUUID();
 const inquiry = { id, name: "Local test traveler", email: "test@example.invalid", message: "Sample inquiry to verify local saving.", travelers: "2" };
 async function post(data, requestOrigin = origin) {
   return fetch(origin + "/api/inquiries", { method: "POST", headers: { "Content-Type": "application/json", Origin: requestOrigin }, body: JSON.stringify(data) });
+}
+if (hosted) {
+  assert.equal((await post(inquiry)).status, 503, "Hosted enquiry submission is disabled");
+  const form = await (await fetch(origin + "/plan-your-trip")).text();
+  assert.ok(form.includes("Enquiries not enabled") && form.includes("fieldset disabled"), "Hosted form controls disabled");
+  const hero = await fetch(origin + "/_next/image?url=%2Fimages%2Fhome%2Fadventure-hero.webp&w=1080&q=75");
+  assert.equal(hero.status, 200, "Optimized hero image loads");
+  assert.ok(hero.headers.get("content-type")?.startsWith("image/"), "Optimized image is an image");
+  console.log(`Passed: ${routes.length} hosted pages, canonicals, noindex, linked routes, 404s, image optimization and disabled enquiries.`);
+  process.exit(0);
 }
 assert.equal((await post({ ...inquiry, email: "invalid" })).status, 400, "Invalid email rejected");
 assert.equal((await post({ ...inquiry, travelers: "0" })).status, 400, "Invalid traveler count rejected");
@@ -45,4 +65,5 @@ assert.equal(saved.message, inquiry.message, "Record is on disk before confirmat
 assert.equal((await post(inquiry)).status, 201, "Retry uses same record");
 assert.equal((await post({ ...inquiry, message: "Changed" })).status, 409, "Changed retry rejected");
 console.log(`Passed: ${routes.length} HTML pages, linked routes, detail 404s, and inquiry validation/storage/retries. Sample test record: .local/inquiries/${id}.json`);
+
 

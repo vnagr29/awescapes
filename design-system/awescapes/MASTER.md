@@ -4,6 +4,17 @@ Version: 1.0 | Created: 2026-10-09 | Owner and approver: AweEscapes project owne
 
 **Direction locked by the user: premium photo-led Nepal travel experience brand. Implementation is paused.** This document defines the proposed execution baseline for that direction. Its creation does not constitute approval of its detailed specifications, selection of final assets, or authorization to resume coding. Section 18 records the required approval gates.
 
+## Current approved revision — 2026-12-18
+
+The owner rejected the quiet editorial preview, requested a more energetic trip-discovery experience, reviewed an original commercial homepage concept and explicitly approved implementation. This revision supersedes earlier visual rules for the homepage, shared chrome, typography, palette and discovery cards (including the historical implementation pause). The sections below retain historical context and still govern content integrity, accessibility, performance, SEO and change control where not superseded.
+
+- White canvas, deep navy ink #10152b, accessible coral CTA #c82d3f, hover #a51e2e, yellow decorative accent #f4ba16, neutral line #e2e5eb.
+- Bold system sans type, compact spacing, inset rounded people-led photographic hero, two-direction discovery selector and Find trips action.
+- Photo destination tiles and compact three-column journey cards with real interactive filters; mobile stacked or two-column layouts, native inputs and buttons, visible focus, reduced-motion fallback.
+- Inbound/outbound equally discoverable. No unverified country products; use the existing destination and overseas-style records. All prices, dates, credentials and traveler reviews withheld pending verification.
+- Existing content architecture and URLs stay intact. Preserve temporary Hostinger staging, noindex, empty sitemap and disabled hosted enquiries. Use original composition and assets, not a copy of another travel site's proprietary interface. Hero imagery is AI-generated and preview-only; real brand logo and rights-cleared photography still require owner approval.
+- Review at desktop and phone widths, check selector/filter navigation and all page routes, build and smoke test before publishing only to the approved staging domain.
+
 ## Authority and change control
 
 Read this file before any future visual work, together with [AGENTS.md](../../AGENTS.md), [TASKS.md](../../TASKS.md), [DESIGN.md](../../DESIGN.md), [SEO.md](../../SEO.md), and [WORKLOG.md](../../WORKLOG.md).
@@ -355,3 +366,14 @@ After these gates pass, future work must implement the approved design and verif
 ### Document-only change record
 
 2026-10-09: Created this authority from the user's final direction, the five project guidance files, supporting local design references, and the limited public references disclosed above. This task changes only `design-system/awescapes/MASTER.md`. Existing code and historical project records are not rewritten. Application tests, browser validation, mockups, asset selection, and production approval are outside this document-only delivery.
+
+
+### 2026-12-17 — Scoped photo-led homepage preview decision
+
+The owner approved the original photo-led desktop and mobile concepts and explicitly asked to proceed with Node.js implementation, using Ace the Himalaya as an information-architecture benchmark. This authorizes a review-only homepage and shared-shell implementation, not launch, final business facts, or unrestricted redesign. The existing palette, system typography, photographic hero pattern, responsive grids and understated motion remain the baseline.
+
+For this preview only, Nepal inbound and outbound travel receive two prominent entry cards following the hero; navigation exposes both paths, and `/travel-abroad` leads to the existing planning form. The working introduction is “Curated journeys in Nepal and beyond.” The cards use the four existing sample experiences instead of the illustrative mockup names; the unsupported service/review blocks are omitted and approach context is combined with the editorial feature. The category navigation is text-only. The wordmark is a provisional typeset brand name; photos are generated concept illustrations, explicitly labeled, rather than verified photographs. The new outbound hub is always noindex and excluded from the sitemap until verified. No prices, credentials, reviews, real availability or booking claims are invented. Final asset permission, destination inventory, business copy, full visual/interaction testing, uploaded UI UX Pro Max reconciliation and production approval remain open gates. The owner may review and correct these execution choices before merge.
+
+### 2026-12-17 — Inner-page preview refinement
+
+Owner instructed continuation toward completing today's review. Extend the approved homepage colors, system fonts, photo treatment, card geometry and low-motion interaction language to experience, destination, outbound, editorial and utility templates. Use split image/title introductions for inner pages and journey details, practical facts under the introduction, expandable itinerary/FAQs, and a clearly labeled planning action. Keep stable URL and local content contracts. Standalone sample guide/story routes remain noindex; unverified reviews stay noindex and are excluded from sitemap. Generated images and provisional brand mark still require replacement/approval. The separately authorized temporary staging site is a design review, not a public launch or verification of travel services. Hosted enquiry submission remains disabled.

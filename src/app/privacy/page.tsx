@@ -1,0 +1,17 @@
+import Link from "next/link";
+import { TravelBreadcrumbs } from "@/components/discovery/TravelPageElements";
+import styles from "@/components/discovery/Discovery.module.css";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata={...pageMetadata("Staging preview privacy notice","How personal information is handled in the AweEscapes development preview.", "/privacy"),robots:{index:false,follow:true}};
+export default function PrivacyPreview(){
+  return <div className={styles.page}><div className={styles.wrap}>
+    <TravelBreadcrumbs items={[{label:"Preview privacy notice"}]}/>
+    <div className={styles.titleBlock}><h1>Privacy during the website preview</h1><p>This is a temporary review site, not a live booking service. This notice describes the current preview configuration; it is not the approved production privacy policy.</p></div>
+    <article className={styles.article}>
+      <section><h2>Enquiries and booking details</h2><p>The hosted staging form is disabled and does not accept or deliver enquiries. On a separately configured development computer, test submissions can be saved to local files for testing only. Please use fictitious information and do not enter personal, payment or identity-document details.</p></section>
+      <section><h2>Website requests</h2><p>The preview uses a hosting provider to deliver the website. Routine request and technical logs may be kept by the hosting infrastructure. No AweEscapes customer accounts, payment processing or marketing analytics have been configured in the application.</p></section>
+      <section><h2>Before public launch</h2><p>A production privacy policy, contact channel, data retention arrangements and any required consent controls need to be reviewed and approved before accepting real traveler data.</p><Link href="/plan-your-trip" className={styles.textLink}>Return to the planning preview →</Link></section>
+    </article>
+  </div></div>;
+}

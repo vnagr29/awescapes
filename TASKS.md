@@ -10,6 +10,14 @@ An existing local Next.js implementation is documented in [README.md](README.md)
 
 Use unchecked tasks as remaining work or verification needs. Complete tasks only with supporting evidence, and record changes and checks in [WORKLOG.md](WORKLOG.md). This backlog does not authorize deployment or external account changes.
 
+## Owner-approved trip-discovery visual revision — 2026-12-18
+
+- [x] Implement approved original discovery homepage, new hero concept, destination selector and functional collection filters.
+- [x] Apply new shared palette, typography and discovery cards while preserving page architecture.
+- [x] Verify production build, all route smoke checks and desktop/mobile browser interactions; final CSS refinements verified on staging.
+- [x] Deploy and verify only the approved temporary Hostinger staging site.
+- [ ] Confirm genuine brand identity, photo permissions, package data, operating details, launch domain and production enquiry service before live launch.
+
 ## Documentation baseline
 
 - [x] Read and preserve the existing AGENTS.md instructions.
@@ -108,3 +116,35 @@ Payments, accounts, live booking inventory, advanced search and filters, saved t
 ## Check commands
 
 Use the existing package scripts: `npm run typecheck`, `npm run build`, and `npm run check:local`. The smoke check requires a running local server and writes a sample inquiry under `.local/inquiries/`. See README.md for the portable Node runtime and production-mode local testing setup. Documentation-only changes require document and diff review, not an application build.
+
+
+## Photo-led inbound/outbound homepage preview (2026-12-17)
+
+- [x] Implement the approved original photo-led composition and prominent links for Nepal inbound and outbound travel.
+- [x] Add responsive local concept images, source disclosures, featured sample trips, destination discovery, guides and planning actions.
+- [x] Implement a separate noindex outbound planning preview; preserve the existing inquiry backend and noindex defaults.
+- [x] Verify TypeScript and local HTML, linked routes, missing-page handling, and test inquiry storage/validation/retries.
+- [ ] Resolve Next.js security advisory reported by the build; repeat a clean successful production build.
+- [ ] Review actual desktop/mobile screenshots, keyboard navigation, real devices, accessibility and performance before merge/launch (browser runtime unavailable in this workspace).
+- [ ] Replace generated concepts with approved photography and the provisional wordmark with approved assets; verify trip inventory and business copy.
+- [ ] Complete trip listing/details and verified outbound offerings, real enquiry delivery, hosting configuration, and owner launch approval.
+
+## Complete design staging — 2026-12-17
+
+- [x] Update Next.js from 16.4.0 to 16.5.3; production dependency audit reports zero known vulnerabilities; clean production build.
+- [x] Apply consistent photo-led templates to experience index and all four experience pages, destination index and Nepal hub/four destination pages, outbound, guide/story indexes and five standalone articles, About, Contact, FAQs, responsible travel, review placeholder and planning form.
+- [x] Review rendered desktop and mobile screenshots; browser checks at 390 and 1440px across all 26 HTML pages, plus core routes at 320, 375, 768 and 1024px. No overflow or broken images; tested local anchor links, mobile keyboard navigation, itinerary disclosures and inquiry prefill.
+- [x] Automated axe WCAG 2.x A/AA checks on ten representative mobile pages: no violations reported. This is not a full accessibility audit.
+- [x] Local smoke tests for 26 HTML pages, preview noindex/sitemap guards, unknown-slug 404s and test inquiry validation/storage/retries; hosted-mode form is disabled and API returns 503.
+- [x] Owner approved separate temporary Hostinger staging and requested enquiries remain local; provision new staging domain without touching existing sites.
+- [x] Verified first staged release: all 26 HTML pages returned HTTP 200, noindex, one H1 and correct canonicals; sitemap empty, hosted enquiry API 503 and optimized image loads.
+- [ ] Before launch: obtain real assets and inventory, verified business details, production inquiry service, legal/policy approval, device/screen-reader and field performance review, final domain and approval.
+
+
+## Expanded staging architecture — 2026-12-17
+
+- [x] Four experience collections, eight Nepal journey concepts, five Nepal destination pages including Everest Region.
+- [x] Nepal guide hub, three added planning articles, four outbound style detail templates, tailor-made planning page and staging privacy notice.
+- [x] All 45 local production HTML pages, discovery links, unknown-route 404s, noindex and empty sitemap checked; local-only enquiry validation, storage and retry smoke tests passed.
+- [x] Expanded release deployed and verified on dedicated staging: 45 hosted pages, canonical/noindex, linked routes, 404s, empty sitemap, optimized image delivery and disabled enquiries. Live desktop collection-to-trip navigation verified.
+- [ ] Replace preview photos and provisional wordmark; confirm actual inbound and outbound inventory, details, operating and contact information; approve legal policies, production enquiry delivery and indexing before launch.

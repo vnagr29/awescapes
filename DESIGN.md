@@ -2,7 +2,11 @@
 
 Source: [website plan](AWESCAPES_WEBSITE_PLAN.md), sections 4-8 and 10-13. Existing implementation context: [design upgrade](docs/DESIGN_UPGRADE.md). Updated: 2026-10-09.
 
-## Direction
+## Current approved direction — 2026-12-18
+
+The owner approved the commercial trip-discovery concept after rejecting the previous editorial styling. Follow the latest revision of [MASTER.md](design-system/awescapes/MASTER.md): white, navy, coral, yellow, confident system sans, compact photographic discovery tiles, accessible input controls and journey filters. Previous guidance below is historical, not the current palette or typography. Preserve the 45-page content architecture, preview labels, and noindex/form safeguards. Use original imagery and design.
+
+## Historical direction
 
 Create an editorial Nepal travel experience with practical information and a clear inquiry path. Use warm paper surfaces, forest text, generous spacing, characterful serif headings, and readable body text. Photography should show landscapes, people, food, accommodation, and everyday travel with accurate context.
 
@@ -77,3 +81,4 @@ These are targets from the plan, not measured results:
 Use responsive images with reserved dimensions, prioritize the actual hero only, and lazy-load lower images. Keep static content server-rendered and client boundaries small. Load maps/video on request and avoid heavy review or chat widgets.
 
 Review homepage, listings, experience, destination, article, and inquiry layouts on mobile and desktop. Record actual browser, accessibility, and lab measurements; assess field performance after launch. Passing a build alone does not validate visual quality or accessibility.
+
