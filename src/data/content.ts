@@ -2,10 +2,10 @@ import type { Destination, Editorial, Experience, FAQ } from "@/types/content";
 
 export const navigation = [
   { href: "/destinations/nepal", label: "Explore Nepal" },
-  { href: "/travel-abroad", label: "Travel abroad" },
-  { href: "/experiences", label: "Experiences" },
+  { href: "/travel-abroad", label: "Go abroad" },
+  { href: "/experiences/trekking", label: "Trekking" },
+  { href: "/tailor-made", label: "Custom trips" },
   { href: "/guides", label: "Travel guides" },
-  { href: "/about", label: "About" },
 ];
 export const categories = [
   { slug: "trekking", name: "Trekking & Hiking", description: "Find your rhythm on the trail.", mark: "01" },

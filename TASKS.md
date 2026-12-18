@@ -10,6 +10,14 @@ An existing local Next.js implementation is documented in [README.md](README.md)
 
 Use unchecked tasks as remaining work or verification needs. Complete tasks only with supporting evidence, and record changes and checks in [WORKLOG.md](WORKLOG.md). This backlog does not authorize deployment or external account changes.
 
+## Owner-approved trip-discovery visual revision — 2026-12-18
+
+- [x] Implement approved original discovery homepage, new hero concept, destination selector and functional collection filters.
+- [x] Apply new shared palette, typography and discovery cards while preserving page architecture.
+- [x] Verify production build, all route smoke checks and desktop/mobile browser interactions; final CSS refinements verified on staging.
+- [ ] Deploy and verify only the approved temporary Hostinger staging site.
+- [ ] Confirm genuine brand identity, photo permissions, package data, operating details, launch domain and production enquiry service before live launch.
+
 ## Documentation baseline
 
 - [x] Read and preserve the existing AGENTS.md instructions.

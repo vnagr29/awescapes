@@ -4,6 +4,17 @@ Version: 1.0 | Created: 2026-10-09 | Owner and approver: AweEscapes project owne
 
 **Direction locked by the user: premium photo-led Nepal travel experience brand. Implementation is paused.** This document defines the proposed execution baseline for that direction. Its creation does not constitute approval of its detailed specifications, selection of final assets, or authorization to resume coding. Section 18 records the required approval gates.
 
+## Current approved revision — 2026-12-18
+
+The owner rejected the quiet editorial preview, requested a more energetic trip-discovery experience, reviewed an original commercial homepage concept and explicitly approved implementation. This revision supersedes earlier visual rules for the homepage, shared chrome, typography, palette and discovery cards (including the historical implementation pause). The sections below retain historical context and still govern content integrity, accessibility, performance, SEO and change control where not superseded.
+
+- White canvas, deep navy ink #10152b, accessible coral CTA #c82d3f, hover #a51e2e, yellow decorative accent #f4ba16, neutral line #e2e5eb.
+- Bold system sans type, compact spacing, inset rounded people-led photographic hero, two-direction discovery selector and Find trips action.
+- Photo destination tiles and compact three-column journey cards with real interactive filters; mobile stacked or two-column layouts, native inputs and buttons, visible focus, reduced-motion fallback.
+- Inbound/outbound equally discoverable. No unverified country products; use the existing destination and overseas-style records. All prices, dates, credentials and traveler reviews withheld pending verification.
+- Existing content architecture and URLs stay intact. Preserve temporary Hostinger staging, noindex, empty sitemap and disabled hosted enquiries. Use original composition and assets, not a copy of another travel site's proprietary interface. Hero imagery is AI-generated and preview-only; real brand logo and rights-cleared photography still require owner approval.
+- Review at desktop and phone widths, check selector/filter navigation and all page routes, build and smoke test before publishing only to the approved staging domain.
+
 ## Authority and change control
 
 Read this file before any future visual work, together with [AGENTS.md](../../AGENTS.md), [TASKS.md](../../TASKS.md), [DESIGN.md](../../DESIGN.md), [SEO.md](../../SEO.md), and [WORKLOG.md](../../WORKLOG.md).

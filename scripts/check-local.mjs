@@ -25,7 +25,7 @@ for (let index = 0; index < routes.length; index++) {
     }
   }
   if (route === "/") {
-    for (const text of ["Step out.", "Feel more.", "Curated journeys in Nepal and beyond.", "Explore Nepal", "Travel abroad", "Kathmandu, at your pace", "Website preview", "AI-generated concept imagery"]) assert.ok(html.includes(text), `Homepage HTML contains ${text}`);
+    for (const text of ["Nepal is just", "the beginning", "Find your next adventure, near or far.", "Where do you want to go?", "Travel your way", "Explore Nepal", "Travel abroad", "Kathmandu, at your pace", "Website preview", "AI-generated concept imagery"]) assert.ok(html.includes(text), `Homepage HTML contains ${text}`);
   }
   assert.match(html, /name="robots" content="[^"]*noindex/, `${route} is not indexable in preview`);
   if (route.startsWith("/guides/") || route.startsWith("/stories/")) assert.match(html, /Original editorial preview/, "Article is labeled as preview");
@@ -49,7 +49,7 @@ if (hosted) {
   assert.equal((await post(inquiry)).status, 503, "Hosted enquiry submission is disabled");
   const form = await (await fetch(origin + "/plan-your-trip")).text();
   assert.ok(form.includes("Enquiries not enabled") && form.includes("fieldset disabled"), "Hosted form controls disabled");
-  const hero = await fetch(origin + "/_next/image?url=%2Fimages%2Fhome%2Fhero.webp&w=1080&q=75");
+  const hero = await fetch(origin + "/_next/image?url=%2Fimages%2Fhome%2Fadventure-hero.webp&w=1080&q=75");
   assert.equal(hero.status, 200, "Optimized hero image loads");
   assert.ok(hero.headers.get("content-type")?.startsWith("image/"), "Optimized image is an image");
   console.log(`Passed: ${routes.length} hosted pages, canonicals, noindex, linked routes, 404s, image optimization and disabled enquiries.`);

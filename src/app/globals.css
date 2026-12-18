@@ -224,3 +224,19 @@ html { scroll-padding-top: 88px; }
 .aside { top: 96px; }
 @media (max-width: 1023px) { html { scroll-padding-top: 72px; } }
 @media (max-width: 720px) { .aside { top: auto; } }
+
+/* Owner-approved commercial discovery visual system (2026-12-18). */
+:root { --ink:#10152b; --muted:#535b6d; --paper:#fff; --line:#e2e5eb; --accent:#c82d3f; --accent-hover:#a51e2e; --sun:#f4ba16; }
+body { font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif; line-height:1.6; }
+h1,h2 { font-family:inherit; font-weight:800; line-height:1.1; letter-spacing:-.045em; }
+h3 { font-family:inherit; font-weight:750; }
+.page-intro h1 { font-size:clamp(2.6rem,5vw,4.4rem); }
+.button { border-radius:8px; background:var(--accent); color:#fff; border-color:var(--accent); font-weight:750; }
+.button:hover { background:var(--accent-hover); }
+.button-light { background:white; color:var(--ink); border-color:var(--line); }
+.button-light:hover { background:#f5f6f9; border-color:var(--ink); }
+.tinted,.aside,.form-note { background:#f5f6f9; }
+.card h3,.guide-card h3,.hero-art-word { font-family:inherit; font-weight:750; }
+.field input,.field textarea,.field select { background:#fff; border-color:#737b8c; }
+.inquiry-cta,.footer { background:var(--ink); }
+html { scroll-padding-top:86px; }

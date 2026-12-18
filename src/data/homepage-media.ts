@@ -23,6 +23,11 @@ function concept(file: string, alt: string, location: string, height: number, fo
 }
 
 export const homepageMedia = {
+  adventureHero: {
+    ...concept("adventure-hero", "a smiling group of hikers in front of snow-covered Himalayan-inspired mountains", "Himalaya-inspired composite; not a verified route", 739),
+    width: 1920, source: "OpenAI image generation, 2026-12-18",
+    focalPoint: "center 53%", mobileFocalPoint: "73% center",
+  },
   hero: {
     ...concept("hero", "two hikers on a forested mountain trail beneath a sunrise-lit Himalayan ridge", "Himalaya-inspired composite; not a verified route", 887),
     width: 1774, alt: "AI-generated concept: hikers on a Himalayan-inspired trail at sunrise",
