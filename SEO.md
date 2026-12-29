@@ -2,6 +2,10 @@
 
 Source: [website plan](AWESCAPES_WEBSITE_PLAN.md), especially sections 3, 8, 9, 13, and 17. Updated: 2026-10-09. This document organizes the supplied plan; it is not a keyword study, crawl audit, or report of rankings.
 
+## Latest owner direction — 2026-12-30
+
+AweEscapes is an independent premium Nepal trekking and adventure brand for young Gen Z travelers. Prioritize trekking-first mobile discovery, original visuals and credible practical trip information. Keep the approved modern discovery palette/architecture; existing general holiday routes are secondary. [Trekking launch roadmap](docs/TREKKING-LAUNCH-ROADMAP.md) is the current priority and acceptance plan. Preview-only content, disabled live enquiry delivery and noindex remain in place.
+
 ## Objective and page ownership
 
 Connect useful traveler questions with destinations and verified experiences. Measure qualified inquiries and booking outcomes alongside search discovery. Proposed content clusters have not been validated for demand or competition; do not attach invented volume, difficulty, traffic, or ranking estimates.

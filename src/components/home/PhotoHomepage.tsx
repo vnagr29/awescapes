@@ -11,7 +11,7 @@ const places = [
   { title: "Annapurna", href: "/destinations/nepal/annapurna-region", photo: destinationMedia["annapurna-region"] },
   { title: "Kathmandu Valley", href: "/destinations/nepal/kathmandu-valley", photo: destinationMedia["kathmandu-valley"] },
   { title: "Pokhara", href: "/destinations/nepal/pokhara", photo: destinationMedia.pokhara },
-  { title: "Beach & island escapes", href: "/travel-abroad/beach-and-island", photo: media.outbound },
+  { title: "Chitwan", href: "/destinations/nepal/chitwan", photo: destinationMedia.chitwan },
 ];
 function Arrow() { return <span aria-hidden="true">→</span>; }
 
@@ -21,8 +21,8 @@ export function PhotoHomepage() {
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroPhoto}><TravelPhoto media={media.adventureHero} ratio="hero" sizes="(max-width: 767px) 100vw, 96vw" priority /></div>
         <div className={styles.heroCopy}>
-          <h1 id="hero-title">Nepal is just<br className={styles.heroBreak} /> the beginning<span>.</span></h1>
-          <p>Find your next adventure, near or far.</p>
+          <h1 id="hero-title">Nepal, one trail<br className={styles.heroBreak} /> at a time<span>.</span></h1>
+          <p>Discover Himalayan treks for your time, experience and spirit of adventure.</p>
           <div className={styles.heroAccent} aria-hidden="true" />
         </div>
         <HeroDiscovery />
@@ -30,7 +30,7 @@ export function PhotoHomepage() {
       <div className={styles.container}>
         <section className={styles.section} aria-labelledby="destination-heading">
           <div className={styles.sectionHeading}>
-            <h2 id="destination-heading">Find your next escape</h2>
+            <h2 id="destination-heading">Explore Nepal’s mountain regions</h2>
             <Link className={styles.textLink} href="/destinations">All destinations <Arrow /></Link>
           </div>
           <div className={styles.placeGrid}>
@@ -45,14 +45,14 @@ export function PhotoHomepage() {
         <section className={styles.section} aria-labelledby="journeys-heading">
           <JourneyExplorer />
         </section>
-        <section className={styles.twoDirections} aria-label="Explore Nepal or travel abroad">
+        <section className={styles.twoDirections} aria-label="Trekking preparation and Nepal discovery">
           <Link href="/destinations/nepal" className={styles.directionTile}>
             <TravelPhoto media={media.nepal} ratio="wide" sizes="(max-width: 767px) 94vw, 48vw" decorative />
             <div><h2>Discover Nepal</h2><p>Mountains, culture, nature and more.</p><span>Explore Nepal <Arrow /></span></div>
           </Link>
-          <Link href="/travel-abroad" className={styles.directionTile}>
-            <TravelPhoto media={media.outbound} ratio="wide" sizes="(max-width: 767px) 94vw, 48vw" decorative />
-            <div><h2>Travel beyond Nepal</h2><p>Find a new kind of escape.</p><span>Explore overseas <Arrow /></span></div>
+          <Link href="/guides/choosing-a-nepal-trek" className={styles.directionTile}>
+            <TravelPhoto media={media.trail} ratio="wide" sizes="(max-width: 767px) 94vw, 48vw" decorative />
+            <div><h2>Your first Himalayan trek?</h2><p>Start with time, terrain and preparation.</p><span>Find your route <Arrow /></span></div>
           </Link>
         </section>
         <section className={styles.editorial} aria-labelledby="editorial-title">
@@ -67,13 +67,13 @@ export function PhotoHomepage() {
         <section className={styles.section} aria-label="Travel planning guides">
           <div className={styles.sectionHeading}><h2>Plan with confidence</h2><Link className={styles.textLink} href="/guides">All travel guides <Arrow /></Link></div>
           <div className={styles.guideGrid}>
-            {guides.slice(0,3).map(guide => <article key={guide.slug} className={styles.guideCard}>
+            {["choosing-a-nepal-trek", "before-you-pack", "your-first-nepal-journey"].map(slug => guides.find(guide => guide.slug === slug)!).map(guide => <article key={guide.slug} className={styles.guideCard}>
               <Link href={`/guides/${guide.slug}`}><h3>{guide.title}</h3><p>{guide.description}</p><span className={styles.textLink}>Read guide <Arrow /></span></Link>
             </article>)}
           </div>
         </section>
         <section className={styles.closing} aria-labelledby="closing-title">
-          <div><h2 id="closing-title">Your next escape starts here.</h2><p>Tell us where you want to go and how you want to travel.</p></div>
+          <div><h2 id="closing-title">Your next trail starts here.</h2><p>Start planning a Nepal trek around your experience and available time.</p></div>
           <Link href="/tailor-made" className={styles.primary}>Plan a custom trip <Arrow /></Link>
         </section>
         <p className={styles.preview}>Website preview · AI-generated concept imagery; trips and operating details are not confirmed. Hosted enquiry submission is disabled.</p>

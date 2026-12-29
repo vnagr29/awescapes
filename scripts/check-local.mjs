@@ -25,7 +25,7 @@ for (let index = 0; index < routes.length; index++) {
     }
   }
   if (route === "/") {
-    for (const text of ["Nepal is just", "the beginning", "Find your next adventure, near or far.", "Where do you want to go?", "Travel your way", "Explore Nepal", "Travel abroad", "Kathmandu, at your pace", "Website preview", "AI-generated concept imagery"]) assert.ok(html.includes(text), `Homepage HTML contains ${text}`);
+    for (const text of ["Nepal, one trail", "at a time", "Discover Himalayan treks", "Find your trail", "Find a trek that fits", "Explore treks", "Annapurna trail days", "Everest region trekking", "Website preview", "AI-generated concept imagery"]) assert.ok(html.includes(text), `Homepage HTML contains ${text}`);
   }
   assert.match(html, /name="robots" content="[^"]*noindex/, `${route} is not indexable in preview`);
   if (route.startsWith("/guides/") || route.startsWith("/stories/")) assert.match(html, /Original editorial preview/, "Article is labeled as preview");

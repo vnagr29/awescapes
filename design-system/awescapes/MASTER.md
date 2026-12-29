@@ -377,3 +377,8 @@ For this preview only, Nepal inbound and outbound travel receive two prominent e
 ### 2026-12-17 — Inner-page preview refinement
 
 Owner instructed continuation toward completing today's review. Extend the approved homepage colors, system fonts, photo treatment, card geometry and low-motion interaction language to experience, destination, outbound, editorial and utility templates. Use split image/title introductions for inner pages and journey details, practical facts under the introduction, expandable itinerary/FAQs, and a clearly labeled planning action. Keep stable URL and local content contracts. Standalone sample guide/story routes remain noindex; unverified reviews stay noindex and are excluded from sitemap. Generated images and provisional brand mark still require replacement/approval. The separately authorized temporary staging site is a design review, not a public launch or verification of travel services. Hosted enquiry submission remains disabled.
+
+
+### 2026-12-30 — Trekking-first independent brand direction
+
+Owner explicitly approved ongoing development without repeated approval for reversible implementation. Focus the existing commercial discovery design on premium Nepal trekking and adventure for Gen Z. Keep original design, accessible mobile-first discovery, trustworthy content and noindex/form safeguards. General Nepal experiences and overseas routes are secondary; preserve useful routes but do not treat them as the homepage focus. See [trekking launch roadmap](../../docs/TREKKING-LAUNCH-ROADMAP.md). Launch, verified business facts, final brand assets, production enquiry delivery and public indexing still require evidence and authorization.

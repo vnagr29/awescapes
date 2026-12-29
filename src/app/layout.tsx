@@ -4,8 +4,8 @@ import { Footer } from "@/components/layout/Footer";
 import { indexable, siteOrigin } from "@/lib/seo";
 import "./globals.css";
 export const metadata: Metadata = {
-  metadataBase: new URL(siteOrigin), title: { default: "AweEscapes | Nepal and beyond", template: "%s | AweEscapes" },
-  description: "Discover thoughtful Nepal travel and holiday ideas from Nepal with AweEscapes.",
+  metadataBase: new URL(siteOrigin), title: { default: "AweEscapes | Nepal trekking and adventure", template: "%s | AweEscapes" },
+  description: "Discover Nepal trekking and adventure ideas with AweEscapes.",
   robots: { index: indexable, follow: true },
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

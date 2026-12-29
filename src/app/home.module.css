@@ -113,3 +113,11 @@
 }
 @media(max-width: 479px) { .placeGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } .placeTile > div { aspect-ratio: 1.2; } .placeTile:last-child { grid-column: 1/-1; } .placeTile:last-child > div { aspect-ratio: 2.8; } .tripGrid,.guideGrid { grid-template-columns: 1fr; } }
 @media(prefers-reduced-motion:reduce) { .home *, .home *::before,.home *::after { transition: none; animation: none; } .placeTile:hover img,.tripCard:hover img,.directionTile:hover img { transform: none; } }
+
+/* Trekking-first discovery: ordinary links stay functional without JavaScript. */
+.trekDiscovery strong { flex: 1; font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.2; letter-spacing: -.02em; }
+.explorerIntro { color: var(--muted); margin: -3px 0 18px; max-width: 65ch; }
+.twoCards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.tripSuitability { font-weight: 650; }
+@media(max-width: 767px) { .trekDiscovery { grid-template-columns: 1fr; } .trekDiscovery a { width: 100%; white-space: normal; } }
+@media(max-width: 479px) { .twoCards { grid-template-columns: 1fr; } }

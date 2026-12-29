@@ -1,0 +1,21 @@
+# AweEscapes: premium Nepal trekking launch roadmap
+
+Owner direction, 30 December 2026: develop continuously until the independent AweEscapes brand is competitive with established trekking websites. Its primary audience is young, Gen Z visitors interested in Nepal trekking and adventure. It is not affiliated with other travel businesses. Maintain the approved modern, energetic discovery design; shift hierarchy from generic inbound/outbound holidays to trekking. Preserve existing routes and useful content while working towards launch readiness. The staging site is a preview: no live enquiry delivery, indexing, pricing, departures or operator commitments until independently verified and authorized.
+
+## Benchmarks (reviewed 30 December 2026)
+
+- [Ace the Himalaya: Everest Base Camp Trek](https://www.acethehimalaya.com/trip/everest-base-camp-trek/) — comprehensive itinerary, clear travel logistics, included/not included, preparation and safety. Use as information architecture only, not its text, imagery, operator guarantees or prices.
+- [Nepal Hiking Team: Classic Everest Base Camp Trek](https://www.nepalhikingteam.com/package/classic-everest-base-camp-trek) — explicit terrain, effort, elevation and acclimatization context.
+- [Intrepid: Everest Base Camp Trek](https://www.intrepidtravel.com/us/nepal/everest-base-camp-trek-174635) — youthful small-group discovery, realistic physical demands and local interactions; do not imply equivalent operating practices without proof.
+- [Google Search Essentials](https://developers.google.com/search/docs/essentials), [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [Breadcrumb structured data](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb) — useful original content, descriptive metadata, accessible crawlable links, stable canonical URLs, accurate structured data and mobile usability.
+
+## Delivery sequence and definition of done
+
+1. **Trekking-first discovery:** hero, navigation, default catalogue, practical path for first-time and experienced trekkers, mobile-friendly entry and evergreen guide links. Retain overseas pages for now but de-emphasize them.
+2. **Route comparison:** independently sourced route orientation for Everest, Annapurna, Langtang and other verified regions; suitable options by time, experience, season, terrain and altitude. No invented inventory, trip dates, durations, quotes or confirmed availability. Mark unconfirmed routes distinctly; separate general geographic facts from operational advice.
+3. **Trip detail:** meaningful overview, day-by-day itinerary only when validated, altitude and acclimatization context, route map with provenance, actual inclusions/exclusions and price/quote policy only once verified; packing, safety and relevant FAQs. Distinguish approximate regional facts from precise operating itinerary. Link official Nepal tourism/park authorities and reputable medical sources for guidance, flag review date.
+4. **Photography and brand:** secure rights to authentic photos; retain concept imagery disclosures until replaced. Provisional brand mark must not become a final claim. No made-up reviews, certifications, awards, guide biographies or testimonials.
+5. **Technical quality:** responsive at 320, 390, 768, 1024, 1440 pixels; keyboard navigation, focus, contrast and reduced motion; initial HTML, single H1, metadata, canonical and sitemap controls, 404s, working filters and enquiry prefills. Recheck dependencies, typecheck, production build, local smoke, representative screenshots and performance. Preserve noindex and hosted enquiry-disabled guards throughout staging.
+6. **Launch gate:** verified itinerary/operating inventory and source records, approved legal/business identity/contact details, data storage and delivery with privacy/spam controls, final domain and owner authorization. Report exact remaining blockers; never make unrelated site changes or claim the project is complete until gate evidence exists.
+
+Maintain successive small tested commits in the existing development branch and update WORKLOG.md. Do not merge main, publish changes to production, purchase new services, or enable live enquiry capture without separately authorized launch prerequisites.
