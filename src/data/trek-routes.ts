@@ -1,0 +1,24 @@
+// Editorial route orientation, not confirmed AweEscapes inventory. Time bands are
+// planning allowances, not schedules; route/conditions/acclimatization govern the plan.
+export const trekSources = {
+  destinations: "https://ntb.gov.np/en/top-trekking-destination-in-nepal-for-the-ultimate-himalayan-experience",
+  annapurna: "https://ntb.gov.np/annapurnaregion",
+  langtang: "https://ntb.gov.np/en/langtang",
+  everest: "https://ntb.gov.np/en/everest",
+  permits: "https://ntb.gov.np/en/plan-your-trip/before-you-come/tims-card",
+  restricted: "https://ntb.gov.np/en/plan-your-trip/before-you-come/trekking-permit",
+  altitude: "https://wwwnc.cdc.gov/travel/page/travel-to-high-altitudes",
+};
+type TrekRoute = {
+  name: string; region: string; time: "short" | "week" | "long";
+  timeLabel: string; effort: "intro" | "strong" | "advanced"; effortLabel: string;
+  landmark: string; route: string; reason: string; consideration: string;
+  season: string; source: string;
+};
+export const trekRoutes: TrekRoute[] = [
+  { name:"Ghorepani & Poon Hill",region:"Annapurna",time:"short",timeLabel:"Several walking days + transfers",effort:"intro",effortLabel:"Introductory, not effortless",landmark:"Poon Hill · 3,210 m",route:"Ghorepani → Poon Hill",reason:"Forest paths and a viewpoint looking across the Annapurna and Dhaulagiri ranges.",consideration:"Expect sustained uphill steps; plan a pace that suits your group and allow for access time.",season:"Spring / autumn starting point",source:trekSources.destinations },
+  { name:"Annapurna Base Camp",region:"Annapurna",time:"week",timeLabel:"Around a week or longer on trail + transfers",effort:"strong",effortLabel:"Demanding multi-day trek",landmark:"Annapurna Base Camp · 4,130 m",route:"Annapurna Sanctuary → Machhapuchhre Base Camp → ABC",reason:"Mountain scenery changes as you climb from inhabited valleys into the enclosed sanctuary.",consideration:"Reserve time for gradual ascent; confirm route conditions, high-altitude exposure and return arrangements.",season:"Spring / autumn starting point",source:trekSources.destinations },
+  { name:"Langtang Valley",region:"Langtang",time:"week",timeLabel:"Around a week or longer on trail + road access",effort:"strong",effortLabel:"Demanding multi-day trek",landmark:"Kyanjin Gompa; optional higher walks",route:"Syabrubesi → Langtang Valley → Kyanjin Gompa",reason:"A valley journey where village life and forest give way to alpine scenery.",consideration:"Optional ridge walks change the effort and altitude considerably. Allow road travel and contingency time.",season:"March–May / October–November",source:trekSources.langtang },
+  { name:"Everest Base Camp",region:"Khumbu",time:"long",timeLabel:"Allow two weeks or more including buffers",effort:"advanced",effortLabel:"High-altitude endurance",landmark:"Everest Base Camp · high altitude",route:"Namche Bazaar → Tengboche area → Khumbu Glacier / base camp",reason:"An iconic approach to the Everest region with time to learn about Sherpa communities.",consideration:"Do not compress acclimatization. Allow for access delays, a safe descent and independent assessment of suitability.",season:"Spring / autumn starting point",source:trekSources.everest },
+  { name:"Manaslu Circuit",region:"Manaslu",time:"long",timeLabel:"Allow two weeks or more including buffers",effort:"advanced",effortLabel:"Remote, high-pass trek",landmark:"Larkya La · 5,160 m",route:"Manaslu circuit → Larkya La",reason:"A longer circuit linking remote settlements and high Himalayan landscapes.",consideration:"Restricted-area permits and proper logistical support are essential; verify route access and weather before booking.",season:"Spring / autumn starting point",source:trekSources.destinations },
+];

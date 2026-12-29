@@ -4,7 +4,7 @@ import { homepageMedia } from "./homepage-media";
 const details = {
   trekking: {
     title: "Trekking and hiking in Nepal",
-    description: "Explore ideas for a walking journey, from Annapurna trails to the Everest region. Begin with a route suited to your time and experience.",
+    description: "Compare five classic Nepal trekking routes by time, effort, altitude landmarks and season, then explore ideas for a personal walking journey.",
     media: homepageMedia.trail,
     considerations: ["Previous walking experience and the time you have", "Daily effort, terrain and route-specific altitude considerations", "Confirmed guides, equipment, accommodation and contingency arrangements"],
     guide: "choosing-a-nepal-trek",
