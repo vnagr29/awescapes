@@ -121,3 +121,33 @@
 .tripSuitability { font-weight: 650; }
 @media(max-width: 767px) { .trekDiscovery { grid-template-columns: 1fr; } .trekDiscovery a { width: 100%; white-space: normal; } }
 @media(max-width: 479px) { .twoCards { grid-template-columns: 1fr; } }
+
+/* Real route discovery is distinct from the sample journey cards below. */
+.featuredSection { scroll-margin-top: 110px; }
+.featuredRouteGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.featuredRoute { display:flex; flex-direction:column; min-width:0; border:1px solid var(--line); border-radius:14px; background:#fff; padding:14px; gap:14px; }
+.featuredRouteBody { display:flex; flex-direction:column; flex:1; gap:9px; min-width:0; }
+.featuredRouteBody h3 { font-size:clamp(1.2rem,2vw,1.6rem); font-weight:800; line-height:1.18; letter-spacing:-.025em; margin:0; }
+.featuredRouteBody p { margin:0; font-size:.93rem; color:var(--muted); line-height:1.45; }
+.featuredRouteBody .routeRegion { color:#a51e2e; text-transform:uppercase; letter-spacing:.075em; font-size:.73rem; font-weight:800; }
+.featuredRouteBody dl { display:grid; gap:8px; background:#f5f6f9; border-radius:9px; padding:12px; margin:0; }
+.featuredRouteBody dt { color:var(--muted); font-size:.76rem; margin:0 0 2px; }
+.featuredRouteBody dd { color:var(--ink); font-size:.91rem; font-weight:700; margin:0; line-height:1.4; }
+.featuredRouteBody .outline { margin-top:auto; white-space:normal; text-align:center; line-height:1.3; padding-inline:12px; justify-content:space-between; }
+.moreRoutes { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); align-items:center; gap:15px; border-radius:12px; background:#f5f6f9; padding:16px; margin-top:16px; }
+.moreRoutes h3 { font-size:1.1rem; font-weight:800; margin:0; }
+.moreRoutes > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.moreRoutes a { display:flex; flex-direction:column; justify-content:center; gap:4px; min-width:0; padding:13px; min-height:48px; border:1px solid var(--line); background:white; border-radius:8px; }
+.moreRoutes a:hover { border-color:var(--accent); }
+.moreRoutes a strong { color:var(--accent-hover); font-size:.97rem; }
+.moreRoutes a > span { color:var(--muted); font-size:.83rem; line-height:1.4; }
+.routeDisclosure { color:var(--muted); font-size:.84rem; margin:14px 0 0; }
+.featuredRoute a:focus-visible,.moreRoutes a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+@media(max-width:767px) {
+  .featuredRouteGrid,.moreRoutes,.moreRoutes > div { grid-template-columns:1fr; }
+  .featuredRouteGrid { gap:12px; }
+  .featuredRoute { padding:12px; }
+  .moreRoutes { gap:10px; }
+  .featuredRouteBody .outline { width:100%; }
+  .featuredSection { scroll-margin-top:90px; }
+}

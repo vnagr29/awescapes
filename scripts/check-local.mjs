@@ -25,7 +25,10 @@ for (let index = 0; index < routes.length; index++) {
     }
   }
   if (route === "/") {
-    for (const text of ["Nepal, one trail", "at a time", "Discover Himalayan treks", "Find your trail", "Find a trek that fits", "Explore treks", "Annapurna trail days", "Everest region trekking", "Website preview", "AI-generated concept imagery"]) assert.ok(html.includes(text), `Homepage HTML contains ${text}`);
+    for (const text of ["Nepal, one trail", "at a time", "Discover Himalayan treks", "Find your trail", "Find a trek that fits", "Explore treks", "Annapurna trail days", "Everest region trekking", "Website preview", "AI-generated concept imagery", "Sample journey ideas", "Compare all five routes", "Two more routes to discover", "Trekking packing checklist"]) assert.ok(html.includes(text), `Homepage HTML contains ${text}`);
+    for (const slug of ["poon-hill","annapurna-base-camp","langtang-valley","everest-base-camp","manaslu-circuit"]) assert.ok(html.includes(`href="/treks/${slug}"`), `Homepage links to ${slug}`);
+    assert.equal((html.match(/data-trek-photo=/g)||[]).length,3,"Homepage includes three credited route photographs");
+    assert.match(html,/commons.wikimedia.org/,"Homepage photo sources linked");
   }
   if (route === "/experiences/trekking") {
     for (const text of ["Five trails.", "Ghorepani &amp; Poon Hill", "Annapurna Base Camp", "Langtang Valley", "Everest Base Camp", "Manaslu Circuit", "Reset filters", "CDC altitude travel guidance", "Destination reference"]) assert.ok(html.includes(text), `Trek comparison contains ${text}`);

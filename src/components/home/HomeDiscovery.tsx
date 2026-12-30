@@ -32,12 +32,12 @@ export function JourneyExplorer() {
   return (
     <>
       <div className={styles.explorerHeading}>
-        <h2 id="journeys-heading">Find a trek that fits</h2>
-        <div className={styles.filters} role="group" aria-label="Filter journey concepts">
+        <h2 id="journeys-heading">Sample journey ideas</h2>
+        <div className={styles.filters} role="group" aria-label="Filter sample journey concepts">
           {filters.map(filter => <button key={filter.category} type="button" aria-pressed={filter.category === category} onClick={() => setCategory(filter.category)}>{filter.label}</button>)}
         </div>
       </div>
-      <p className={styles.explorerIntro}>Compare proposed journey lengths, regions and suitability before choosing your next adventure.</p>
+      <p className={styles.explorerIntro}>These illustrative itineraries are separate from the real route guides. They are planning concepts, not confirmed packages.</p>
       <div className={`${styles.tripGrid} ${visible.length === 2 ? styles.twoCards : ""}`} aria-live="polite">
         {visible.map(experience => (
           <article key={experience.slug} className={styles.tripCard}>

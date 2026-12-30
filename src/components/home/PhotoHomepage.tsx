@@ -3,6 +3,7 @@ import { guides } from "@/data/content";
 import { homepageMedia, destinationMedia } from "@/data/homepage-media";
 import { TravelPhoto } from "@/components/ui/TravelPhoto";
 import { HeroDiscovery, JourneyExplorer } from "./HomeDiscovery";
+import { FeaturedTrekRoutes } from "./FeaturedTrekRoutes";
 import styles from "@/app/home.module.css";
 
 const media = homepageMedia;
@@ -28,6 +29,7 @@ export function PhotoHomepage() {
         <HeroDiscovery />
       </section>
       <div className={styles.container}>
+        <FeaturedTrekRoutes />
         <section className={styles.section} aria-labelledby="destination-heading">
           <div className={styles.sectionHeading}>
             <h2 id="destination-heading">Explore Nepal’s mountain regions</h2>
@@ -67,7 +69,7 @@ export function PhotoHomepage() {
         <section className={styles.section} aria-label="Travel planning guides">
           <div className={styles.sectionHeading}><h2>Plan with confidence</h2><Link className={styles.textLink} href="/guides">All travel guides <Arrow /></Link></div>
           <div className={styles.guideGrid}>
-            {["choosing-a-nepal-trek", "before-you-pack", "your-first-nepal-journey"].map(slug => guides.find(guide => guide.slug === slug)!).map(guide => <article key={guide.slug} className={styles.guideCard}>
+            {[guides.find(guide => guide.slug === "choosing-a-nepal-trek")!, {slug:"trekking-packing-checklist", title:"Trekking packing checklist", description:"Check off the essentials, then print your list."}, guides.find(guide => guide.slug === "your-first-nepal-journey")!].map(guide => <article key={guide.slug} className={styles.guideCard}>
               <Link href={`/guides/${guide.slug}`}><h3>{guide.title}</h3><p>{guide.description}</p><span className={styles.textLink}>Read guide <Arrow /></span></Link>
             </article>)}
           </div>
@@ -76,7 +78,7 @@ export function PhotoHomepage() {
           <div><h2 id="closing-title">Your next trail starts here.</h2><p>Start planning a Nepal trek around your experience and available time.</p></div>
           <Link href="/tailor-made" className={styles.primary}>Plan a custom trip <Arrow /></Link>
         </section>
-        <p className={styles.preview}>Website preview · AI-generated concept imagery; trips and operating details are not confirmed. Hosted enquiry submission is disabled.</p>
+        <p className={styles.preview}>Website preview · Credited route photographs show real locations. Other AI-generated concept imagery and sample trips are illustrative; operating details are not confirmed. Hosted enquiry submission is disabled.</p>
       </div>
     </div>
   );
