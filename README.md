@@ -116,7 +116,7 @@ All 19 requested components exist. The homepage follows all 12 requested section
 - Nepal and English first. Four journeys are concepts, not confirmed offers.
 - No fabricated reviews, prices, permits, credentials, awards, memberships, or booking availability.
 - Original SVG/CSS illustrations stand in for approved photography. System fonts avoid external requests.
-- The inquiry form saves test records on this computer, with server validation, same-origin checks, a honeypot, and duplicate retry handling. It sends no email or team notifications. Success appears only after storage completes; failure preserves entries.
+- The inquiry form saves test records on this computer, with server validation, same-origin checks, a honeypot, and duplicate retry handling. It sends no email or team notifications. An exact editorial route prefill shows its planning context and guide links; optional categorical trekking preferences are validated and stored with the local test submission. Use fictitious data only. Success appears only after storage completes; failure preserves entries.
 - Local inquiry storage is enabled during development and requires explicit `ENABLE_LOCAL_INQUIRIES=true` during production-mode local testing. It is not a production lead-capture service.
 - Essential content is HTML-rendered. Only mobile navigation, the inquiry form, and the CTA Motion wrapper are client components. Reduced motion is respected.
 - Metadata, canonicals, Open Graph tags, and breadcrumb structured data are included. Sample pages default to noindex. The sitemap remains empty until indexing is enabled. Set a real `NEXT_PUBLIC_SITE_URL` and approve content before enabling `NEXT_PUBLIC_INDEXABLE=true`.

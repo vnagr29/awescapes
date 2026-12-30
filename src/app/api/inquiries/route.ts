@@ -1,9 +1,10 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { NextResponse } from "next/server";
+import { trekExperienceOptions, tripStyleOptions } from "@/lib/trek-planning";
 
 export const runtime = "nodejs";
-const fields = ["name", "email", "experience", "dates", "travelers", "duration", "budget", "phone", "message"] as const;
+const fields = ["name", "email", "experience", "dates", "travelers", "duration", "budget", "phone", "message", "trekExperience", "tripStyle"] as const;
 
 export async function POST(request: Request) {
   if (process.env.NODE_ENV === "production" && process.env.ENABLE_LOCAL_INQUIRIES !== "true") {
@@ -25,6 +26,11 @@ export async function POST(request: Request) {
   if (!inquiry.name || inquiry.name.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inquiry.email) || inquiry.email.length > 254 || !inquiry.message || inquiry.message.length > 3000 || fields.some(field => field !== "message" && inquiry[field].length > 254) || (inquiry.travelers && (!/^\d+$/.test(inquiry.travelers) || Number(inquiry.travelers) < 1 || Number(inquiry.travelers) > 100))) {
     return NextResponse.json({ error: "Check your name, email, trip ideas, and traveler count. Your entries are still in the form." }, { status: 400 });
   }
+  for (const [field, options] of [["trekExperience", trekExperienceOptions], ["tripStyle", tripStyleOptions]] as const) {
+    if (data[field] !== undefined && (typeof data[field] !== "string" || (inquiry[field] && !(options as readonly string[]).includes(inquiry[field])))) {
+      return NextResponse.json({ error: "Choose a listed trekking preference or leave it blank." }, { status: 400 });
+    }
+  }
   const folder = path.join(process.cwd(), ".local", "inquiries");
   const file = path.join(folder, `${data.id}.json`);
   try {
@@ -33,7 +39,7 @@ export async function POST(request: Request) {
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "EEXIST") {
       const previous = JSON.parse(await readFile(file, "utf8"));
-      if (fields.some(field => previous[field] !== inquiry[field])) return NextResponse.json({ error: "This request changed. Please reload before sending a new inquiry." }, { status: 409 });
+      if (fields.some(field => (previous[field] ?? "") !== inquiry[field])) return NextResponse.json({ error: "This request changed. Please reload before sending a new inquiry." }, { status: 409 });
     } else {
       console.error("Local inquiry storage failed", (error as NodeJS.ErrnoException).code);
       return NextResponse.json({ error: "Your inquiry could not be saved. Your entries are still in the form; please try again." }, { status: 500 });

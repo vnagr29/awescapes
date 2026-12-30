@@ -93,6 +93,16 @@ for (const route of ["/treks/not-a-real-trek","/experiences/not-a-real-journey",
 }
 const prefill = await (await fetch(origin + "/plan-your-trip?experience=Langtang%20Valley")).text();
 assert.match(prefill, /value="Langtang Valley"/, "Route enquiry prefill matches selection");
+for (const [slug, name] of [["poon-hill","Ghorepani & Poon Hill"],["annapurna-base-camp","Annapurna Base Camp"],["langtang-valley","Langtang Valley"],["everest-base-camp","Everest Base Camp"],["manaslu-circuit","Manaslu Circuit"]]) {
+  const form = await (await fetch(origin + "/plan-your-trip?experience=" + encodeURIComponent(name))).text();
+  assert.match(form, /aria-label="Route planning context"/, "Known route has server-rendered planning context");
+  for (const href of [`/treks/${slug}`, `/guides/nepal-trekking-arrival#${slug}`, `/guides/nepal-trekking-seasons-permits#${slug}`]) assert.ok(form.includes(`href="${href}"`), "Route planning context links to matching reference");
+}
+assert.match(prefill, /name="trekExperience"/);
+assert.match(prefill, /name="tripStyle"/);
+assert.match(prefill, /not establish fitness or confirm a group departure/);
+const genericPlan = await (await fetch(origin + "/plan-your-trip?experience=Custom%20idea")).text();
+assert.ok(!genericPlan.includes('aria-label="Route planning context"') && genericPlan.includes('value="Custom idea"'), "Generic ideas remain editable without false route context");
 const sitemap = await fetch(origin + "/sitemap.xml");
 assert.equal(sitemap.status, 200);
 assert.ok(!(await sitemap.text()).includes("<loc>"), "Preview sitemap has no indexable URLs");
@@ -118,7 +128,16 @@ assert.equal((await post({ ...inquiry, email: "invalid" })).status, 400, "Invali
 assert.equal((await post({ ...inquiry, travelers: "0" })).status, 400, "Invalid traveler count rejected");
 assert.equal((await post(inquiry, "https://example.invalid")).status, 403, "Foreign origin rejected");
 assert.equal((await post({ ...inquiry, website: "spam" })).status, 400, "Honeypot rejected");
+assert.equal((await post({...inquiry, trekExperience: "invented choice"})).status, 400, "Unknown experience preference rejected");
+assert.equal((await post({...inquiry, tripStyle: ["Flexible or undecided"]})).status, 400, "Non-string style rejected");
 assert.equal((await post(inquiry)).status, 201, "Valid inquiry saved");
+const trekInquiry = {...inquiry, id: crypto.randomUUID(), experience: "Langtang Valley", trekExperience: "First multi-day trek", tripStyle: "Traveling with my own group"};
+assert.equal((await post(trekInquiry)).status, 201, "Valid optional planning preferences saved");
+const trekSaved = JSON.parse(await readFile(`.local/inquiries/${trekInquiry.id}.json`, "utf8"));
+assert.equal(trekSaved.trekExperience, trekInquiry.trekExperience);
+assert.equal(trekSaved.tripStyle, trekInquiry.tripStyle);
+assert.equal((await post(trekInquiry)).status, 201, "Identical preference retry accepted");
+assert.equal((await post({...trekInquiry, tripStyle: "Flexible or undecided"})).status, 409, "Changed preference retry rejected");
 const saved = JSON.parse(await readFile(`.local/inquiries/${id}.json`, "utf8"));
 assert.equal(saved.message, inquiry.message, "Record is on disk before confirmation");
 assert.equal((await post(inquiry)).status, 201, "Retry uses same record");

@@ -137,3 +137,20 @@
 .steps li::marker { color:#c82d3f; font-weight:600; }
 
 @media (min-width: 768px) { .grid:has(> :last-child:nth-child(2)) { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+
+
+/* Route context is informative in both local and disabled hosted previews. */
+.planningRoute { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:24px; margin-bottom:24px; padding:24px; background:#f5f6f9; border:1px solid #e2e5eb; border-radius:12px; }
+.planningRoute h2 { font-size:clamp(1.5rem,3vw,2rem); margin-bottom:8px; }
+.planningRoute p { margin-bottom:8px; }
+.planningRoute .planningKicker { color:#535b6d; font-size:.75rem; font-weight:700; letter-spacing:.06em; }
+.planningRoute .small { color:#535b6d; font-size:.875rem; }
+.planningRoute dl { display:grid; gap:12px; }
+.planningRoute dt { color:#535b6d; font-size:.8rem; }
+.planningRoute dd { font-weight:600; margin:0; overflow-wrap:anywhere; }
+.planningLinks { display:flex; flex-wrap:wrap; gap:0 16px; margin-top:8px; }
+.formPanel :global(.field) { min-width:0; }
+.formPanel :global(.field) select { font-size:16px; min-width:0; }
+.formPanel :global(.form-section-title) { font-weight:700; padding-top:14px; border-top:1px solid #e2e5eb; margin:4px 0 0; }
+.formPanel :global(.form-section-help) { color:#535b6d; font-size:.875rem; line-height:1.5; font-weight:400; margin:5px 0 0; }
+@media(max-width:767px) { .planningRoute { grid-template-columns:1fr; padding:16px; gap:12px; } }
