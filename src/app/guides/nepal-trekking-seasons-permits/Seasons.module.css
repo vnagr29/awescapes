@@ -1,0 +1,34 @@
+.hero {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:36px;align-items:stretch}
+.hero>div {padding:20px 0}
+.hero h1 {font-size:clamp(2.6rem,5.5vw,4.5rem);max-width:16ch}
+.kicker,.months,.tag {font-size:.76rem;font-weight:800;letter-spacing:.1em;color:#a51e2e;margin-bottom:8px}
+.lede {font-size:1.15rem;max-width:58ch;margin-bottom:24px}
+.heroAside {background:#10152b;color:white;border-radius:18px;padding:32px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.heroAside .tag,.heroAside a {color:#ffda6b}
+.heroAside h2 {font-size:clamp(1.75rem,3vw,2.6rem);margin:0;max-width:17ch}
+.heroAside p {margin:0}
+.heroAside a {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.section {padding:32px 0;border-top:1px solid #e2e5eb;scroll-margin-top:100px}
+.section>p {max-width:80ch}
+.section a {text-decoration:underline;text-underline-offset:3px;color:#a51e2e}
+.seasonGrid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0}
+.season {border:1px solid #e2e5eb;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.season h3,.season p {margin:0}
+.season .tone {font-weight:700}
+.season .question {background:#f5f6f9;border-radius:8px;padding:12px;margin-top:auto;font-size:.9rem}
+.sourceLine {font-size:.9rem;color:#535b6d}
+.routeList {display:grid;gap:16px;margin-top:24px}
+.route {border:1px solid #e2e5eb;border-radius:14px;padding:22px;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.65fr);gap:16px 26px;scroll-margin-top:105px}
+.route h3 {margin-bottom:8px}
+.route p {margin-bottom:0}
+.route dl {margin:0;display:grid;gap:12px}
+.route dt {font-weight:750;margin:0 0 4px}
+.route dd {margin:0;line-height:1.6}
+.refs {grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 20px;border-top:1px solid #e2e5eb;padding:8px 0 0;list-style:none;margin:0}
+.refs a,.sources a {display:inline-flex;align-items:center;min-height:44px;font-size:.9rem}
+.confirm {max-width:80ch;padding-left:28px;margin:18px 0 24px;line-height:1.65}
+.confirm li {padding:7px 0}
+.sources {list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+@media(max-width:1050px){.seasonGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){.hero,.route,.sources{grid-template-columns:1fr;gap:16px}.hero>div{padding:6px 0}.heroAside,.route{padding:20px}.section{padding:24px 0}.seasonGrid{gap:12px}.season{padding:16px}}
+@media(max-width:520px){.seasonGrid{grid-template-columns:1fr}}

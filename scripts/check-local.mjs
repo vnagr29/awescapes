@@ -65,6 +65,12 @@ for (let index = 0; index < routes.length; index++) {
     assert.match(html,/creativecommons.org/,"Route photo licence link in HTML");
   }
   assert.match(html, /name="robots" content="[^"]*noindex/, `${route} is not indexable in preview`);
+  if (route === "/guides/nepal-trekking-seasons-permits") {
+    for (const term of ["Four seasons. Different trade-offs.", "One country, different permissions.", "Khumbu Trek-Card", "Restricted-area authorization", "30 December 2026", "BreadcrumbList", "https://dhm.gov.np/", "https://immigration.gov.np/trekking-permit", "https://epermit.ntnc.org.np/support"]) assert.ok(html.includes(term), `Season guide contains ${term}`);
+    for (const slug of ["poon-hill","annapurna-base-camp","langtang-valley","everest-base-camp","manaslu-circuit"]) { assert.ok(html.includes(`id="${slug}"`)); assert.ok(html.includes(`href="/treks/${slug}"`)); }
+  }
+  if (route.startsWith("/treks/")) assert.ok(html.includes(`href="/guides/nepal-trekking-seasons-permits#${route.split("/").pop()}"`), "Route links to its permit checks");
+  if (["/guides/nepal","/experiences/trekking","/guides/trekking-packing-checklist"].includes(route)) assert.match(html,/href="\/guides\/nepal-trekking-seasons-permits"/,"Season guide linked from relevant planning pages");
   if (route === "/guides/trekking-packing-checklist") {
     for (const text of ["Nepal trekking packing checklist.", "Pack the essentials.", "Insurance with the correct activity", "What changes with the season?", "Print checklist", "BreadcrumbList"]) assert.ok(html.includes(text), `Packing page HTML contains ${text}`);
     assert.equal((html.match(/type="checkbox"/g)||[]).length,19,"All packing items are in initial HTML");
