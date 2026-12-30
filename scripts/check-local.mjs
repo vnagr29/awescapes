@@ -34,11 +34,19 @@ for (let index = 0; index < routes.length; index++) {
     for (const text of ["How the route unfolds","Is this trek for you?", "Before you set off","Route references","Editorial preview","BreadcrumbList"]) assert.ok(html.includes(text), `Route guide contains ${text}`);
     assert.ok(html.includes(`rel="canonical" href="`) && html.includes(route), "Route guide canonical");
   }
+    assert.equal((html.match(/data-trek-photo=/g)||[]).length,5,"Five credited route photos in initial HTML");
+    assert.match(html,/CC BY-SA 4.0/,"Manaslu photo licence visible");
+    assert.match(html,/Wikimedia|commons.wikimedia.org/,"Photo sources linked");
   assert.match(html, /name="robots" content="[^"]*noindex/, "Comparison stays out of index");
   }
   if (route.startsWith("/treks/")) {
     for (const text of ["How the route unfolds","Is this trek for you?", "Before you set off","Route references","Editorial preview","BreadcrumbList"]) assert.ok(html.includes(text), `Route guide contains ${text}`);
     assert.ok(html.includes(`rel="canonical" href="`) && html.includes(route), "Route guide canonical");
+  }
+  if (route.startsWith("/treks/")) {
+    assert.ok(html.includes(`data-trek-photo="${route.split("/").pop()}"`),"Route photograph corresponds to slug");
+    assert.match(html,/commons.wikimedia.org/,"Route photo source link in HTML");
+    assert.match(html,/creativecommons.org/,"Route photo licence link in HTML");
   }
   assert.match(html, /name="robots" content="[^"]*noindex/, `${route} is not indexable in preview`);
   if (route === "/guides/trekking-packing-checklist") {

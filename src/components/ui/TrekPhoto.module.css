@@ -1,0 +1,7 @@
+.figure {margin:0;min-width:0}
+.frame {aspect-ratio:16/10;overflow:hidden;border-radius:12px;background:#e2e5eb}
+.photo {display:block;width:100%;height:100%;object-fit:cover}
+.caption {display:grid;gap:3px;margin:8px 0 0;line-height:1.4;color:#535b6d;font-size:.76rem;overflow-wrap:anywhere}
+.caption strong {color:#10152b;font-size:.84rem;font-weight:700}
+.caption a {text-decoration:underline;text-underline-offset:2px;color:inherit}
+.caption a:focus-visible {outline:3px solid #a51e2e;outline-offset:3px}

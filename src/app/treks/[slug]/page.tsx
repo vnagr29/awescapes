@@ -6,6 +6,7 @@ import { trekEditorials } from "@/data/trek-editorials";
 import { TravelBreadcrumbs, PlanningInvitation } from "@/components/discovery/TravelPageElements";
 import shared from "@/components/discovery/Discovery.module.css";
 import styles from "./TrekDetail.module.css";
+import { TrekPhoto } from "@/components/ui/TrekPhoto";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -27,9 +28,10 @@ export default async function TrekDetail({params}:Props) {
     <TravelBreadcrumbs items={[{label:"Trekking",href:"/experiences/trekking"},{label:route.name}]} />
     <header className={styles.hero}>
       <div className={styles.heroCopy}><p className={styles.kicker}>NEPAL · {route.region.toUpperCase()} · ROUTE GUIDE</p><h1>{route.name}</h1><p className={styles.subtitle}>{editorial.subtitle}</p><p>{editorial.intro}</p><div className={shared.actions}><Link href={plan} className={shared.primary}>Plan around this trek</Link><Link href="#route-stages" className={shared.secondary}>Explore the route</Link></div></div>
-      <div className={styles.heroFacts}><div className={styles.heroLine} aria-hidden="true"><span>↑</span> TREK ORIENTATION</div><dl><div><dt>Time to allow</dt><dd>{route.timeLabel}</dd></div><div><dt>Effort</dt><dd>{route.effortLabel}</dd></div><div><dt>Altitude landmark</dt><dd>{route.landmark}</dd></div><div><dt>Season to investigate</dt><dd>{route.season}</dd></div></dl><p>{editorial.landmarkNote}</p></div>
+      <TrekPhoto slug={route.slug} priority/>
     </header>
-    <p className={shared.notice}>Editorial preview of a real trekking route, not an operating itinerary or bookable package. No departures, inclusions, prices, or availability are confirmed.</p>
+    <div className={styles.heroFacts}><div className={styles.heroLine} aria-hidden="true"><span>↑</span> TREK ORIENTATION</div><dl><div><dt>Time to allow</dt><dd>{route.timeLabel}</dd></div><div><dt>Effort</dt><dd>{route.effortLabel}</dd></div><div><dt>Altitude landmark</dt><dd>{route.landmark}</dd></div><div><dt>Season to investigate</dt><dd>{route.season}</dd></div></dl><p>{editorial.landmarkNote}</p></div>
+    <p className={shared.notice}>Editorial preview of a real trekking route, not an operating itinerary or bookable package. No departures, inclusions, prices, or availability are confirmed. The credited photograph documents a location on or near the route, not an AweEscapes operating trip.</p>
     <div className={styles.layout}>
       <div className={styles.body} aria-label="Route guide">
         <nav aria-label="On this route" className={styles.contents}><a href="#route-stages">Route stages</a><a href="#fit">Is it for me?</a><a href="#prepare">Prepare</a><a href="#sources">Sources</a></nav>
