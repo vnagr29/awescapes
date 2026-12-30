@@ -2,7 +2,7 @@ import Image from "next/image";
 import { trekPhotos } from "@/data/trek-photos";
 import styles from "./TrekPhoto.module.css";
 
-export function TrekPhoto({slug,priority=false,sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1279px) 45vw, 580px"}:{slug:string;priority?:boolean;sizes?:string}){
+export function TrekPhoto({slug,priority=false,sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1023px) calc((100vw - 84px) / 2), (max-width: 1295px) calc((100vw - 128px) / 2), 584px"}:{slug:string;priority?:boolean;sizes?:string}){
   const photo=trekPhotos[slug];
   if(!photo) return null;
   return <figure className={styles.figure} data-trek-photo={slug}>

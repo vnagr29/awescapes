@@ -14,6 +14,7 @@ for (let index = 0; index < routes.length; index++) {
   assert.match(html, /<title>[^<]+<\/title>/, `${route} has a title`);
   assert.match(html, /name="description"/, `${route} has a description`);
   assert.match(html, /rel="canonical"/, `${route} has a canonical`);
+  assert.match(html, /<main id="main" tabindex="-1">/, `${route} supports keyboard skip-link focus`);
   if (hosted) assert.ok(html.includes(`rel="canonical" href="${origin}${route === "/" ? "" : route}"`) || (route === "/" && html.includes(`rel="canonical" href="${origin}/"`)), `${route} canonical matches staging origin`);
   for (const match of html.matchAll(/href="(\/[^" ]*)"/g)) {
     const href = match[1].replaceAll("&amp;", "&");
@@ -29,6 +30,8 @@ for (let index = 0; index < routes.length; index++) {
     for (const slug of ["poon-hill","annapurna-base-camp","langtang-valley","everest-base-camp","manaslu-circuit"]) assert.ok(html.includes(`href="/treks/${slug}"`), `Homepage links to ${slug}`);
     assert.equal((html.match(/data-trek-photo=/g)||[]).length,3,"Homepage includes three credited route photographs");
     assert.match(html,/commons.wikimedia.org/,"Homepage photo sources linked");
+    assert.match(html,/w=1440&amp;q=75 1440w/,"Responsive hero has a 1440px source candidate");
+    assert.match(html,/w=400&amp;q=75 400w/,"Responsive route cards have a 400px source candidate");
   }
   if (route === "/experiences/trekking") {
     for (const text of ["Five trails.", "Ghorepani &amp; Poon Hill", "Annapurna Base Camp", "Langtang Valley", "Everest Base Camp", "Manaslu Circuit", "Reset filters", "CDC altitude travel guidance", "Destination reference"]) assert.ok(html.includes(text), `Trek comparison contains ${text}`);
@@ -75,6 +78,7 @@ for (let index = 0; index < routes.length; index++) {
   }
   if (route.startsWith("/treks/")) {
     assert.ok(html.includes(`data-trek-photo="${route.split("/").pop()}"`),"Route photograph corresponds to slug");
+    assert.match(html, /role="region" aria-label="Route guide"/, "Route content uses a named landmark");
     assert.match(html,/commons.wikimedia.org/,"Route photo source link in HTML");
     assert.match(html,/creativecommons.org/,"Route photo licence link in HTML");
   }

@@ -29,6 +29,10 @@ export function JourneyExplorer() {
   const [category, setCategory] = useState("Trekking & Hiking");
   const choices = order.filter(experience => category === "all" || experience.category === category);
   const visible = category === "all" ? choices.slice(0, 3) : choices;
+  // Match the two-card layout as well as the three-card layout at desktop widths.
+  const photoSizes = visible.length === 2
+    ? "(max-width: 479px) calc(100vw - 34px), (max-width: 767px) calc((100vw - 48px) / 2), (max-width: 1023px) calc((100vw - 70px) / 2), (max-width: 1351px) calc((100vw - 94px) / 2), 629px"
+    : "(max-width: 479px) calc(100vw - 34px), (max-width: 767px) calc((100vw - 48px) / 2), (max-width: 1023px) calc((100vw - 90px) / 3), (max-width: 1351px) calc((100vw - 114px) / 3), 413px";
   return (
     <>
       <div className={styles.explorerHeading}>
@@ -42,7 +46,7 @@ export function JourneyExplorer() {
         {visible.map(experience => (
           <article key={experience.slug} className={styles.tripCard}>
             <Link href={`/experiences/${experience.slug}`} prefetch={false}>
-              <TravelPhoto media={experienceMedia[experience.slug] || homepageMedia.hero} ratio="wide" sizes="(max-width: 599px) 92vw, (max-width: 900px) 46vw, 400px" decorative />
+              <TravelPhoto media={experienceMedia[experience.slug] || homepageMedia.hero} ratio="wide" sizes={photoSizes} decorative />
               <div className={styles.tripBody}>
                 <h3>{experience.title}</h3>
                 <p>{experience.duration} <span aria-hidden="true">·</span> {experience.category}</p>

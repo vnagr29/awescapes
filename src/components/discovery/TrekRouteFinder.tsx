@@ -27,7 +27,7 @@ export function TrekRouteFinder() {
     {!matching.length && <div className={styles.empty}><p>No routes match both filters. Try a different time band or effort level. Never shorten a trek just to match your calendar.</p><button type="button" onClick={() => {setTime("any");setEffort("any");}}>Show all routes</button></div>}
     <div className={styles.grid}>
       {matching.map(route => <article className={styles.card} key={route.name}>
-        <TrekPhoto slug={route.slug}/><p className={styles.region}>{route.region}</p><h3>{route.name}</h3>
+        <TrekPhoto slug={route.slug} sizes="(max-width: 767px) calc(100vw - 66px), (max-width: 1023px) calc((100vw - 174px) / 2), (max-width: 1295px) calc((100vw - 206px) / 2), 545px"/><p className={styles.region}>{route.region}</p><h3>{route.name}</h3>
         <p className={styles.route}>{route.route}</p>
         <dl><div><dt>Time to allow</dt><dd>{route.timeLabel}</dd></div><div><dt>Effort</dt><dd>{route.effortLabel}</dd></div><div><dt>Altitude landmark</dt><dd>{route.landmark}</dd></div><div><dt>Season to investigate</dt><dd>{route.season}</dd></div></dl>
         <p>{route.reason}</p><p className={styles.consideration}>{route.consideration}</p>

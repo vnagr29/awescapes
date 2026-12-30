@@ -20,7 +20,7 @@ export function PhotoHomepage() {
   return (
     <div className={styles.home}>
       <section className={styles.hero} aria-labelledby="hero-title">
-        <div className={styles.heroPhoto}><TravelPhoto media={media.adventureHero} ratio="hero" sizes="(max-width: 767px) 100vw, 96vw" priority /></div>
+        <div className={styles.heroPhoto}><TravelPhoto media={media.adventureHero} ratio="hero" sizes="(max-width: 767px) calc(100vw - 24px), (max-width: 1435px) calc(100vw - 36px), 1400px" priority /></div>
         <div className={styles.heroCopy}>
           <h1 id="hero-title">Nepal, one trail<br className={styles.heroBreak} /> at a time<span>.</span></h1>
           <p>Discover Himalayan treks for your time, experience and spirit of adventure.</p>
@@ -38,7 +38,7 @@ export function PhotoHomepage() {
           <div className={styles.placeGrid}>
             {places.map(place => (
               <Link className={styles.placeTile} key={place.href} href={place.href} prefetch={false}>
-                <TravelPhoto media={place.photo} ratio="destination" sizes="(max-width: 599px) 45vw, (max-width: 900px) 30vw, 250px" decorative />
+                <TravelPhoto media={place.photo} ratio="destination" sizes={place.title === "Chitwan" ? "(max-width: 479px) calc(100vw - 32px), (max-width: 767px) calc((100vw - 52px) / 3), (max-width: 1023px) calc((100vw - 104px) / 5), (max-width: 1351px) calc((100vw - 128px) / 5), 245px" : "(max-width: 479px) calc((100vw - 42px) / 2), (max-width: 767px) calc((100vw - 52px) / 3), (max-width: 1023px) calc((100vw - 104px) / 5), (max-width: 1351px) calc((100vw - 128px) / 5), 245px"} decorative />
                 <span>{place.title}<Arrow /></span>
               </Link>
             ))}

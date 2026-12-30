@@ -3,11 +3,11 @@
 .hero { width: min(1400px, calc(100% - 36px)); margin: 0 auto; position: relative; isolation: isolate; min-height: 410px; height: clamp(410px, 38vw, 548px); border-radius: 18px; overflow: hidden; display: flex; align-items: center; }
 .heroPhoto { position: absolute; inset: 0; z-index: -2; }
 .heroPhoto > div { height: 100%; aspect-ratio: auto; }
-.hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(8,16,33,.82) 0%, rgba(8,16,33,.62) 26%, rgba(8,16,33,.12) 56%, transparent 78%), linear-gradient(0deg, rgba(8,16,33,.31),transparent 36%); }
+.hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(8,16,33,.82) 0%, rgba(8,16,33,.72) 32%, rgba(8,16,33,.60) 48%, transparent 82%), linear-gradient(0deg, rgba(8,16,33,.31),transparent 36%); }
 .heroCopy { color: #fff; padding: 0 clamp(28px, 5vw, 80px) 68px; width: 100%; }
 .heroCopy h1 { font-size: clamp(3rem,5.3vw,5.2rem); font-weight: 850; line-height: 1.01; letter-spacing: -.055em; max-width: 12ch; margin: 0 0 14px; text-wrap: initial; }
 .heroCopy h1 span { color: #ff5360; }
-.heroCopy p { font-size: clamp(1.05rem, 1.6vw, 1.36rem); font-weight: 500; margin: 0; line-height: 1.45; }
+.heroCopy p { font-size: clamp(1.05rem, 1.6vw, 1.36rem); font-weight: 500; margin: 0; line-height: 1.45; max-width: 34ch; }
 .heroAccent { height: 5px; width: 67px; border-radius: 4px; background: var(--sun); margin-top: 18px; }
 .discoveryBar { position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%); width: min(1080px, calc(100% - 80px)); display: flex; align-items: center; gap: 24px; padding: 16px 22px; background: #fff; border-radius: 13px; box-shadow: 0 10px 30px #10152b24; color: var(--ink); }
 .discoveryBar fieldset { border: 0; margin: 0; padding: 0; min-width: 0; flex: 1; display: flex; align-items: center; gap: 22px; }
@@ -83,7 +83,7 @@
   .container { width: calc(100% - 32px); }
   .hero { width: calc(100% - 24px); min-height: 0; height: auto; display: block; border-radius: 13px; }
   .heroPhoto { height: 355px; }
-  .hero::before { height: 355px; background: linear-gradient(90deg,#081021d6 0%,#0810217d 44%,#0810210a 100%),linear-gradient(0deg,#0810215c,transparent 55%); }
+  .hero::before { height: 355px; background: linear-gradient(90deg,#081021e0 0%,#081021be 48%,#08102199 74%,#08102128 100%),linear-gradient(0deg,#0810215c,transparent 55%); }
   .heroCopy { padding: 54px 21px 26px; min-height: 320px; display: flex; flex-direction: column; justify-content: center; }
   .heroCopy h1 { font-size: clamp(2.18rem,8.8vw,3.7rem); max-width: none; }
   .heroBreak { display: inline; }
@@ -97,7 +97,7 @@
   .section { padding-top: 29px; }
   .sectionHeading { align-items: flex-start; gap: 10px; }
   .sectionHeading h2,.explorerHeading h2 { font-size: 1.7rem; }
-  .sectionHeading .textLink { white-space: normal; flex-shrink: 0; font-size: .78rem; min-height: 36px; max-width: 115px; }
+  .sectionHeading .textLink { white-space: normal; flex-shrink: 0; font-size: .78rem; min-height: 44px; max-width: 115px; }
   .placeGrid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
   .placeTile > span { font-size: .86rem; padding: 10px; }
   .tripGrid,.guideGrid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }

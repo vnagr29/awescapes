@@ -240,3 +240,7 @@ h3 { font-family:inherit; font-weight:750; }
 .field input,.field textarea,.field select { background:#fff; border-color:#737b8c; }
 .inquiry-cta,.footer { background:var(--ink); }
 html { scroll-padding-top:86px; }
+
+/* Keep the keyboard skip destination clear of the sticky site header. */
+#main { scroll-margin-top: 84px; }
+@media (max-width: 1023px) { #main { scroll-margin-top: 72px; } }

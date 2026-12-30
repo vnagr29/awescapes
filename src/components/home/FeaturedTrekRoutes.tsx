@@ -18,7 +18,7 @@ export function FeaturedTrekRoutes() {
       <div className={styles.featuredRouteGrid}>
         {featured.map(route => (
           <article className={styles.featuredRoute} key={route.slug}>
-            <TrekPhoto slug={route.slug} sizes="(max-width: 767px) calc(100vw - 60px), (max-width: 1339px) 30vw, 390px" />
+            <TrekPhoto slug={route.slug} sizes="(max-width: 767px) calc(100vw - 58px), (max-width: 1023px) calc((100vw - 174px) / 3), (max-width: 1351px) calc((100vw - 198px) / 3), 385px" />
             <div className={styles.featuredRouteBody}>
               <p className={styles.routeRegion}>{route.region} · Route guide</p>
               <h3>{route.name}</h3>
