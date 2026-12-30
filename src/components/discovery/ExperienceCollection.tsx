@@ -20,7 +20,7 @@ export function ExperienceCollection({ collection }: {collection: (typeof collec
     {collection.slug==="trekking"&&<TrekRouteFinder />}
     <section className={styles.section} id="journeys"><div className={styles.headingRow}><h2>Journey ideas</h2><Link className={styles.textLink} href="/experiences">All experiences →</Link></div><div className={styles.grid}>{journeys.map(item=><ExperienceCard key={item.slug} experience={item}/>)}</div></section>
     <div className={styles.detailLayout}><article className={styles.article}><section><h2>What to consider when planning</h2><ul>{collection.considerations.map(text=><li key={text}>{text}</li>)}</ul><p>All itineraries, arrangements and suitability remain subject to confirmation before booking.</p></section></article>
-      {guide&&<aside className={styles.side}><h2>Helpful reading</h2><p>{guide.description}</p><Link className={styles.textLink} href={`/guides/${guide.slug}`}>{guide.title} →</Link></aside>}
+      {guide&&<aside className={styles.side}><h2>Helpful reading</h2><p>{guide.description}</p>{collection.slug==="trekking"&&<Link className={styles.textLink} href="/guides/trekking-packing-checklist">Interactive trekking packing checklist →</Link>}<Link className={styles.textLink} href={`/guides/${guide.slug}`}>{guide.title} →</Link></aside>}
     </div>
     <PlanningInvitation href={`/plan-your-trip?experience=${encodeURIComponent(collection.name)}`} label="Plan a journey"/>
   </div></div>;
