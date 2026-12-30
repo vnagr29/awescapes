@@ -2,6 +2,7 @@ import Link from "next/link";
 import { guides } from "@/data/content";
 import { homepageMedia, destinationMedia } from "@/data/homepage-media";
 import { TravelPhoto } from "@/components/ui/TravelPhoto";
+import { PhotoCredit } from "@/components/ui/PhotoCredit";
 import { HeroDiscovery, JourneyExplorer } from "./HomeDiscovery";
 import { FeaturedTrekRoutes } from "./FeaturedTrekRoutes";
 import styles from "@/app/home.module.css";
@@ -32,15 +33,18 @@ export function PhotoHomepage() {
         <FeaturedTrekRoutes />
         <section className={styles.section} aria-labelledby="destination-heading">
           <div className={styles.sectionHeading}>
-            <h2 id="destination-heading">Explore Nepal’s mountain regions</h2>
+            <h2 id="destination-heading">Mountain regions and places to unwind</h2>
             <Link className={styles.textLink} href="/destinations">All destinations <Arrow /></Link>
           </div>
           <div className={styles.placeGrid}>
             {places.map(place => (
-              <Link className={styles.placeTile} key={place.href} href={place.href} prefetch={false}>
+              <figure className={styles.placeFigure} key={place.href}>
+              <Link className={styles.placeTile} href={place.href} prefetch={false}>
                 <TravelPhoto media={place.photo} ratio="destination" sizes={place.title === "Chitwan" ? "(max-width: 479px) calc(100vw - 32px), (max-width: 767px) calc((100vw - 52px) / 3), (max-width: 1023px) calc((100vw - 104px) / 5), (max-width: 1351px) calc((100vw - 128px) / 5), 245px" : "(max-width: 479px) calc((100vw - 42px) / 2), (max-width: 767px) calc((100vw - 52px) / 3), (max-width: 1023px) calc((100vw - 104px) / 5), (max-width: 1351px) calc((100vw - 128px) / 5), 245px"} decorative />
                 <span>{place.title}<Arrow /></span>
               </Link>
+              <figcaption><PhotoCredit media={place.photo}/></figcaption>
+              </figure>
             ))}
           </div>
         </section>
@@ -78,7 +82,7 @@ export function PhotoHomepage() {
           <div><h2 id="closing-title">Your next trail starts here.</h2><p>Start planning a Nepal trek around your experience and available time.</p></div>
           <Link href="/tailor-made" className={styles.primary}>Plan a custom trip <Arrow /></Link>
         </section>
-        <p className={styles.preview}>Website preview · Credited route photographs show real locations. Other AI-generated concept imagery and sample trips are illustrative; operating details are not confirmed. Hosted enquiry submission is disabled.</p>
+        <p className={styles.preview}>Website preview · Credited route and destination photographs show real locations. Other AI-generated concept imagery and sample trips are illustrative; operating details are not confirmed. Hosted enquiry submission is disabled.</p>
       </div>
     </div>
   );

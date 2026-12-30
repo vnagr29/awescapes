@@ -111,7 +111,7 @@
   .filters { gap: 7px; }
   .filters button { padding: 9px 12px; font-size: .8rem; }
 }
-@media(max-width: 479px) { .placeGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } .placeTile > div { aspect-ratio: 1.2; } .placeTile:last-child { grid-column: 1/-1; } .placeTile:last-child > div { aspect-ratio: 2.8; } .tripGrid,.guideGrid { grid-template-columns: 1fr; } }
+@media(max-width: 479px) { .placeGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } .placeTile > div { aspect-ratio: 1.2; } .placeFigure:last-child { grid-column: 1/-1; } .placeFigure:last-child .placeTile > div { aspect-ratio: 2.8; } .tripGrid,.guideGrid { grid-template-columns: 1fr; } }
 @media(prefers-reduced-motion:reduce) { .home *, .home *::before,.home *::after { transition: none; animation: none; } .placeTile:hover img,.tripCard:hover img,.directionTile:hover img { transform: none; } }
 
 /* Trekking-first discovery: ordinary links stay functional without JavaScript. */
@@ -151,3 +151,6 @@
   .featuredRouteBody .outline { width:100%; }
   .featuredSection { scroll-margin-top:90px; }
 }
+
+.placeFigure { margin:0; min-width:0; }
+.placeFigure figcaption { margin:8px 2px 0; }

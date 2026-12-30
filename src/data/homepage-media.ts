@@ -1,3 +1,5 @@
+import { trekPhotos, type TrekPhotograph } from "./trek-photos";
+
 // Replace these concept records once authentic photography and rights are verified.
 export type TravelMedia = {
   src: string;
@@ -11,6 +13,7 @@ export type TravelMedia = {
   status: "placeholder" | "needs-review" | "approved";
   focalPoint: string;
   mobileFocalPoint?: string;
+  attribution?: { caption: string; license: string; licenseUrl: string };
 };
 
 function concept(file: string, alt: string, location: string, height: number, focalPoint = "center"): TravelMedia {
@@ -55,10 +58,22 @@ export const experienceMedia: Record<string, TravelMedia> = {
   "chitwan-birdlife-and-quiet-mornings": homepageMedia.wildlife,
   "pokhara-rest-and-explore": homepageMedia.lake,
 };
+// Credited documentary photography for geographic discovery, not operating evidence.
+// Review status is intentionally retained until the final brand/launch approval.
+function fromTrek(photo: TrekPhotograph, location: string): TravelMedia {
+  return {src:photo.src,width:photo.width,height:photo.height,alt:photo.alt,location,
+    source:photo.source,credit:photo.author,permission:photo.license,status:"needs-review",
+    focalPoint:photo.position ?? "center",attribution:{caption:photo.caption,license:photo.license,licenseUrl:photo.licenseUrl}};
+}
+function region(file: string, height: number, location: string, alt: string, caption: string, credit: string, source: string, focalPoint: string): TravelMedia {
+  return {src:`/images/regions/${file}.webp`,width:1100,height,location,alt,source,credit,
+    permission:"CC BY-SA 4.0",status:"needs-review",focalPoint,
+    attribution:{caption,license:"CC BY-SA 4.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/"}};
+}
 export const destinationMedia: Record<string, TravelMedia> = {
-  "kathmandu-valley": homepageMedia.stupa,
-  pokhara: homepageMedia.lake,
-  "annapurna-region": homepageMedia.ridge,
-  chitwan: homepageMedia.wildlife,
-  "everest-region": homepageMedia.hero,
+  "kathmandu-valley": region("kathmandu",825,"Boudhanath, Kathmandu","White Boudhanath stupa, its golden tower and prayer flags beneath a blue sky","Boudhanath stupa, Kathmandu","Deepacee","https://commons.wikimedia.org/wiki/File:Boudhanath_Stupa_in_sunny_day.jpg","78% 60%"),
+  pokhara: region("pokhara",733,"Phewa Lake, Pokhara","Colorful wooden boats on Phewa Lake below wooded hills","Boats on Phewa Lake, Pokhara","Innertruth108","https://commons.wikimedia.org/wiki/File:Phewa-Lake_Pokhara.jpg","center 70%"),
+  "annapurna-region": fromTrek(trekPhotos["annapurna-base-camp"],"Annapurna Base Camp area"),
+  chitwan: region("chitwan",693,"Chitwan National Park","A greater one-horned rhinoceros partly submerged in water","Rhinoceros in Chitwan National Park","Gerd Eichmann","https://commons.wikimedia.org/wiki/File:Chitwan-Nashorn-10-2013-gje.jpg","65% 45%"),
+  "everest-region": fromTrek(trekPhotos["everest-base-camp"],"Namche Bazaar, Khumbu"),
 };

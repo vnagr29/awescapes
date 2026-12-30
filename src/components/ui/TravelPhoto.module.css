@@ -11,3 +11,8 @@
   .wide { aspect-ratio: 3 / 2; }
   .editorial { aspect-ratio: 4 / 3; }
 }
+
+.credit { display:grid; gap:3px; min-width:0; font-size:.75rem; line-height:1.45; color:#535b6d; overflow-wrap:anywhere; }
+.credit strong { color:#10152b; font-size:.8rem; }
+.credit a { text-decoration:underline; text-underline-offset:2px; }
+.credit a:focus-visible { outline:3px solid #a51e2e; outline-offset:2px; }

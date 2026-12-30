@@ -26,7 +26,7 @@ export default async function DestinationPage({ params }: Props) {
   const planHref = `/plan-your-trip?experience=${encodeURIComponent(item.title)}`;
   return <div className={styles.page}><div className={styles.wrap}>
     <TravelMasthead title={item.title} description={item.subtitle + ". " + item.description} media={destinationMedia[item.slug] || homepageMedia.nepal} breadcrumbs={[{label:"Destinations",href:"/destinations"},{label:"Nepal",href:"/destinations/nepal"},{label:item.title}]} actions={[hasRoutes ? {href:"#trek-routes",label:"Explore trek routes"} : {href:"#experiences",label:"Explore journey ideas"},{href:planHref,label:"Plan your visit",secondary:true}]} />
-    <ConceptNotice />
+    <ConceptNotice>Website preview · Credited location photos show real places; other AI-generated concept imagery is illustrative. Journey details, prices and availability are not confirmed.</ConceptNotice>
     {hasRoutes && <RegionalTrekRoutes destination={slug} title={item.title} />}
     <div className={styles.detailLayout}>
       <div className={styles.article}>

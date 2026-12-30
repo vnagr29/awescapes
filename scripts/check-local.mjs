@@ -30,6 +30,7 @@ for (let index = 0; index < routes.length; index++) {
     for (const slug of ["poon-hill","annapurna-base-camp","langtang-valley","everest-base-camp","manaslu-circuit"]) assert.ok(html.includes(`href="/treks/${slug}"`), `Homepage links to ${slug}`);
     assert.equal((html.match(/data-trek-photo=/g)||[]).length,3,"Homepage includes three credited route photographs");
     assert.match(html,/commons.wikimedia.org/,"Homepage photo sources linked");
+    assert.equal((html.match(/data-photo-credit=/g)||[]).length,5,"Five real destination photo credits on home");
     assert.match(html,/w=1440&amp;q=75 1440w/,"Responsive hero has a 1440px source candidate");
     assert.match(html,/w=400&amp;q=75 400w/,"Responsive route cards have a 400px source candidate");
   }
@@ -40,6 +41,11 @@ for (let index = 0; index < routes.length; index++) {
     assert.match(html,/CC BY-SA 4.0/,"Manaslu photo licence visible");
     assert.match(html,/Wikimedia|commons.wikimedia.org/,"Photo sources linked");
   assert.match(html, /name="robots" content="[^"]*noindex/, "Comparison stays out of index");
+  }
+  if (["/destinations","/destinations/nepal"].includes(route)) assert.equal((html.match(/data-photo-credit=/g)||[]).length,5,"Five real destination photos credited in geographic discovery");
+  if (route.startsWith("/destinations/nepal/")) {
+    assert.equal((html.match(/data-photo-credit=/g)||[]).length,3,"Destination masthead and two related cards credit real location photos");
+    assert.match(html,/Credited location photos show real places/);
   }
   const regionalGuideSlugs = {
     "/destinations/nepal": ["poon-hill","annapurna-base-camp","langtang-valley","everest-base-camp","manaslu-circuit"],

@@ -170,3 +170,11 @@
 .faqSection :global(.faq) details a { margin-top:4px; overflow-wrap:anywhere; }
 @media(max-width:1023px) { .faqLayout { grid-template-columns:1fr; gap:20px; } .faqSection { scroll-margin-top:88px; } }
 @media(max-width:480px) { .faqTopics a { width:100%; } }
+
+/* Separate credit links from the primary destination navigation link. */
+.creditedCard { flex-direction:column; }
+.creditedCard > a { flex:1; }
+.cardCredit { padding:12px 20px; border-top:1px solid #e2e5eb; }
+.mastheadPhoto { margin:0; min-width:0; }
+.mastheadPhoto > div { border-radius:12px; }
+.mastheadPhoto figcaption { margin:8px 0 0; }
