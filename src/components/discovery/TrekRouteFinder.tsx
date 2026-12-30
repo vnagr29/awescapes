@@ -30,7 +30,7 @@ export function TrekRouteFinder() {
         <p className={styles.route}>{route.route}</p>
         <dl><div><dt>Time to allow</dt><dd>{route.timeLabel}</dd></div><div><dt>Effort</dt><dd>{route.effortLabel}</dd></div><div><dt>Altitude landmark</dt><dd>{route.landmark}</dd></div><div><dt>Season to investigate</dt><dd>{route.season}</dd></div></dl>
         <p>{route.reason}</p><p className={styles.consideration}>{route.consideration}</p>
-        <div className={styles.actions}><Link href={`/plan-your-trip?experience=${encodeURIComponent(route.name)}`} className={styles.action}>Explore this idea →</Link><a href={route.source}>Destination reference</a></div>
+        <div className={styles.actions}><Link href={`/treks/${route.slug}`} className={styles.action}>Explore route guide →</Link><a href={route.source}>Destination reference</a></div>
       </article>)}
     </div>
     <aside className={styles.safety}><h3>Before you choose a route</h3><p>All high-altitude journeys need an appropriate acclimatization plan. Do not ascend with altitude illness symptoms; if symptoms worsen while resting, descend and seek help. Check current guide, TIMS, protected-area and restricted-area permit requirements for your exact route. Verify insurance covering trek altitude and evacuation with your provider.</p><ul><li><a href={trekSources.altitude}>CDC altitude travel guidance</a></li><li><a href={trekSources.permits}>Nepal Tourism Board: TIMS and guide requirements</a></li><li><a href={trekSources.restricted}>Nepal Tourism Board: restricted-area permits</a></li></ul></aside>

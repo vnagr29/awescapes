@@ -30,13 +30,21 @@ for (let index = 0; index < routes.length; index++) {
   if (route === "/experiences/trekking") {
     for (const text of ["Five trails.", "Ghorepani &amp; Poon Hill", "Annapurna Base Camp", "Langtang Valley", "Everest Base Camp", "Manaslu Circuit", "Reset filters", "CDC altitude travel guidance", "Destination reference"]) assert.ok(html.includes(text), `Trek comparison contains ${text}`);
     assert.match(html, /href="#compare-treks"/, "Masthead jumps to route comparison");
-    assert.match(html, /name="robots" content="[^"]*noindex/, "Comparison stays out of index");
+    if (route.startsWith("/treks/")) {
+    for (const text of ["How the route unfolds","Is this trek for you?", "Before you set off","Route references","Editorial preview","BreadcrumbList"]) assert.ok(html.includes(text), `Route guide contains ${text}`);
+    assert.ok(html.includes(`rel="canonical" href="`) && html.includes(route), "Route guide canonical");
+  }
+  assert.match(html, /name="robots" content="[^"]*noindex/, "Comparison stays out of index");
+  }
+  if (route.startsWith("/treks/")) {
+    for (const text of ["How the route unfolds","Is this trek for you?", "Before you set off","Route references","Editorial preview","BreadcrumbList"]) assert.ok(html.includes(text), `Route guide contains ${text}`);
+    assert.ok(html.includes(`rel="canonical" href="`) && html.includes(route), "Route guide canonical");
   }
   assert.match(html, /name="robots" content="[^"]*noindex/, `${route} is not indexable in preview`);
   if (route.startsWith("/guides/") || route.startsWith("/stories/")) assert.match(html, /Original editorial preview/, "Article is labeled as preview");
   if (route.startsWith("/experiences/") && !["/experiences/trekking","/experiences/culture","/experiences/wildlife","/experiences/slow-travel"].includes(route)) assert.match(html, /An itinerary idea/, "Itinerary is in initial HTML");
 }
-for (const route of ["/experiences/not-a-real-journey", "/destinations/nepal/not-a-real-place", "/guides/not-a-real-article", "/stories/not-a-real-article", "/travel-abroad/not-a-real-style"]) {
+for (const route of ["/treks/not-a-real-trek","/experiences/not-a-real-journey", "/destinations/nepal/not-a-real-place", "/guides/not-a-real-article", "/stories/not-a-real-article", "/travel-abroad/not-a-real-style"]) {
   assert.equal((await fetch(origin + route)).status, 404, `${route} returns 404`);
 }
 const prefill = await (await fetch(origin + "/plan-your-trip?experience=Langtang%20Valley")).text();
