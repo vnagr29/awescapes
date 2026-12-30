@@ -71,6 +71,16 @@ for (let index = 0; index < routes.length; index++) {
   }
   if (route.startsWith("/treks/")) assert.ok(html.includes(`href="/guides/nepal-trekking-seasons-permits#${route.split("/").pop()}"`), "Route links to its permit checks");
   if (["/guides/nepal","/experiences/trekking","/guides/trekking-packing-checklist"].includes(route)) assert.match(html,/href="\/guides\/nepal-trekking-seasons-permits"/,"Season guide linked from relevant planning pages");
+  if (route === "/guides/nepal-trekking-arrival") {
+    for (const term of ["From landing to trailhead.", "Four steps around the trek.", "Five trails, different ways in.", "Ramechhap", "Before you confirm a quote.", "30 December 2026", "BreadcrumbList", "https://immigration.gov.np/visa-information", "https://taraair.com/"]) assert.ok(html.includes(term), `Arrival guide contains ${term}`);
+    for (const slug of ["poon-hill","annapurna-base-camp","langtang-valley","everest-base-camp","manaslu-circuit"]) {
+      assert.ok(html.includes(`id="${slug}"`));
+      assert.ok(html.includes(`href="/treks/${slug}"`));
+      assert.ok(html.includes(`href="/guides/nepal-trekking-seasons-permits#${slug}"`));
+    }
+  }
+  if (route.startsWith("/treks/")) assert.ok(html.includes(`href="/guides/nepal-trekking-arrival#${route.split("/").pop()}"`), "Route links to its access checks");
+  if (["/guides/nepal","/experiences/trekking","/guides/nepal-trekking-seasons-permits"].includes(route)) assert.match(html,/href="\/guides\/nepal-trekking-arrival"/,"Arrival guide linked from relevant planning pages");
   if (route === "/guides/trekking-packing-checklist") {
     for (const text of ["Nepal trekking packing checklist.", "Pack the essentials.", "Insurance with the correct activity", "What changes with the season?", "Print checklist", "BreadcrumbList"]) assert.ok(html.includes(text), `Packing page HTML contains ${text}`);
     assert.equal((html.match(/type="checkbox"/g)||[]).length,19,"All packing items are in initial HTML");
