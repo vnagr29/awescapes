@@ -23,6 +23,7 @@ export default async function TrekDetail({params}:Props) {
   const route = trekRoutes.find(item => item.slug === slug);
   const editorial = trekEditorials[slug];
   if (!route || !editorial) notFound();
+  const regionDestination = route.region === "Annapurna" ? { path: "/destinations/nepal/annapurna-region", label: "Explore the Annapurna region" } : route.region === "Khumbu" ? { path: "/destinations/nepal/everest-region", label: "Explore the Everest region" } : { path: "/destinations/nepal", label: "Explore other Nepal destinations" };
   const plan = `/plan-your-trip?experience=${encodeURIComponent(route.name)}`;
   return <div className={shared.page}><div className={shared.wrap}>
     <TravelBreadcrumbs items={[{label:"Trekking",href:"/experiences/trekking"},{label:route.name}]} />
@@ -42,7 +43,7 @@ export default async function TrekDetail({params}:Props) {
       </div>
       <aside className={shared.side} aria-label="Plan this trek"><p className={styles.kicker}>MAKE IT YOURS</p><h2>Start with your pace.</h2><p>Tell us when you want to travel, who is coming and what kind of trekking you've done before.</p><Link href={plan} className={shared.primary}>Plan around {route.name}</Link><p className={shared.small}>Staging preview: enquiry delivery disabled. No booking is made.</p><Link href="/experiences/trekking#compare-treks" className={shared.textLink}>Compare all five routes →</Link></aside>
     </div>
-    <section className={styles.alternatives}><h2>Other trails to explore</h2><div>{trekRoutes.filter(item=>item.slug!==slug).map(item=><Link key={item.slug} href={`/treks/${item.slug}`}><strong>{item.name} →</strong><span>{item.effortLabel}</span></Link>)}</div></section>
+    <section className={styles.alternatives}><h2>Other trails to explore</h2><p><Link href={regionDestination.path} className={shared.textLink}>{regionDestination.label} →</Link></p><div>{trekRoutes.filter(item=>item.slug!==slug).map(item=><Link key={item.slug} href={`/treks/${item.slug}`}><strong>{item.name} →</strong><span>{item.effortLabel}</span></Link>)}</div></section>
     <PlanningInvitation title="Your route, your pace." description="Start a planning enquiry with this route already selected." href={plan} label="Plan this trek"/>
   </div></div>;
 }

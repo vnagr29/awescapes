@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { destinations, experiences, faqs, guides } from "@/data/content";
 import { destinationMedia, homepageMedia } from "@/data/homepage-media";
+import { RegionalTrekRoutes, regionalTreks } from "@/components/discovery/RegionalTrekRoutes";
 import { ExperienceCard } from "@/components/discovery/ExperienceCard";
 import { DestinationCard } from "@/components/discovery/DestinationCard";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
@@ -21,10 +22,12 @@ export default async function DestinationPage({ params }: Props) {
   const { slug } = await params;
   const item = destinations.find(item => item.slug === slug);
   if (!item) notFound();
+  const hasRoutes = regionalTreks(slug).length > 0;
   const planHref = `/plan-your-trip?experience=${encodeURIComponent(item.title)}`;
   return <div className={styles.page}><div className={styles.wrap}>
-    <TravelMasthead title={item.title} description={item.subtitle + ". " + item.description} media={destinationMedia[item.slug] || homepageMedia.nepal} breadcrumbs={[{label:"Destinations",href:"/destinations"},{label:"Nepal",href:"/destinations/nepal"},{label:item.title}]} actions={[{href:"#experiences",label:"Explore journey ideas"},{href:planHref,label:"Plan your visit",secondary:true}]} />
+    <TravelMasthead title={item.title} description={item.subtitle + ". " + item.description} media={destinationMedia[item.slug] || homepageMedia.nepal} breadcrumbs={[{label:"Destinations",href:"/destinations"},{label:"Nepal",href:"/destinations/nepal"},{label:item.title}]} actions={[hasRoutes ? {href:"#trek-routes",label:"Explore trek routes"} : {href:"#experiences",label:"Explore journey ideas"},{href:planHref,label:"Plan your visit",secondary:true}]} />
     <ConceptNotice />
+    {hasRoutes && <RegionalTrekRoutes destination={slug} title={item.title} />}
     <div className={styles.detailLayout}>
       <div className={styles.article}>
         <nav className={styles.contents} aria-label="Destination sections"><a href="#overview">Overview</a><a href="#planning">Planning</a><a href="#experiences">Journey ideas</a><a href="#questions">FAQs</a></nav>
@@ -34,7 +37,7 @@ export default async function DestinationPage({ params }: Props) {
       </div>
       <aside className={styles.side}><h2>Plan your visit.</h2><p>Share your travel interests and preferred pace.</p><Link href={planHref} className={styles.primary}>Plan your visit</Link><p className={styles.small}>Preview only; no booking or team notification.</p></aside>
     </div>
-    <section className={styles.section} id="experiences"><h2>Experience ideas in {item.title}</h2><div className={styles.grid}>{experiences.filter(experience=>experience.destination===slug).map(experience=><ExperienceCard key={experience.slug} experience={experience} />)}</div></section>
+    <section className={styles.section} id="experiences"><h2>Sample experience ideas in {item.title}</h2><div className={styles.grid}>{experiences.filter(experience=>experience.destination===slug).map(experience=><ExperienceCard key={experience.slug} experience={experience} />)}</div></section>
     <section className={styles.section}><div className={styles.headingRow}><h2>More places in Nepal</h2><Link className={styles.textLink} href="/destinations/nepal">All destinations →</Link></div><div className={styles.grid}>{destinations.filter(destination=>destination.slug!==slug).slice(0,2).map(destination=><DestinationCard key={destination.slug} destination={destination} />)}</div></section>
     <PlanningInvitation href={planHref} label="Plan your visit" />
   </div></div>;

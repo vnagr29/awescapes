@@ -33,15 +33,28 @@ for (let index = 0; index < routes.length; index++) {
   if (route === "/experiences/trekking") {
     for (const text of ["Five trails.", "Ghorepani &amp; Poon Hill", "Annapurna Base Camp", "Langtang Valley", "Everest Base Camp", "Manaslu Circuit", "Reset filters", "CDC altitude travel guidance", "Destination reference"]) assert.ok(html.includes(text), `Trek comparison contains ${text}`);
     assert.match(html, /href="#compare-treks"/, "Masthead jumps to route comparison");
-    if (route.startsWith("/treks/")) {
-    for (const text of ["How the route unfolds","Is this trek for you?", "Before you set off","Route references","Editorial preview","BreadcrumbList"]) assert.ok(html.includes(text), `Route guide contains ${text}`);
-    assert.ok(html.includes(`rel="canonical" href="`) && html.includes(route), "Route guide canonical");
-  }
     assert.equal((html.match(/data-trek-photo=/g)||[]).length,5,"Five credited route photos in initial HTML");
     assert.match(html,/CC BY-SA 4.0/,"Manaslu photo licence visible");
     assert.match(html,/Wikimedia|commons.wikimedia.org/,"Photo sources linked");
   assert.match(html, /name="robots" content="[^"]*noindex/, "Comparison stays out of index");
   }
+  const regionalGuideSlugs = {
+    "/destinations/nepal": ["poon-hill","annapurna-base-camp","langtang-valley","everest-base-camp","manaslu-circuit"],
+    "/destinations/nepal/annapurna-region": ["poon-hill","annapurna-base-camp"],
+    "/destinations/nepal/everest-region": ["everest-base-camp"],
+  }[route];
+  if (regionalGuideSlugs) {
+    assert.match(html, /id="trek-routes"/, "Real routes have a dedicated destination section");
+    assert.match(html, /href="#trek-routes"/, "Masthead jumps to the real route section");
+    assert.equal((html.match(/data-trek-photo=/g)||[]).length, regionalGuideSlugs.length, "Regional images match the real routes");
+    for (const slug of regionalGuideSlugs) assert.ok(html.includes(`href="/treks/${slug}"`), `Destination links to ${slug}`);
+    assert.match(html, /not operating itineraries or confirmed departures/, "Editorial routes distinguished from trip inventory");
+  }
+  if (route.startsWith("/treks/")) {
+    const destination = ["/treks/poon-hill","/treks/annapurna-base-camp"].includes(route) ? "annapurna-region" : route === "/treks/everest-base-camp" ? "everest-region" : "";
+    assert.ok(html.includes(`href="/destinations/nepal${destination ? "/" + destination : ""}"`), "Route links back to the relevant destination");
+  }
+  if (route === "/guides/nepal") assert.match(html, /href="\/experiences\/trekking#compare-treks"/, "Nepal guide hub links to route comparison");
   if (route.startsWith("/treks/")) {
     for (const text of ["How the route unfolds","Is this trek for you?", "Before you set off","Route references","Editorial preview","BreadcrumbList"]) assert.ok(html.includes(text), `Route guide contains ${text}`);
     assert.ok(html.includes(`rel="canonical" href="`) && html.includes(route), "Route guide canonical");
