@@ -154,3 +154,19 @@
 .formPanel :global(.form-section-title) { font-weight:700; padding-top:14px; border-top:1px solid #e2e5eb; margin:4px 0 0; }
 .formPanel :global(.form-section-help) { color:#535b6d; font-size:.875rem; line-height:1.5; font-weight:400; margin:5px 0 0; }
 @media(max-width:767px) { .planningRoute { grid-template-columns:1fr; padding:16px; gap:12px; } }
+
+/* Native, crawlable FAQ topics and disclosures; no JS needed. */
+.faqTopics { display:flex; flex-wrap:wrap; gap:8px; padding-block:8px 24px; }
+.faqTopics a { display:inline-flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; padding:10px 16px; border:1px solid #e2e5eb; border-radius:8px; font-weight:600; line-height:1.4; }
+.faqTopics a:hover { border-color:#c82d3f; color:#c82d3f; }
+.faqTopics a span { color:#c82d3f; }
+.faqLayout { display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,320px); gap:40px; align-items:start; }
+.faqSection { scroll-margin-top:112px; padding:28px 0; border-top:1px solid #e2e5eb; }
+.faqSection h2 { font-size:clamp(1.55rem,3vw,2.2rem); margin:0 0 8px; }
+.faqSection > p { color:#535b6d; margin-bottom:16px; }
+.faqSection :global(.faq) summary { cursor:pointer; }
+.faqSection :global(.faq) details { padding-block:12px; }
+.faqSection :global(.faq) details p { color:#535b6d; }
+.faqSection :global(.faq) details a { margin-top:4px; overflow-wrap:anywhere; }
+@media(max-width:1023px) { .faqLayout { grid-template-columns:1fr; gap:20px; } .faqSection { scroll-margin-top:88px; } }
+@media(max-width:480px) { .faqTopics a { width:100%; } }

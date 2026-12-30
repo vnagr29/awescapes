@@ -54,6 +54,20 @@ for (let index = 0; index < routes.length; index++) {
     const destination = ["/treks/poon-hill","/treks/annapurna-base-camp"].includes(route) ? "annapurna-region" : route === "/treks/everest-base-camp" ? "everest-region" : "";
     assert.ok(html.includes(`href="/destinations/nepal${destination ? "/" + destination : ""}"`), "Route links back to the relevant destination");
   }
+  if (route === "/faqs") {
+    for (const section of ["choosing","preparing","arrangements","preview-status"]) assert.ok(html.includes(`id="${section}"`) && html.includes(`href="#${section}"`), "FAQ topic has native anchor");
+    assert.equal((html.match(/data-trek-faq=/g)||[]).length,10,"Ten trekking FAQ answers in initial HTML");
+    for (const phrase of ["Traveling without your own companions", "AweEscapes has no confirmed departures", "No availability, prices or live enquiry delivery", "What is ready on AweEscapes?"]) assert.ok(html.includes(phrase), "FAQ makes operational status explicit");
+    for (const href of ["/treks/poon-hill","/guides/nepal-trekking-seasons-permits","/guides/nepal-trekking-arrival","/guides/trekking-packing-checklist","/responsible-travel","/privacy"]) assert.ok(html.includes(`href="${href}"`), "FAQ links further guidance");
+  }
+  if (route === "/responsible-travel") {
+    assert.equal((html.match(/<strong>Ask before booking:<\/strong>/g)||[]).length,5,"Five responsible-travel operator questions");
+    assert.match(html,/not claims of AweEscapes operating practices/);
+    assert.match(html,/trade.ntb.gov.np\/travel-essentials\/responsible-tourism/);
+  }
+  if (route === "/guides/nepal") assert.match(html,/href="\/faqs"/,"Planning hub links FAQ");
+  if (route === "/experiences/trekking") assert.match(html,/href="\/faqs#choosing"/,"Route finder links choosing FAQ");
+  if (route === "/plan-your-trip") assert.match(html,/href="\/faqs#arrangements"/,"Planning form links quote checklist FAQ");
   if (route === "/guides/nepal") assert.match(html, /href="\/experiences\/trekking#compare-treks"/, "Nepal guide hub links to route comparison");
   if (route.startsWith("/treks/")) {
     for (const text of ["How the route unfolds","Is this trek for you?", "Before you set off","Route references","Editorial preview","BreadcrumbList"]) assert.ok(html.includes(text), `Route guide contains ${text}`);
