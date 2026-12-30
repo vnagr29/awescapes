@@ -178,3 +178,22 @@
 .mastheadPhoto { margin:0; min-width:0; }
 .mastheadPhoto > div { border-radius:12px; }
 .mastheadPhoto figcaption { margin:8px 0 0; }
+
+/* Regional orientation: two concise facts, then readable source-backed sections. */
+.destinationFacts { grid-template-columns:repeat(2,minmax(0,1fr)); margin-bottom:16px; }
+.destinationFacts > div { border-bottom:0; }
+.destinationFacts > div:last-child { border-right:0; }
+.destinationLinks { list-style:none !important; padding-left:0 !important; }
+.destinationLinks li { margin:0 !important; }
+.destinationLinks a { overflow-wrap:anywhere; }
+.destinationSteps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:24px; }
+.destinationStep { border:1px solid #e2e5eb; border-radius:12px; padding:20px; min-width:0; }
+.destinationStep h3 { font-size:1.3rem; margin:4px 0 12px; }
+.destinationStep p { margin-bottom:12px; }
+.destinationStep .textLink { display:flex; }
+@media(max-width:767px) {
+  .destinationFacts, .destinationSteps { grid-template-columns:1fr; }
+  .destinationFacts > div { border-right:0; border-bottom:1px solid #e2e5eb; }
+  .destinationFacts > div:last-child { border-bottom:0; }
+  .destinationStep { padding:16px; }
+}

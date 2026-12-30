@@ -46,7 +46,19 @@ for (let index = 0; index < routes.length; index++) {
   if (route.startsWith("/destinations/nepal/")) {
     assert.equal((html.match(/data-photo-credit=/g)||[]).length,3,"Destination masthead and two related cards credit real location photos");
     assert.match(html,/Credited location photos show real places/);
+    for (const section of ["overview","planning","questions","references"]) assert.match(html,new RegExp('id="'+section+'"'),"Destination has distinct original orientation");
+    assert.equal((html.match(/<section id="questions">([\s\S]*?)<\/section>/)?.[1].match(/<details(?:\s|>)/g)||[]).length,2,"Two destination-specific native FAQs");
+    assert.match(html,/Geographic background reviewed 31 December 2026/);
+    const expected = {
+      "kathmandu-valley": ["/guides/nepal-trekking-arrival","/destinations/nepal/everest-region","/destinations/nepal/pokhara","https://ntb.gov.np/en/kathmandu-valley"],
+      "pokhara": ["/guides/nepal-trekking-arrival#poon-hill","/destinations/nepal/annapurna-region","/destinations/nepal/kathmandu-valley","https://ntb.gov.np/en/pokhara"],
+      "annapurna-region": ["/guides/nepal-trekking-seasons-permits#poon-hill","/guides/nepal-trekking-seasons-permits#annapurna-base-camp","/destinations/nepal/pokhara","https://ntb.gov.np/annapurnaregion"],
+      "everest-region": ["/guides/nepal-trekking-arrival#lukla","/guides/nepal-trekking-seasons-permits#everest-base-camp","/destinations/nepal/kathmandu-valley","https://ntb.gov.np/en/everest"],
+      "chitwan": ["/responsible-travel","/guides/nepal-trekking-arrival","/destinations/nepal/pokhara","https://ntb.gov.np/chitwan"],
+    }[route.split("/").at(-1)];
+    for (const href of expected) assert.ok(html.includes('href="'+href+'"'),"Relevant source or planning link: "+href);
   }
+  if (route === "/destinations/nepal") for (const value of ["Build a journey around your trek","01 · ARRIVE","02 · WALK","03 · UNWIND","/guides/nepal-trekking-seasons-permits"]) assert.ok(html.includes(value),"Nepal journey hub: "+value);
   const regionalGuideSlugs = {
     "/destinations/nepal": ["poon-hill","annapurna-base-camp","langtang-valley","everest-base-camp","manaslu-circuit"],
     "/destinations/nepal/annapurna-region": ["poon-hill","annapurna-base-camp"],
