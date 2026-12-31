@@ -17,7 +17,7 @@ export function generateStaticParams() { return [...experiences, ...collections]
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const collection = collections.find(item => item.slug === slug);
-  if (collection) return {...pageMetadata(collection.title,collection.description,`/experiences/${slug}`),robots:{index:false,follow:true}};
+  if (collection) return pageMetadata(collection.title,collection.description,`/experiences/${slug}`);
   const item = experiences.find(item => item.slug === slug);
   return item ? pageMetadata(item.title, item.description, `/experiences/${slug}`) : {};
 }

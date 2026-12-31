@@ -10,7 +10,7 @@ export const dynamicParams=false;
 export function generateStaticParams(){return outboundStyles.map(item=>({slug:item.slug}));}
 export async function generateMetadata({params}:Props){
   const {slug}=await params; const item=outboundStyles.find(entry=>entry.slug===slug);
-  return item?{...pageMetadata(`${item.title} from Nepal`,item.description,`/travel-abroad/${slug}`),robots:{index:false,follow:true}}:{};
+  return item?pageMetadata(`${item.title} from Nepal`,item.description,`/travel-abroad/${slug}`):{};
 }
 export default async function OutboundStylePage({params}:Props){
   const {slug}=await params; const item=outboundStyles.find(entry=>entry.slug===slug); if(!item)notFound();

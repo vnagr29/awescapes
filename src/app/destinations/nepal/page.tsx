@@ -8,7 +8,7 @@ import { ConceptNotice, TravelMasthead, PlanningInvitation } from "@/components/
 import styles from "@/components/discovery/Discovery.module.css";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata("Nepal travel: trekking, culture and nature", "Discover Kathmandu Valley, Pokhara, Annapurna, Everest and Chitwan, and find Nepal trekking and holiday ideas.", "/destinations/nepal");
+export const metadata = pageMetadata("Plan a Nepal trek: regions & gateways", "Find five trekking route guides and plan the days around your trek in Kathmandu, Pokhara, Annapurna, Everest and Chitwan.", "/destinations/nepal");
 export default function NepalPage() {
   return <div className={styles.page}><div className={styles.wrap}>
     <TravelMasthead title="Nepal, beyond the trail." description="Choose a Himalayan trek, then shape the journey around it: Kathmandu heritage, an Annapurna gateway in Pokhara or a lowland wildlife chapter." breadcrumbs={[{label:"Destinations",href:"/destinations"},{label:"Nepal"}]} media={homepageMedia.nepal} actions={[{href:"#trek-routes",label:"Find your trek"},{href:"#places",label:"Explore places",secondary:true}]} />

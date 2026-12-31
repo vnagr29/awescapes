@@ -35,7 +35,7 @@ const access: Record<string,{gateway:string;description:string;check:string;sour
   "manaslu-circuit": {gateway:"Road access · remote circuit",description:"Plan the start and finish separately: this circuit can connect to the Annapurna area after the high pass. Road access, permit zones and the walking stages need to be agreed together.",check:"Confirm road pickup and exit, permit arrangements, weather and alternative logistics.",source:sources.manaslu},
 };
 
-export const metadata = {...pageMetadata("Nepal trekking arrival and travel logistics", "Plan your arrival in Nepal, trek transfers, Lukla flight contingencies, visa checks and the questions to ask before booking five Himalayan trekking routes.", "/guides/nepal-trekking-arrival"),robots:{index:false,follow:true}};
+export const metadata = pageMetadata("Nepal trekking arrival and travel logistics", "Plan your arrival in Nepal, trek transfers, Lukla flight contingencies, visa checks and the questions to ask before booking five Himalayan trekking routes.", "/guides/nepal-trekking-arrival");
 
 export default function NepalTrekArrivalPage(){
   return <div className={shared.page}><div className={shared.wrap}>

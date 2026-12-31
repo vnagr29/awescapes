@@ -4,7 +4,7 @@ import { ConceptNotice, PlanningInvitation, TravelMasthead } from "@/components/
 import styles from "@/components/discovery/Discovery.module.css";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata("About AweEscapes", "Discover the idea behind AweEscapes: a trek-first vision for thoughtful Nepal adventure, shaped by curiosity, preparation and pace.", "/about");
+export const metadata = pageMetadata("About our Nepal trekking vision", "Discover the idea behind AweEscapes: a trek-first vision for thoughtful Nepal adventure, shaped by curiosity, preparation and pace.", "/about");
 const principles = [
   {title:"Curated, not crowded",text:"The intention is to shape a journey around what matters to the traveler rather than rush through a list of landmarks."},
   {title:"Experiences over itineraries",text:"Think about what you would like to see, feel and do, then choose places and activities to suit those interests."},

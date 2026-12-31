@@ -5,7 +5,7 @@ import { ConceptNotice, PlanningInvitation, TravelMasthead } from "@/components/
 import styles from "@/components/discovery/Discovery.module.css";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {...pageMetadata("Nepal travel planning guide", "Find practical travel-planning articles for Nepal itineraries, trekking, packing and your preferred pace.", "/guides/nepal"),robots:{index:false,follow:true}};
+export const metadata = pageMetadata("Nepal trek preparation & planning hub", "Start with five trek options, then plan seasonal conditions, permits, equipment, arrival logistics and the questions to ask an operator.", "/guides/nepal");
 export default function NepalGuideHub(){
   const articles=guides.filter(item=>item.category!=="Outbound travel");
   return <div className={styles.page}><div className={styles.wrap}>

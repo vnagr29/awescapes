@@ -12,14 +12,15 @@ Connect useful traveler questions with destinations and verified experiences. Me
 
 | Visitor intent | Page owner | Planned route |
 | --- | --- | --- |
-| Evaluate a specific journey | Experience detail | /experiences/[slug] |
+| Evaluate a real trek | Route guide | /treks/[slug] |
+| Explore sample journey ideas | Experience detail | /experiences/[slug] |
 | Browse a type of available travel | Experience collection | /experiences/[collection-slug] |
 | Understand a place | Destination | /destinations/nepal or /destinations/nepal/[slug] |
-| Answer a planning question | Guide | /guides/nepal/[slug] |
+| Answer a planning question | Guide | /guides/[slug] and /guides/nepal |
 | Read a personal or local perspective | Story | /stories/[slug] |
 | Understand or contact the business | About / Contact | /about or /contact |
 
-Maintain one purpose and canonical home per page. Reserve collection slugs to avoid collisions with experience details. Publish useful collections, not empty taxonomy pages. Current stories and guides live on their index pages with fragment links; their separate detail routes and Nepal guide hub remain planned work.
+Maintain one purpose and canonical home per page. Reserve collection slugs to avoid collisions with experience details. Publish useful collections, not empty taxonomy pages. Stories and guides now have standalone detail routes, with the Nepal planning hub at /guides/nepal and five real trek guides under /treks. The guide index leads with the real preparation resources. No operating inventory is confirmed.
 
 ## Content priorities from the plan
 
@@ -43,12 +44,16 @@ Link experiences to their destinations, preparation guides, and suitable alterna
 
 ## Current preview safeguards
 
-The existing metadata helper uses NEXT_PUBLIC_SITE_URL with a localhost fallback. NEXT_PUBLIC_INDEXABLE must equal true to enable indexing; the preview otherwise defaults to noindex and an empty sitemap. Existing documentation records titles, descriptions, canonicals, Open Graph metadata, and breadcrumb structured data.
+The metadata helper uses NEXT_PUBLIC_SITE_URL with a localhost fallback. The preview is fail-closed: NEXT_PUBLIC_INDEXABLE=true by itself cannot expose pages. The explicit approvedIndexablePaths list in src/lib/seo.ts is empty until a separate authorized page-by-page launch review. The same list supplies page robots directives and sitemap URLs; the layout defaults to noindex. Preserve this empty list during development. Existing documentation records titles, descriptions, canonicals, Open Graph metadata, and breadcrumb structured data.
 
-Keep the preview safeguards until content is approved and the real domain is configured. Review sitemap eligibility page by page before enabling the flag: the current sitemap implementation lists the existing route inventory when enabled and does not establish that each page is ready for publication. Placeholder reviews and concept offerings must not become indexable merely because the flag changes.
+Keep the preview safeguards until content is approved and the real domain is configured. Review sitemap eligibility page by page before deliberately adding approved canonical paths or enabling the flag. Placeholder reviews, preview enquiries and sample offerings must remain excluded. The root and share metadata use matching branded titles and canonical URLs. Google may generate its own snippets and title links; concise lengths are editorial heuristics, not limits or ranking guarantees.
 
 ## Launch verification
 
 Inspect representative initial HTML, metadata, canonical URLs, internal links, structured data, unknown-slug behavior, robots directives, and sitemap output. Confirm previews and inquiry confirmations remain excluded. Verify applicable social previews and measure mobile performance against DESIGN.md.
 
 After authorized launch, verify the sitemap and indexing in Search Console, monitor real search queries, and use evidence to refine the page map and content priorities. Keep personal names, emails, phone numbers, and inquiry messages out of analytics events and URLs. Count successful inquiries only after confirmed storage; contact clicks are separate events.
+
+## Repeatable preview crawl (31 December 2026)
+
+With the production build running locally, run `python scripts/audit-preview-seo.py --origin http://localhost:3193 --expected-pages 53` (use `--canonical-origin` if the build has a different site origin). It checks initial HTML via ordinary anchor links, title/description uniqueness, canonicals and matching Open Graph data, one H1, noindex, duplicate IDs, internal fragments, click depth, query-prefilled form canonical and empty sitemap. It never fetches external URLs or submits forms. Only the deliberately unlinked, noindex feedback placeholder is separately seeded. Keep the expected route count current as intentional pages are added. This is a local technical check, not external indexation, demand, accessibility or SEO ranking measurement. Review [Google title links](https://developers.google.com/search/docs/appearance/title-link), [snippet guidance](https://developers.google.com/search/docs/appearance/snippet) and [crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable).

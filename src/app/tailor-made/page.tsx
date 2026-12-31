@@ -4,7 +4,7 @@ import { ConceptNotice, PlanningInvitation, TravelMasthead } from "@/components/
 import styles from "@/components/discovery/Discovery.module.css";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {...pageMetadata("Tailor-made Nepal trekking and travel", "Explore the proposed custom-trip planning process for Nepal trekking and adventure, and other sample holiday ideas.", "/tailor-made"),robots:{index:false,follow:true}};
+export const metadata = pageMetadata("Tailor-made Nepal trekking and travel", "Explore the proposed custom-trip planning process for Nepal trekking and adventure, and other sample holiday ideas.", "/tailor-made");
 const preferences = [
   {title:"Your time and pace",text:"Choose your travel window, approximate trip length, walking experience and how much time you can allow for preparation and contingencies."},
   {title:"Your interests",text:"Decide what you want more of: mountain walking, food, local culture, wildlife, rest or a mix."},

@@ -25,7 +25,7 @@ This is local test storage. It sends no email, acknowledgment, or team notificat
 
 ## SEO
 
-Major pages have titles, descriptions, canonical links, and Open Graph metadata. Breadcrumb JSON-LD reflects visible navigation. No review or rating schema is generated. Sample pages default to noindex with follow enabled. Crawlers are allowed to read that directive. A sitemap lists canonical routes only when `NEXT_PUBLIC_INDEXABLE=true`. Set the correct `NEXT_PUBLIC_SITE_URL` and approve all content before indexing.
+Major pages have titles, descriptions, canonical links, and Open Graph metadata. Breadcrumb JSON-LD reflects visible navigation. No review or rating schema is generated. Sample pages default to noindex with follow enabled. Crawlers are allowed to read that directive. The empty `approvedIndexablePaths` list is a fail-closed release gate; the same list controls per-page indexing and sitemap membership. Only after separate launch approval, match the real `NEXT_PUBLIC_SITE_URL`, review and list canonical indexable paths, and enable `NEXT_PUBLIC_INDEXABLE=true`.
 
 ## Deferred until verified
 

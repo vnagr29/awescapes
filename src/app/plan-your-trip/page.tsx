@@ -4,7 +4,7 @@ import { TravelBreadcrumbs } from "@/components/discovery/TravelPageElements";
 import styles from "@/components/discovery/Discovery.module.css";
 import { pageMetadata } from "@/lib/seo";
 import { trekRoutes } from "@/data/trek-routes";
-export const metadata = pageMetadata("Plan your trip", "Shape your Nepal or overseas journey ideas with the AweEscapes planning form preview.", "/plan-your-trip");
+export const metadata = pageMetadata("Plan your Nepal trek", "Try the AweEscapes trek planning preview with your route, dates, pace and preferences. Live enquiry delivery is disabled.", "/plan-your-trip");
 
 export default async function PlanPage({ searchParams }: { searchParams: Promise<{ experience?: string | string[] }> }) {
   const params = await searchParams;

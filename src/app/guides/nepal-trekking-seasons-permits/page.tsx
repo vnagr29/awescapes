@@ -29,7 +29,7 @@ const permitNotes: Record<string,{entry:string;guide:string;extra:string;links:{
   "manaslu-circuit":{entry:"Manaslu Conservation Area entry (MCAP); check Annapurna Conservation Area entry (ACAP) for the onward route.",guide:"NTB names Manaslu Circuit; confirm guide and TIMS processes with the registered agency.",extra:"Restricted-area authorization via the Department of Immigration is an additional requirement. Confirm covered wards, current group rules, dates and conditions; don't assume independent trekking is permitted.",links:[{label:"Immigration permit process",href:references.restricted},{label:"Restricted route and fees",href:references.restrictedFees},{label:"NTNC conservation-area guidance",href:references.conservation}]},
 };
 
-export const metadata = {...pageMetadata("Nepal trekking seasons and permits", "Compare Nepal trekking seasons and the entry, guide, TIMS and restricted-area checks for Poon Hill, Annapurna Base Camp, Langtang, Everest and Manaslu.", "/guides/nepal-trekking-seasons-permits"),robots:{index:false,follow:true}};
+export const metadata = pageMetadata("Nepal trekking seasons and permits", "Compare Nepal trekking seasons and the entry, guide, TIMS and restricted-area checks for Poon Hill, Annapurna Base Camp, Langtang, Everest and Manaslu.", "/guides/nepal-trekking-seasons-permits");
 
 export default function SeasonsPage(){
   return <div className={shared.page}><div className={shared.wrap}>

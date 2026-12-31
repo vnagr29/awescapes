@@ -3,7 +3,7 @@ import { TravelBreadcrumbs } from "@/components/discovery/TravelPageElements";
 import styles from "@/components/discovery/Discovery.module.css";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata={...pageMetadata("Staging preview privacy notice","How personal information is handled in the AweEscapes development preview.", "/privacy"),robots:{index:false,follow:true}};
+export const metadata=pageMetadata("Staging preview privacy notice","How personal information is handled in the AweEscapes development preview.", "/privacy");
 export default function PrivacyPreview(){
   return <div className={styles.page}><div className={styles.wrap}>
     <TravelBreadcrumbs items={[{label:"Preview privacy notice"}]}/>

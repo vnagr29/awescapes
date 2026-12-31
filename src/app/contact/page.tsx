@@ -2,7 +2,7 @@ import Link from "next/link";
 import { TravelBreadcrumbs } from "@/components/discovery/TravelPageElements";
 import styles from "@/components/discovery/Discovery.module.css";
 import { pageMetadata } from "@/lib/seo";
-export const metadata = pageMetadata("Contact AweEscapes", "Find the AweEscapes trip planning preview and contact information status.", "/contact");
+export const metadata = pageMetadata("Contact and trip planning preview", "Find the AweEscapes trip planning preview and contact information status.", "/contact");
 export default function ContactPage() {
   return <div className={styles.page}><div className={styles.wrap}><TravelBreadcrumbs items={[{label:"Contact"}]} />
     <div className={styles.titleBlock}><h1>Start with a trek idea.</h1><p>Explore a Nepal trekking route, or use the planning preview to describe your interests. Live contact details and enquiry delivery are not available yet.</p></div>

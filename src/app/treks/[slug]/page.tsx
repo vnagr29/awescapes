@@ -16,7 +16,7 @@ export async function generateMetadata({params}:Props) {
   const route = trekRoutes.find(item => item.slug === slug);
   const editorial = trekEditorials[slug];
   if (!route || !editorial) return {};
-  return {...pageMetadata(`${route.name} trek guide: route, effort & preparation`, `${route.reason} Compare time, altitude, route stages, permits and planning advice.`, `/treks/${slug}`), robots:{index:false,follow:true}};
+  return pageMetadata(`${route.name}: trek guide & preparation`, `${route.reason} Compare time, altitude, route stages, permits and planning advice.`, `/treks/${slug}`);
 }
 export default async function TrekDetail({params}:Props) {
   const {slug} = await params;

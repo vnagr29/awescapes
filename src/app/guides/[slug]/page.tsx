@@ -7,7 +7,7 @@ export const dynamicParams = false;
 export function generateStaticParams() { return guides.map(item=>({slug:item.slug})); }
 export async function generateMetadata({params}:Props) {
   const {slug}=await params; const item=guides.find(entry=>entry.slug===slug);
-  return item ? {...pageMetadata(item.title,item.description,`/guides/${slug}`),robots:{index:false,follow:true}} : {};
+  return item ? pageMetadata(item.title,item.description,`/guides/${slug}`) : {};
 }
 export default async function GuidePage({params}:Props) {
   const {slug}=await params; const item=guides.find(entry=>entry.slug===slug);

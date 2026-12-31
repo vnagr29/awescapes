@@ -7,7 +7,7 @@ export const dynamicParams = false;
 export function generateStaticParams() { return stories.map(item=>({slug:item.slug})); }
 export async function generateMetadata({params}:Props) {
   const {slug}=await params; const item=stories.find(entry=>entry.slug===slug);
-  return item ? {...pageMetadata(item.title,item.description,`/stories/${slug}`),robots:{index:false,follow:true}} : {};
+  return item ? pageMetadata(item.title,item.description,`/stories/${slug}`) : {};
 }
 export default async function StoryPage({params}:Props) {
   const {slug}=await params; const item=stories.find(entry=>entry.slug===slug);

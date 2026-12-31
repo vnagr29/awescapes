@@ -5,10 +5,7 @@ import { ConceptNotice, TravelMasthead, PlanningInvitation } from "@/components/
 import styles from "@/components/discovery/Discovery.module.css";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  ...pageMetadata("Travel abroad from Nepal", "Explore overseas holiday planning ideas for travelers departing Nepal. Outbound destinations and services are pending confirmation.", "/travel-abroad"),
-  robots: { index: false, follow: true },
-};
+export const metadata = pageMetadata("Travel abroad from Nepal", "Explore overseas holiday planning ideas for travelers departing Nepal. Outbound destinations and services are pending confirmation.", "/travel-abroad");
 const planHref = "/plan-your-trip?experience=Outbound%20holiday%20from%20Nepal";
 export default function TravelAbroadPage() {
   return <div className={styles.page}><div className={styles.wrap}>

@@ -86,6 +86,11 @@ for (let index = 0; index < routes.length; index++) {
     assert.match(html,/not claims of AweEscapes operating practices/);
     assert.match(html,/trade.ntb.gov.np\/travel-essentials\/responsible-tourism/);
   }
+  if (route === "/guides") {
+    assert.match(html,/id="trek-planning"/,"Guide index highlights trek planning");
+    for (const target of ["/experiences/trekking#compare-treks","/guides/nepal-trekking-seasons-permits","/guides/nepal-trekking-arrival","/guides/trekking-packing-checklist","/faqs"]) assert.ok(html.includes('href="'+target+'"'),"Guide index links critical resource "+target);
+    assert.ok(html.indexOf("Start with the trek essentials") < html.indexOf("More travel planning advice"),"Real resources precede sample travel articles");
+  }
   if (route === "/guides/nepal") assert.match(html,/href="\/faqs"/,"Planning hub links FAQ");
   if (route === "/experiences/trekking") assert.match(html,/href="\/faqs#choosing"/,"Route finder links choosing FAQ");
   if (route === "/plan-your-trip") assert.match(html,/href="\/faqs#arrangements"/,"Planning form links quote checklist FAQ");

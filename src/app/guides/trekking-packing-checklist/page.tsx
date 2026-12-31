@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 import { PackingChecklist } from "./PackingChecklist";
 import styles from "./Packing.module.css";
 
-export const metadata={...pageMetadata("Nepal trekking packing checklist", "A practical, printable Nepal trekking packing checklist covering trail layers, daypack, nights, permits, insurance and season-dependent equipment.", "/guides/trekking-packing-checklist"),robots:{index:false,follow:true}};
+export const metadata=pageMetadata("Nepal trekking packing checklist", "A practical, printable Nepal trekking packing checklist covering trail layers, daypack, nights, permits, insurance and season-dependent equipment.", "/guides/trekking-packing-checklist");
 export default function PackingPage(){
   return <div className={`${shared.page} ${styles.printPage}`}><div className={shared.wrap}>
     <TravelBreadcrumbs items={[{label:"Travel guides",href:"/guides"},{label:"Nepal",href:"/guides/nepal"},{label:"Trekking packing checklist"}]}/>
