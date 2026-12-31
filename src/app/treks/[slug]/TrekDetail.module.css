@@ -26,6 +26,10 @@
 .stages li > span { border:1px solid #d8dce5; border-radius:50%; width:44px; height:44px; display:grid; place-items:center; color:#a51e2e; font-weight:800; background:#fff; }
 .stages li h3 { margin:5px 0 6px; }
 .stages li p { margin:0; }
+.contextPhoto { margin:24px 0 0; max-width:460px; min-width:0; }
+.contextPhoto > div { aspect-ratio:4/5; border-radius:12px; }
+.contextPhoto figcaption { margin-top:8px; }
+.contextPhoto figcaption p { margin:8px 0 0; font-size:.9rem; color:#535b6d; }
 .best { font-weight:650; font-size:1.13rem; }
 .tradeoffs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:18px 0; }
 .tradeoffs article { background:#f5f6f9; border-radius:12px; padding:18px; }

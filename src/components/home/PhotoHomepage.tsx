@@ -29,6 +29,7 @@ export function PhotoHomepage() {
         </div>
         <HeroDiscovery />
       </section>
+      <p className={styles.heroDisclosure}>AI-generated concept illustration · Not an actual group or location.</p>
       <div className={styles.container}>
         <FeaturedTrekRoutes />
         <section className={styles.section} aria-labelledby="destination-heading">

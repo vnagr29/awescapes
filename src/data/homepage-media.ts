@@ -87,3 +87,15 @@ export const experienceMedia: Record<string, TravelMedia> = {
   "chitwan-birdlife-and-quiet-mornings": destinationMedia.chitwan,
   "pokhara-rest-and-explore": destinationMedia.pokhara,
 };
+
+// Documentary editorial context, always displayed with its source credit.
+function editorialPhoto(file:string,width:number,height:number,location:string,alt:string,caption:string,credit:string,source:string,focalPoint:string):TravelMedia {
+  return {src:`/images/editorial/${file}.webp`,width,height,location,alt,source,credit,
+    permission:"CC BY-SA 4.0",status:"needs-review",focalPoint,
+    attribution:{caption,license:"CC BY-SA 4.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/"}};
+}
+export const documentaryMedia = {
+  dalBhat: editorialPhoto("dal-bhat",1100,825,"Nepali cuisine; exact dining location not recorded","A metal plate of rice and vegetable accompaniments beside a bowl of dal","Dal bhat and accompaniments","Gaurav Dhwaj Khadka","https://commons.wikimedia.org/wiki/File:Dal_bhat.jpg","center"),
+  langtangTrekker: editorialPhoto("langtang-trekker",1350,894,"Langtang, Nepal","A distant trekker on a green ridge looking over clouds and snow-covered Himalayan peaks","A trekker looking across the mountains from Langtang","Mohan K. Duwal","https://commons.wikimedia.org/wiki/File:A_trekker_enjoying_the_beauty_of_Langtang,_Nepal.jpg","center bottom"),
+  annapurnaSnow: editorialPhoto("annapurna-snow",960,1200,"Annapurna Base Camp approach","Two distant trekkers following footprints across snow beneath Annapurna's peaks","Approaching Annapurna Base Camp after snowfall · April 2017","Dixyant","https://commons.wikimedia.org/wiki/File:Trekkers_marching_towards_the_base_camp_,_Annapurna_Base_Camp.jpg","center"),
+};

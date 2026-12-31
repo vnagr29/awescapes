@@ -328,3 +328,44 @@ Next: review the remaining people-led/food concept photo gaps with carefully
 matched rights-cleared documentary sources and explicit context; keep the
 owner-approved hero composition unless an authentic, suitable replacement
 is established. Continue launch-readiness testing and practical trek content.
+
+## 2026-12-31 — Human-scale trail documentation and food editorial (15:00 Nepal)
+
+Reviewed original Wikimedia Commons photo pages and compared five actual
+documentary photographs for accurate subject, visual quality, license and
+appropriateness. Selected three own-work CC BY-SA 4.0 photographs: Gaurav
+Dhwaj Khadka's dal bhat, Mohan K. Duwal's distant trekker overlooking
+Langtang, and Dixyant's two distant trekkers on the Annapurna Base Camp
+approach after snowfall in April 2017. Converted originals to local
+WebP derivatives, dimensions 1100×825, 1350×894 and 960×1200 respectively,
+214290 bytes total. No image content added or removed; visible credit,
+source and license remain adjacent to each image. Attribution manifest
+records original source, author, license, adaptation and context. The
+Langtang photograph is an independent trekker, not a guest or employee;
+the snow photo shows historic conditions rather than a current trail report.
+Updated About and first-Nepal planning article, both food story surfaces,
+and added snow context to the Annapurna Base Camp editorial route guide.
+Expanded original food story with practical meal/inclusion and dietary
+questions, respectful photography and relevant Kathmandu/travel links.
+The food image depicts a real dish, not a specific restaurant or arranged
+meal. The approved smiling-group hero remains a concept because the reviewed
+real images did not match its composition and no suitable identifiable-person
+permissions are established; added an adjacent, visible concept disclosure
+at all widths. Overseas concepts remain labeled.
+
+TypeScript and Webpack build passed (59 generation steps), all 53 HTML
+pages passed smoke including exact editorial photo-credit checks and
+synthetic local enquiry/404 checks. Preview SEO crawl passed all 53 pages,
+2729 HTML links, six social images and zero errors; noindex and empty sitemap
+preserved. Chromium checked seven affected routes across five widths from
+320 to 1440 CSS px (35 observations). Each photo decoded and matched its
+credit and linked license; no overflow or page errors, the adjacent hero
+label was visible, and no-JS story navigation passed. Visually reviewed
+mobile hero/Annapurna snow and desktop food/trekker screenshots. No runtime
+dependency or live deployment, indexing, billing, domain or enquiry changes.
+Next: improve route comparison and trip planning interaction, with a
+lightweight shareable/printable shortlist or journey summary that is
+usable without a live service and independently tested; preserve the
+current filtered and no-JS paths. Final operator identity, real hero
+photography, prices/itineraries, legally approved terms and live enquiry
+delivery remain launch gates.

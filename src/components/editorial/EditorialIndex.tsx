@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Editorial } from "@/types/content";
-import { destinationMedia, editorialTrekMedia, homepageMedia, type TravelMedia } from "@/data/homepage-media";
+import { destinationMedia, editorialTrekMedia, homepageMedia, documentaryMedia, type TravelMedia } from "@/data/homepage-media";
 import { PhotoCredit } from "@/components/ui/PhotoCredit";
 import { TravelPhoto } from "@/components/ui/TravelPhoto";
 import { ConceptNotice, PlanningInvitation, TravelMasthead } from "@/components/discovery/TravelPageElements";
@@ -8,8 +8,8 @@ import styles from "@/components/discovery/Discovery.module.css";
 
 const editorialMedia: Record<string, TravelMedia> = {
   "the-space-between-plans": destinationMedia.pokhara,
-  "a-journey-around-a-table": homepageMedia.pottery,
-  "your-first-nepal-journey": editorialTrekMedia.poonHill,
+  "a-journey-around-a-table": documentaryMedia.dalBhat,
+  "your-first-nepal-journey": documentaryMedia.langtangTrekker,
   "choose-your-travel-pace": destinationMedia.pokhara,
   "before-you-pack": editorialTrekMedia.manaslu,
   "choosing-a-nepal-trek": editorialTrekMedia.langtang,
@@ -24,7 +24,7 @@ export function EditorialIndex({ kind, title, description, items, base }: { kind
     : "(max-width: 767px) calc(100vw - 32px), (max-width: 1023px) calc((100vw - 88px) / 2), (max-width: 1295px) calc((100vw - 140px) / 3), 385px";
   return <div className={styles.page}><div className={styles.wrap}>
     <TravelMasthead title={title} description={description} media={base==="/guides" ? destinationMedia["annapurna-region"] : destinationMedia["kathmandu-valley"]} breadcrumbs={[{label:kind}]} />
-    <ConceptNotice>Original AweEscapes editorial preview. Credited photographs show real locations, not AweEscapes trips; uncredited concept illustrations are labeled. Review content before launch.</ConceptNotice>
+    <ConceptNotice>Original AweEscapes editorial preview. Credited photographs show real places and cultural details, not AweEscapes trips. {base==="/guides" ? "The overseas concept illustration is labeled." : "The photographs are contextual illustrations of the stories."} Review content before launch.</ConceptNotice>
     {base==="/guides"&&<section className={styles.section} aria-labelledby="trek-planning"><div className={styles.headingRow}><h2 id="trek-planning">Start with the trek essentials</h2><Link className={styles.textLink} href="/guides/nepal">Full Nepal planning hub →</Link></div><div className={styles.grid}>
       {[
         {href:"/experiences/trekking#compare-treks", title:"Choose the right trail", description:"Compare five routes by time, effort, season and altitude landmarks."},

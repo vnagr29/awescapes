@@ -30,6 +30,7 @@ for (let index = 0; index < routes.length; index++) {
     for (const slug of ["poon-hill","annapurna-base-camp","langtang-valley","everest-base-camp","manaslu-circuit"]) assert.ok(html.includes(`href="/treks/${slug}"`), `Homepage links to ${slug}`);
     assert.equal((html.match(/data-trek-photo=/g)||[]).length,3,"Homepage includes three credited route photographs");
     assert.match(html,/commons.wikimedia.org/,"Homepage photo sources linked");
+    assert.match(html,/AI-generated concept illustration · Not an actual group or location/,"Hero disclosure is adjacent to the concept art");
     assert.equal((html.match(/data-photo-credit=/g)||[]).length,10,"Five destination, two journey, and three supporting photographs credited on home");
     assert.match(html,/w=1440&amp;q=75 1440w/,"Responsive hero has a 1440px source candidate");
     assert.match(html,/w=400&amp;q=75 400w/,"Responsive route cards have a 400px source candidate");
@@ -96,17 +97,19 @@ for (let index = 0; index < routes.length; index++) {
     for (const target of ["/experiences/trekking#compare-treks","/guides/nepal-trekking-seasons-permits","/guides/nepal-trekking-arrival","/guides/trekking-packing-checklist","/faqs"]) assert.ok(html.includes('href="'+target+'"'),"Guide index links critical resource "+target);
     assert.ok(html.indexOf("Start with the trek essentials") < html.indexOf("More travel planning advice"),"Real resources precede sample travel articles");
   }
+  if (["/stories","/stories/a-journey-around-a-table"].includes(route)) assert.match(html,/data-photo-credit="\/images\/editorial\/dal-bhat.webp"/,"Food story uses real food photography");
+  if (["/about","/guides","/guides/your-first-nepal-journey"].includes(route)) assert.match(html,/data-photo-credit="\/images\/editorial\/langtang-trekker.webp"/,"Human-scale trail photograph credited");
   const editorialCredits = {
-    "/guides":6, "/guides/nepal":1, "/stories":2,
+    "/guides":6, "/guides/nepal":1, "/stories":3,
     "/guides/your-first-nepal-journey":1, "/guides/choose-your-travel-pace":1,
     "/guides/before-you-pack":1, "/guides/choosing-a-nepal-trek":1,
     "/guides/nepal-itinerary-planning":1, "/stories/the-space-between-plans":1,
-    "/guides/planning-an-overseas-holiday":0, "/stories/a-journey-around-a-table":0,
+    "/guides/planning-an-overseas-holiday":0, "/stories/a-journey-around-a-table":1,
   }[route];
   if (editorialCredits !== undefined) {
     assert.equal((html.match(/data-photo-credit=/g)||[]).length, editorialCredits,"Correct editorial photo attribution count");
     if (editorialCredits) assert.match(html,/commons.wikimedia.org/,"Documentary source visible");
-    if (!editorialCredits || route==="/guides" || route==="/stories") assert.match(html,/AI-generated concept illustration/,"Concept illustrations explicitly labeled");
+    if (!editorialCredits || route==="/guides") assert.match(html,/AI-generated concept illustration/,"Concept illustrations explicitly labeled");
   }
   const editorialNextSteps = {
     "/guides/your-first-nepal-journey":"/guides/nepal-trekking-arrival",
@@ -130,6 +133,10 @@ for (let index = 0; index < routes.length; index++) {
   if (route.startsWith("/treks/")) {
     for (const text of ["How the route unfolds","Is this trek for you?", "Before you set off","Route references","Editorial preview","BreadcrumbList"]) assert.ok(html.includes(text), `Route guide contains ${text}`);
     assert.ok(html.includes(`rel="canonical" href="`) && html.includes(route), "Route guide canonical");
+  }
+  if (route==="/treks/annapurna-base-camp") {
+    assert.match(html,/data-photo-credit="\/images\/editorial\/annapurna-snow.webp"/);
+    assert.match(html,/This historical photograph shows the trail following snowfall, not its current conditions/);
   }
   if (route.startsWith("/treks/")) {
     assert.ok(html.includes(`data-trek-photo="${route.split("/").pop()}"`),"Route photograph corresponds to slug");

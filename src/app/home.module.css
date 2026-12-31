@@ -1,6 +1,7 @@
 .home { background: #fff; color: var(--ink); padding-bottom: 8px; }
 .container { width: min(1280px, calc(100% - 72px)); margin-inline: auto; }
 .hero { width: min(1400px, calc(100% - 36px)); margin: 0 auto; position: relative; isolation: isolate; min-height: 410px; height: clamp(410px, 38vw, 548px); border-radius: 18px; overflow: hidden; display: flex; align-items: center; }
+.heroDisclosure { width:min(1400px, calc(100% - 36px)); margin:8px auto 0; font-size:.78rem; color:var(--muted); text-align:right; }
 .heroPhoto { position: absolute; inset: 0; z-index: -2; }
 .heroPhoto > div { height: 100%; aspect-ratio: auto; }
 .hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(8,16,33,.82) 0%, rgba(8,16,33,.72) 32%, rgba(8,16,33,.60) 48%, transparent 82%), linear-gradient(0deg, rgba(8,16,33,.31),transparent 36%); }
