@@ -144,6 +144,15 @@ for (let index = 0; index < routes.length; index++) {
       "/treks/manaslu-circuit":["1,370","3,830","5,160","5,106","Annual%20Report_2012.pdf#page=15","natural-treasures-of-nepal-insides.pdf#page=59"],
     };
     for (const fact of altitudeFacts[route]) assert.ok(html.includes(fact), `Altitude orientation includes ${fact}`);
+    const pairs = {"poon-hill":["annapurna-base-camp","langtang-valley"],"annapurna-base-camp":["poon-hill","langtang-valley"],"langtang-valley":["annapurna-base-camp","poon-hill"],"everest-base-camp":["manaslu-circuit","annapurna-base-camp"],"manaslu-circuit":["everest-base-camp","langtang-valley"]};
+    const slug=route.split("/").pop();
+    assert.ok(html.includes('id="alternatives"') && html.includes('href="#alternatives"'));
+    assert.equal((html.match(/data-alternate=/g)||[]).length,2,"Two distinct alternate-route cards in initial HTML");
+    for (const other of pairs[slug]) {
+      assert.ok(html.includes(`data-alternate="${other}"`), "Alternate route is correct");
+      assert.ok(html.includes(`href="/experiences/trekking?shortlist=${encodeURIComponent(slug+","+other)}#trek-shortlist"`),"Pair selection link uses exact route slugs");
+    }
+
 
   }
   if (route==="/treks/annapurna-base-camp") {

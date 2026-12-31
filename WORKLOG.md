@@ -489,3 +489,34 @@ Next: continue focused on independent launch readiness; verify practical
 content links against real operating information when available, and
 improve discoverability and mobile readability without adding unsupported
 commercial details. No change to live staging or public deployment.
+
+## January 1, 2027 — route-to-route comparison links
+
+The five route guides now each have two original, deliberately contrasting
+alternative-trail cards, with the route's existing verified orientation
+facts (time allowance, effort, altitude landmark) and specific differences
+in terrain goals, access, permit logistics or broad time commitment.
+They do not make personalised safety or fitness recommendations or claim
+bookable inventory. Two distinct accessible links let readers open the
+individual guide or preselect the current and alternate route in the
+existing shareable comparison experience. All other route links remain
+available and the "Is this trek for you?" section links directly to the
+alternatives. No new client state or data collection; query parameters
+contain only the existing route slugs and canonical remains unfiltered.
+
+Used the approved trekking-first layout, navy and coral design system.
+Typecheck and final Webpack build (60/60 generation), 54 HTML smoke pages,
+2823 internal anchors, six social cards and zero distinct SEO audit errors.
+All five pages checked across 320/390/768/1024/1440, including anchor
+clearance below the sticky header and 44px action height, plus ten actual
+keyboard-activated route-pair navigations that selected the correct pair.
+No-JS fallback preserved all five plain route-guide links and the explicit
+selection limitation; all five origins tested. Initial axe check found
+a visible/accessibility label mismatch on the pair action; corrected the
+accessible name to include its visible label. Final axe A/AA checks on
+Manaslu at 390 and 1440 were zero; both visual layouts inspected.
+No runtime dependencies, deployment, indexing, enquiry or DNS changes.
+Next: continued launch readiness, including a verified/licensed hero
+photo alternative for consideration if a suitable original-source asset
+is available; maintain concept disclosure until actual asset approval and
+do not invent operator/service details.
