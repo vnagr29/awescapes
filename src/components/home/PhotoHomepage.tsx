@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { guides } from "@/data/content";
-import { homepageMedia, destinationMedia, editorialTrekMedia } from "@/data/homepage-media";
+import { destinationMedia, editorialTrekMedia, documentaryMedia } from "@/data/homepage-media";
 import { TravelPhoto } from "@/components/ui/TravelPhoto";
 import { PhotoCredit } from "@/components/ui/PhotoCredit";
 import { HeroDiscovery, JourneyExplorer } from "./HomeDiscovery";
 import { FeaturedTrekRoutes } from "./FeaturedTrekRoutes";
 import styles from "@/app/home.module.css";
 
-const media = homepageMedia;
+const heroPhoto = documentaryMedia.everestTrekkersHero;
 const places = [
   { title: "Everest Region", href: "/destinations/nepal/everest-region", photo: destinationMedia["everest-region"] },
   { title: "Annapurna", href: "/destinations/nepal/annapurna-region", photo: destinationMedia["annapurna-region"] },
@@ -21,7 +21,7 @@ export function PhotoHomepage() {
   return (
     <div className={styles.home}>
       <section className={styles.hero} aria-labelledby="hero-title">
-        <div className={styles.heroPhoto}><TravelPhoto media={media.adventureHero} ratio="hero" sizes="(max-width: 767px) calc(100vw - 24px), (max-width: 1435px) calc(100vw - 36px), 1400px" priority /></div>
+        <div className={styles.heroPhoto}><TravelPhoto media={heroPhoto} ratio="hero" sizes="(max-width: 767px) calc(100vw - 24px), (max-width: 1435px) 84vw, 1176px" priority /></div>
         <div className={styles.heroCopy}>
           <h1 id="hero-title">Nepal, one trail<br className={styles.heroBreak} /> at a time<span>.</span></h1>
           <p>Discover Himalayan treks for your time, experience and spirit of adventure.</p>
@@ -29,7 +29,7 @@ export function PhotoHomepage() {
         </div>
         <HeroDiscovery />
       </section>
-      <p className={styles.heroDisclosure}>AI-generated concept illustration · Not an actual group or location.</p>
+      <div className={styles.heroDisclosure}><PhotoCredit media={heroPhoto} /><p>Documentary photograph for preview review; not an AweEscapes trip or a current trail report.</p></div>
       <div className={styles.container}>
         <FeaturedTrekRoutes />
         <section className={styles.section} aria-labelledby="destination-heading">
@@ -83,7 +83,7 @@ export function PhotoHomepage() {
           <div><h2 id="closing-title">Your next trail starts here.</h2><p>Start planning a Nepal trek around your experience and available time.</p></div>
           <Link href="/tailor-made" className={styles.primary}>Plan a custom trip <Arrow /></Link>
         </section>
-        <p className={styles.preview}>Website preview · Credited route and destination photographs show real locations. The hero uses AI-generated concept imagery; sample trips are illustrative; operating details are not confirmed. Hosted enquiry submission is disabled.</p>
+        <p className={styles.preview}>Website preview · Credited documentary photographs show real locations; some other pages use labelled AI-generated concept imagery. Sample trips are illustrative; operating details are not confirmed. Hosted enquiry submission is disabled.</p>
       </div>
     </div>
   );

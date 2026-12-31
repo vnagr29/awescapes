@@ -90,3 +90,14 @@ All five geographic detail pages now explain their distinct role in a trek-cente
 ### Search metadata and launch guard (December 31, pass 15)
 
 Added a repeatable local initial-HTML crawl and centralized page-level branded titles, canonical/Open Graph matching and fail-closed approval-based indexing. All 53 pages (52 home-reachable, intentionally unlinked feedback placeholder separately checked), 2538 anchors and prefilled form canonical passed; titles 28–60, descriptions 53–156 characters. Five practical guide links appear first on the main guide index. A deliberately misconfigured local indexing flag still returned all pages noindex and empty sitemap; no public indexing changed. See SEO.md and WORKLOG. Next: prepare accurate, credited social sharing imagery and continue final asset/launch review, with actual deployment and commercial/operational sign-offs still outstanding.
+
+### Documentary hero candidate (January 1)
+
+A credited historical Everest-region photograph now appears in the development
+homepage hero for review, rather than the generated concept. It shows two
+people from behind, with no relationship to AweEscapes asserted. Original
+[photo by Agnes Kwong](https://commons.wikimedia.org/wiki/File:Trekkers_in_the_Everest_region.jpg),
+22 October 2014, CC BY-SA 4.0; see the local image attribution record.
+Final asset and any necessary subject-rights review remain open, and other
+concept art must remain labelled or be replaced. No hosted deployment or
+commercial launch approval follows from this preview iteration.

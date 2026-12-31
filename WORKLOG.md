@@ -520,3 +520,34 @@ Next: continued launch readiness, including a verified/licensed hero
 photo alternative for consideration if a suitable original-source asset
 is available; maintain concept disclosure until actual asset approval and
 do not invent operator/service details.
+
+## January 1, 2027 — documentary homepage hero candidate
+
+For review under the trekking-first, people-led photographic direction,
+the development homepage now uses Agnes Kwong's credited Wikimedia Commons
+photograph, *Trekkers in the Everest region* (22 October 2014, CC BY-SA 4.0),
+showing two trekkers from behind in a Himalayan landscape. Source and
+license were verified on the author's file page. The image has not been
+manipulated except resize, WebP compression, metadata removal and responsive
+CSS cropping; the 1440 × 960 derivative is 229,134 bytes and retains the
+original license. Source, credit, licence and date are visible adjacent to
+the hero, with explicit historic documentary/non-operator disclosure. The
+old AI-generated concepts remain preserved where used and labelled. Final
+brand/photo approval and any necessary subject rights review are still
+required: the original does not establish model releases.
+
+Kept the approved navy/coral/yellow styling and two discovery actions;
+adapted crop and gradient for the actual photo rather than placing text on
+busy snow. Mobile prioritizes title, visible trekkers and two large actions.
+The final desktop crop improves subject visibility above the discovery bar.
+Typecheck and Webpack build passed (60/60 generation), all 54 HTML smoke pages,
+2,825 links, six social images and zero distinct preview SEO errors. Chromium
+320/390/768/1024/1440 checked loaded responsive hero, no horizontal overflow,
+heading clear of controls, 44px actions and keyboard navigation to trekking;
+credit and ordinary link also work without JS. Axe A/AA checks at 390/1440
+returned zero violations. At 1× local viewport, the chosen image responses
+were approximately 43 KB at 320/390, 71 KB at 768, 138 KB at 1024 and 159 KB
+at 1440 (encoded response bytes, not field performance). Inspected mobile,
+tablet and desktop screenshots. No runtime dependency, hosted deployment,
+DNS, enquiry or indexing changes. Next: launch-critical UX and verified
+operator-facing planning details; prepare accurate morning progress.

@@ -30,8 +30,11 @@ for (let index = 0; index < routes.length; index++) {
     for (const slug of ["poon-hill","annapurna-base-camp","langtang-valley","everest-base-camp","manaslu-circuit"]) assert.ok(html.includes(`href="/treks/${slug}"`), `Homepage links to ${slug}`);
     assert.equal((html.match(/data-trek-photo=/g)||[]).length,3,"Homepage includes three credited route photographs");
     assert.match(html,/commons.wikimedia.org/,"Homepage photo sources linked");
-    assert.match(html,/AI-generated concept illustration · Not an actual group or location/,"Hero disclosure is adjacent to the concept art");
-    assert.equal((html.match(/data-photo-credit=/g)||[]).length,10,"Five destination, two journey, and three supporting photographs credited on home");
+    assert.match(html,/Documentary photograph for preview review; not an AweEscapes trip or a current trail report/,"Hero disclosure distinguishes history from operator evidence");
+    assert.match(html,/data-photo-credit="\/images\/editorial\/everest-trekkers-hero.webp"/);
+    assert.ok(html.includes("https://commons.wikimedia.org/wiki/File:Trekkers_in_the_Everest_region.jpg"),"Hero source is credited");
+    assert.ok(html.includes("Agnes Kwong"),"Hero photographer identified");
+    assert.equal((html.match(/data-photo-credit=/g)||[]).length,11,"Hero, five destination, two journey, and three supporting photographs credited on home");
     assert.match(html,/w=1440&amp;q=75 1440w/,"Responsive hero has a 1440px source candidate");
     assert.match(html,/w=400&amp;q=75 400w/,"Responsive route cards have a 400px source candidate");
   }
@@ -231,7 +234,7 @@ if (hosted) {
   assert.equal((await post(inquiry)).status, 503, "Hosted enquiry submission is disabled");
   const form = await (await fetch(origin + "/plan-your-trip")).text();
   assert.ok(form.includes("Enquiries not enabled") && form.includes("fieldset disabled"), "Hosted form controls disabled");
-  const hero = await fetch(origin + "/_next/image?url=%2Fimages%2Fhome%2Fadventure-hero.webp&w=1080&q=75");
+  const hero = await fetch(origin + "/_next/image?url=%2Fimages%2Feditorial%2Feverest-trekkers-hero.webp&w=1080&q=75");
   assert.equal(hero.status, 200, "Optimized hero image loads");
   assert.ok(hero.headers.get("content-type")?.startsWith("image/"), "Optimized image is an image");
   console.log(`Passed: ${routes.length} hosted pages, canonicals, noindex, linked routes, 404s, image optimization and disabled enquiries.`);

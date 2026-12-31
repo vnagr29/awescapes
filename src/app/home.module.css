@@ -1,10 +1,11 @@
 .home { background: #fff; color: var(--ink); padding-bottom: 8px; }
 .container { width: min(1280px, calc(100% - 72px)); margin-inline: auto; }
-.hero { width: min(1400px, calc(100% - 36px)); margin: 0 auto; position: relative; isolation: isolate; min-height: 410px; height: clamp(410px, 38vw, 548px); border-radius: 18px; overflow: hidden; display: flex; align-items: center; }
+.hero { width: min(1400px, calc(100% - 36px)); margin: 0 auto; position: relative; isolation: isolate; background: #101827; min-height: 410px; height: clamp(410px, 38vw, 548px); border-radius: 18px; overflow: hidden; display: flex; align-items: center; }
 .heroDisclosure { width:min(1400px, calc(100% - 36px)); margin:8px auto 0; font-size:.78rem; color:var(--muted); text-align:right; }
-.heroPhoto { position: absolute; inset: 0; z-index: -2; }
+.heroDisclosure p { margin: 3px 0 0; }
+.heroPhoto { position: absolute; inset: 0 0 0 16%; z-index: -2; }
 .heroPhoto > div { height: 100%; aspect-ratio: auto; }
-.hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(8,16,33,.82) 0%, rgba(8,16,33,.72) 32%, rgba(8,16,33,.60) 48%, transparent 82%), linear-gradient(0deg, rgba(8,16,33,.31),transparent 36%); }
+.hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #101827 16%, rgba(16,24,39,.90) 27%, rgba(8,16,33,.74) 42%, rgba(8,16,33,.12) 68%, transparent 85%), linear-gradient(0deg, rgba(8,16,33,.31),transparent 36%); }
 .heroCopy { color: #fff; padding: 0 clamp(28px, 5vw, 80px) 68px; width: 100%; }
 .heroCopy h1 { font-size: clamp(3rem,5.3vw,5.2rem); font-weight: 850; line-height: 1.01; letter-spacing: -.055em; max-width: 12ch; margin: 0 0 14px; text-wrap: initial; }
 .heroCopy h1 span { color: #ff5360; }
@@ -89,9 +90,10 @@
 @media(max-width: 767px) {
   .container { width: calc(100% - 32px); }
   .hero { width: calc(100% - 24px); min-height: 0; height: auto; display: block; border-radius: 13px; }
-  .heroPhoto { height: 355px; }
-  .hero::before { height: 355px; background: linear-gradient(90deg,#081021e0 0%,#081021be 48%,#08102199 74%,#08102128 100%),linear-gradient(0deg,#0810215c,transparent 55%); }
-  .heroCopy { padding: 54px 21px 26px; min-height: 320px; display: flex; flex-direction: column; justify-content: center; }
+  .heroPhoto { inset: 0 0 auto; height: 400px; }
+  .hero::before { height: 400px; background: linear-gradient(180deg,#081021ed 0%,#081021c9 27%,#0810219c 51%,#08102118 82%,#08102140 100%); }
+  .heroCopy { padding: 35px 21px 132px; min-height: 365px; display: flex; flex-direction: column; justify-content: flex-start; }
+  .heroDisclosure { width: calc(100% - 32px); text-align: left; }
   .heroCopy h1 { font-size: clamp(2.18rem,8.8vw,3.7rem); max-width: none; }
   .heroBreak { display: inline; }
   .heroCopy p { font-size: 1.05rem; max-width: 23ch; }
