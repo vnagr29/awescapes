@@ -38,6 +38,8 @@ for (let index = 0; index < routes.length; index++) {
   if (route === "/experiences/trekking") {
     for (const text of ["Five trails.", "Ghorepani &amp; Poon Hill", "Annapurna Base Camp", "Langtang Valley", "Everest Base Camp", "Manaslu Circuit", "Reset filters", "CDC altitude travel guidance", "Destination reference"]) assert.ok(html.includes(text), `Trek comparison contains ${text}`);
     assert.match(html, /href="#compare-treks"/, "Masthead jumps to route comparison");
+    assert.match(html,/id="trek-shortlist"/,"Shortlist target exists in initial HTML");
+    assert.match(html,/Your trekking shortlist/,"Shortlist is discoverable before hydration");
     assert.equal((html.match(/data-trek-photo=/g)||[]).length,5,"Five credited route photos in initial HTML");
     assert.match(html,/CC BY-SA 4.0/,"Manaslu photo licence visible");
     assert.match(html,/Wikimedia|commons.wikimedia.org/,"Photo sources linked");
@@ -171,6 +173,12 @@ for (let index = 0; index < routes.length; index++) {
 for (const route of ["/treks/not-a-real-trek","/experiences/not-a-real-journey", "/destinations/nepal/not-a-real-place", "/guides/not-a-real-article", "/stories/not-a-real-article", "/travel-abroad/not-a-real-style"]) {
   assert.equal((await fetch(origin + route)).status, 404, `${route} returns 404`);
 }
+const sharedShortlist = await fetch(origin + "/experiences/trekking?shortlist=poon-hill%2Clangtang-valley");
+assert.equal(sharedShortlist.status, 200, "Shared comparison URL loads");
+const sharedHtml = await sharedShortlist.text();
+assert.ok(sharedHtml.includes(`rel="canonical" href="${origin}/experiences/trekking"`) || (!hosted && sharedHtml.includes('rel="canonical" href="http://localhost:3000/experiences/trekking"')), "Shared comparison canonicalizes to the unfiltered collection");
+assert.match(sharedHtml,/name="robots" content="[^"]*noindex/,"Shared comparison stays noindex");
+assert.match(sharedHtml,/id="trek-shortlist"/,"Shared comparison hash target is server-rendered");
 const prefill = await (await fetch(origin + "/plan-your-trip?experience=Langtang%20Valley")).text();
 assert.match(prefill, /value="Langtang Valley"/, "Route enquiry prefill matches selection");
 for (const [slug, name] of [["poon-hill","Ghorepani & Poon Hill"],["annapurna-base-camp","Annapurna Base Camp"],["langtang-valley","Langtang Valley"],["everest-base-camp","Everest Base Camp"],["manaslu-circuit","Manaslu Circuit"]]) {

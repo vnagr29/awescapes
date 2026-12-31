@@ -375,3 +375,46 @@ delivery remain launch gates.
 - Verified the existing temporary Hostinger site, then deployed the exact tested source `abc4a61dbc2c4213e8bde5763552e6fc9b35cbe5` as a clean source ZIP (3,123,997 bytes). Build `01a2cbb9-add5-70e9-959a-e1c6fca7ca62` completed using Node 24, npm, Next.js and `build:hostinger` (Webpack), including publication and app restart.
 - Hosted smoke test verified all 53 HTML pages, canonical URLs, noindex, internal links, 404s, image optimization and disabled enquiries. Home, Everest route, empty sitemap and enquiry 503 were independently verified; opened and visually reviewed the updated homepage in a browser. Googlebot user agent requests returned 403, so full dedicated hosted crawler audit remains unverified. Full local SEO audit and five-width responsive verification passed in previous source iteration; hosted viewport sweep was not completed.
 - No production changes, live enquiry delivery, search indexing, billing, DNS, Neved or other site changes. Continue development on the feature branch, with route comparison/shortlist remaining the next priority.
+
+## 2026-12-31 — Shareable route shortlist and print comparison (17:00 Nepal)
+
+The trekking collection now offers a client-side, temporary shortlist of up
+to three of the five editorial route guides. A clear selection count,
+pressed-state buttons, remove/clear actions and links back to the shortlist
+make it usable while changing time or effort filters. Selection is not a
+booking or saved account feature. Compact comparison cards reuse the
+existing route facts, time allowances, effort, altitude landmarks, seasons
+and route-specific caveats. On desktop they sit side by side; phones stack
+them without sideways scrolling. The summary links to the existing route,
+permit and access guidance rather than inventing new safety or itinerary
+claims. A copyable URL contains only allowlisted route slugs; unknown,
+duplicate and excess values are discarded, and unrelated URL parameters
+are not propagated. Clipboard failure leaves a selectable text field.
+No tracking, storage, personal data, external service, or network write
+was added. A share URL canonicalizes to the base collection and remains
+noindex. The initial HTML contains the shortlist target and all five route
+links; with JavaScript disabled, the explanatory status remains visible.
+
+TypeScript and Webpack build passed (59 generation steps), all 53 local
+HTML pages passed smoke with new initial-HTML/shared URL assertions, and
+the preview SEO crawl passed 2729 links, six share images, zero distinct
+errors and empty sitemap. Chromium verified the selected state, keyboard
+toggle, maximum, filter/no-results preservation, remove/clear, link
+rehydration, allowlist sanitization and no overflow/page errors at 320,
+390, 768, 1024 and 1440 CSS px. Clipboard success or visible fallback was
+tested at phone/desktop, and an explicitly rejected clipboard write
+produced actionable manual-copy guidance. Native print action and print
+CSS were checked; a one-page A4 PDF contains the three chosen routes,
+planning caveats and share link without navigation, unsaved route cards
+or controls. Visually inspected the phone/desktop comparison and printed
+page. No-JS navigation checked all five route-guide links; two selected-state
+axe WCAG 2.x A/AA checks at 390 and 1440 reported zero violations.
+No runtime dependencies, staging deployment, public indexing, live enquiry,
+domain or billing changes. The prior 53-page staging release remains live.
+
+Next: strengthen route-detail planning and mobile orientation with a
+clear, source-backed way to compare daily ascent/overnight stages without
+inventing precise itineraries or implying a confirmed commercial route;
+use existing route-specific reference links and check what evidence
+actually supports. Continue toward qualified operator, approved business/
+legal details, final hero photography and production enquiry gates.
