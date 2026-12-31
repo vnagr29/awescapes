@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, mkdir, rmdir, readdir, stat } from "node:fs/promises";
 
 const origin = process.env.TEST_ORIGIN || "http://localhost:3000";
 const hosted = process.env.TEST_HOSTED === "true";
@@ -246,7 +246,34 @@ assert.equal((await post(inquiry, "https://example.invalid")).status, 403, "Fore
 assert.equal((await post({ ...inquiry, website: "spam" })).status, 400, "Honeypot rejected");
 assert.equal((await post({...inquiry, trekExperience: "invented choice"})).status, 400, "Unknown experience preference rejected");
 assert.equal((await post({...inquiry, tripStyle: ["Flexible or undecided"]})).status, 400, "Non-string style rejected");
+assert.equal((await post({...inquiry, id: "-".repeat(36)})).status, 400, "Malformed ID rejected");
+assert.equal((await post({...inquiry, phone: "1".repeat(41)})).status, 400, "Phone length enforced server-side");
+assert.equal((await post({...inquiry, dates: ["spring"]})).status, 400, "Non-string fields rejected");
 assert.equal((await post(inquiry)).status, 201, "Valid inquiry saved");
+const concurrentId = crypto.randomUUID();
+const concurrent = {...inquiry, id: concurrentId, message: "Concurrent identical test submission."};
+const identical = await Promise.all(Array.from({length: 8}, () => post(concurrent)));
+assert.ok(identical.every(response => response.status === 201), "Concurrent identical retries return the same receipt");
+for (const response of identical) assert.equal((await response.json()).id, concurrentId);
+const concurrentFile = `.local/inquiries/${concurrentId}.json`;
+assert.equal(JSON.parse(await readFile(concurrentFile, "utf8")).message, concurrent.message);
+assert.equal((await stat(concurrentFile)).mode & 0o777, 0o600, "Local record has owner-only permissions");
+const collisionId = crypto.randomUUID();
+const collision = await Promise.all(["Version A", "Version B"].map(message => post({...inquiry,id:collisionId,message})));
+assert.deepEqual(collision.map(response => response.status).sort(), [201,409], "Different versions cannot overwrite each other");
+const conflict = await collision.find(response => response.status === 409).json();
+assert.equal(conflict.code, "previous_version_saved");
+const winner = JSON.parse(await readFile(`.local/inquiries/${collisionId}.json`, "utf8"));
+assert.equal(winner.message, collision[0].status === 201 ? "Version A" : "Version B");
+const blockedId = crypto.randomUUID();
+const blockedFile = `.local/inquiries/${blockedId}.json`;
+await mkdir(blockedFile);
+try {
+  const failure = await post({...inquiry,id:blockedId});
+  assert.equal(failure.status,500,"Unreadable target does not claim a successful save");
+  assert.match((await failure.json()).error,/could not confirm/);
+} finally { await rmdir(blockedFile); }
+assert.ok(!(await readdir(".local/inquiries")).some(name => name.endsWith(".pending")), "No temporary files left after completed requests");
 const trekInquiry = {...inquiry, id: crypto.randomUUID(), experience: "Langtang Valley", trekExperience: "First multi-day trek", tripStyle: "Traveling with my own group"};
 assert.equal((await post(trekInquiry)).status, 201, "Valid optional planning preferences saved");
 const trekSaved = JSON.parse(await readFile(`.local/inquiries/${trekInquiry.id}.json`, "utf8"));

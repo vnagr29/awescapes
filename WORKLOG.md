@@ -551,3 +551,54 @@ at 1440 (encoded response bytes, not field performance). Inspected mobile,
 tablet and desktop screenshots. No runtime dependency, hosted deployment,
 DNS, enquiry or indexing changes. Next: launch-critical UX and verified
 operator-facing planning details; prepare accurate morning progress.
+
+## January 1, 2027 — resilient local enquiry retries
+
+Worked on the launch-critical enquiry path without enabling real collection.
+The local-only handler now validates UUIDv4 format, data types and field limits
+on the server. It writes a mode-0600 temporary file, flushes it, and publishes
+the complete file atomically with a no-overwrite hard link. Concurrent retries
+cannot read an incomplete final JSON file or replace the first saved version.
+An identical retry returns the same reference; different data with the same
+reference gets a specific conflict response without replacing the original.
+Temporary files are removed after completed requests; a failed read/write
+returns an explicit unconfirmed-save error. This is still a local filesystem
+prototype, not a production database, queue, backup or delivery service.
+
+The planning form keeps the entered values if the network response is lost,
+and retries with the same reference. A changed-version conflict explains that
+an earlier test was saved and the edits were not, and offers an explicit
+choice to prepare a separate local enquiry (no automatic duplicate). Focus
+returns to the save action and moves to the confirmation on successful save.
+Only the matching 201 receipt is treated as success. All hosted and no-JS
+form controls remain disabled.
+
+Final typecheck and Webpack production build passed (60/60 generation).
+All 54 HTML smoke pages, 2,825 links, six social previews and zero distinct
+technical SEO errors passed. Expanded smoke verified malformed UUID,
+non-string and excessive-length field rejection, eight simultaneous
+identical submissions returning one reference, two simultaneous changed
+submissions yielding exactly one save and one conflict, owner-only file
+permissions, unreadable target handling and temporary file cleanup.
+The optional repeatable `scripts/check-inquiry-browser.cjs` uses only
+synthetic data against the two local servers (see script header). Chromium
+at 320/390/768/1024/1440 verified an actual saved response deliberately
+lost in transit, retry, preserved data, conflict with explicit separate
+save at 320/390/1440, keyboard focus, receipt and no overflow. Axe A/AA
+conflict checks at 320/390/1440 had zero reported violations; visually
+reviewed mobile and desktop conflict screenshots. Hosted-mode controls
+and API 503, and no-JS disabled controls, verified locally. No real
+enquiry or notification was sent.
+
+Separate pre-change homepage baseline on unthrottled localhost Chromium
+with a fresh browser context at 390 × 844, DPR 1: initial transfer including
+observed prefetches ~352 KB (164 KB scripts incl. headers; 161 KB encoded
+script bodies); LCP observer last entry 808 ms; no observed layout shift.
+At 1440 × 900 ~681 KB, 161 KB encoded scripts, LCP 484 ms, no observed
+shift. These are single local observations, not representative field or
+mobile-network measurements.
+
+No production/staging deployment, DNS, indexing, asset or runtime-dependency
+changes. Remaining gates: verified public domain/HTTPS, operator/asset/legal
+approval, production enquiry storage, privacy, delivery and monitoring,
+real-device/screen reader and field performance evidence.

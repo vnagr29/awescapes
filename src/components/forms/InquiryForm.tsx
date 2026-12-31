@@ -9,10 +9,14 @@ export function InquiryForm({ initialExperience = "", allowLocalSave = false }: 
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [receipt, setReceipt] = useState("");
+  const [conflict, setConflict] = useState(false);
+  const resultPanel = useRef<HTMLElement>(null);
+  const submitButton = useRef<HTMLButtonElement>(null);
   const routeOptions = [...new Set([...trekRoutes.map(item => item.name), ...experiences.map(item => item.title)])];
   const requestId = useRef("");
   const sending = useRef(false);
   useEffect(() => { setReady(true); }, []);
+  useEffect(() => { if (receipt) resultPanel.current?.focus(); }, [receipt]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -22,23 +26,29 @@ export function InquiryForm({ initialExperience = "", allowLocalSave = false }: 
     requestId.current ||= crypto.randomUUID();
     setPending(true);
     setError("");
+    setConflict(false);
     try {
       const response = await fetch("/api/inquiries", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, id: requestId.current }),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Unable to save your inquiry. Please try again.");
+      if (!response.ok) {
+        if (response.status === 409 && result.code === "previous_version_saved") setConflict(true);
+        setError(typeof result.error === "string" ? result.error : "We could not confirm the local save. Your entries are still in the form. Try again.");
+        return;
+      }
+      if (response.status !== 201 || result.id !== requestId.current) throw new Error("Unconfirmed receipt");
       setReceipt(result.id);
-    } catch (failure) {
-      setError(failure instanceof Error ? failure.message : "Unable to connect. Your entries are still in the form.");
+    } catch {
+      setError("We could not confirm the local save. Your entries are still in the form. Retry with the same details to avoid creating a duplicate.");
     } finally { sending.current = false; setPending(false); }
   }
 
   return <>
     <p className="form-note" id="inquiry-notice">{allowLocalSave ? "Local website preview. Submitting saves your details on this computer only. Nothing is emailed to AweEscapes. Use sample details while testing; records are stored outside public assets." : "Staging preview. Enquiry submission is disabled on this hosted website. Please do not enter personal information. No details will be stored or sent."}</p>
     <noscript><p>JavaScript is needed to submit this local form. No information will be sent while it is disabled.</p></noscript>
-    {receipt ? <section className="preview-result" role="status"><h3>Your inquiry was saved locally.</h3><p>No email or team notification has been sent.</p><p className="muted">Reference: {receipt}</p><button className="text-link" type="button" onClick={() => { setReceipt(""); requestId.current = ""; }}>Start another inquiry</button></section> :
+    {receipt ? <section ref={resultPanel} tabIndex={-1} className="preview-result" role="status"><h3>Your inquiry was saved locally.</h3><p>No email or team notification has been sent.</p><p className="muted">Reference: {receipt}</p><button className="text-link" type="button" onClick={() => { setReceipt(""); requestId.current = ""; }}>Start another inquiry</button></section> :
     <form onSubmit={submit} aria-describedby="inquiry-notice" aria-busy={pending}>
       <fieldset disabled={!allowLocalSave || !ready || pending} className="form-grid"><legend className="sr-only">Your trip ideas</legend>
         <p className="form-section-title full">01 · Your trip</p>
@@ -56,9 +66,9 @@ export function InquiryForm({ initialExperience = "", allowLocalSave = false }: 
         <label className="field">Email (required)<input name="email" type="email" autoComplete="off" required maxLength={254} /></label>
         <label className="field">Phone or WhatsApp<input name="phone" type="tel" autoComplete="off" maxLength={40} placeholder="Optional sample number" /></label>
         <div hidden aria-hidden="true"><label>Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
-        <div className="full"><p className="muted text-sm">{allowLocalSave ? "Required: name, email, and trip ideas. This form saves a local test inquiry only." : "Submission disabled on staging."}</p><button className="button" type="submit">{!allowLocalSave ? "Enquiries not enabled" : pending ? "Saving locally…" : "Save local inquiry"} <span aria-hidden="true">↗</span></button></div>
+        <div className="full"><p className="muted text-sm">{allowLocalSave ? "Required: name, email, and trip ideas. This form saves a local test inquiry only." : "Submission disabled on staging."}</p><button ref={submitButton} className="button" type="submit">{!allowLocalSave ? "Enquiries not enabled" : pending ? "Saving locally…" : "Save local inquiry"} <span aria-hidden="true">↗</span></button></div>
       </fieldset>
-      {error && <p className="form-note mt-6" role="alert">{error}</p>}
+      {error && <div className="form-note mt-6"><p role="alert">{error}</p>{conflict && <><p>The earlier test record stays unchanged. If you want a separate test enquiry with these edited details, prepare one here and then submit it.</p><button type="button" className="text-link" style={{whiteSpace:"normal",textAlign:"left"}} onClick={() => { requestId.current = ""; setConflict(false); setError(""); submitButton.current?.focus(); }}>Prepare separate local enquiry</button></>}</div>}
     </form>}
   </>;
 }
