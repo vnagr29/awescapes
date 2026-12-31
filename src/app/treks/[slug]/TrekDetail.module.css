@@ -50,3 +50,22 @@
 @media(max-width:767px) { .hero,.layout {grid-template-columns:1fr;} .hero {gap:4px;} .heroCopy {padding:12px 0;} .heroFacts {padding:18px;} .heroFacts dl {gap:9px;} .heroFacts dl div {padding:12px;} .tradeoffs {grid-template-columns:1fr;} .body section {padding:24px 0;} .stages li {gap:12px;} .alternatives > div {grid-template-columns:1fr;} }
 
 @media(max-width:1023px) {.heroFacts dl {grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+.altitudeFigure { margin:20px 0 16px; padding:clamp(16px,3vw,24px); border:1px solid #e2e5eb; background:#f5f6f9; border-radius:16px; min-width:0; }
+.altitudeFigure figcaption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 12px; font-weight:800; color:#10152b; margin:0 0 18px; }
+.altitudeFigure figcaption span { font-size:.82rem; font-weight:600; color:#535b6d; align-self:center; }
+.altitudePoints { margin:0; padding:0; list-style:none; display:grid; gap:16px; }
+.altitudeLabel { display:flex; justify-content:space-between; gap:8px; align-items:start; }
+.altitudeLabel > div { min-width:0; }
+.altitudeLabel strong { display:block; line-height:1.35; overflow-wrap:anywhere; }
+.altitudeLabel span { display:block; font-size:.82rem; color:#535b6d; }
+.altitudeLabel b { color:#10152b; flex-shrink:0; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.altitudeTrack { height:8px; margin-top:7px; border-radius:99px; background:#dce0e9; overflow:hidden; }
+.altitudeTrack div { background:#a51e2e; height:100%; border-radius:99px; }
+.altitudeNote { font-size:.9rem; margin:16px 0 10px; color:#333b4e; }
+.altitudeSources { font-size:.82rem; color:#535b6d; margin:12px 0 0; }
+.altitudeReferences { list-style:none; padding:0; margin:0; font-size:.83rem; }
+.altitudeReferences a { display:inline-flex; align-items:center; min-height:44px; overflow-wrap:anywhere; }
+.askPanel { padding:18px 20px; border-left:4px solid #c82d3f; border-radius:0 12px 12px 0; background:#fff4f5; }
+.body section .askPanel h3 { margin:0 0 10px; }
+.askPanel p:last-child { margin:0; }

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { trekRoutes, trekSources } from "@/data/trek-routes";
 import { trekEditorials } from "@/data/trek-editorials";
+import { trekAltitude, alternateManasluSource } from "@/data/trek-altitude";
 import { TravelBreadcrumbs, PlanningInvitation } from "@/components/discovery/TravelPageElements";
 import shared from "@/components/discovery/Discovery.module.css";
 import styles from "./TrekDetail.module.css";
@@ -28,6 +29,8 @@ export default async function TrekDetail({params}:Props) {
   if (!route || !editorial) notFound();
   const regionDestination = route.region === "Annapurna" ? { path: "/destinations/nepal/annapurna-region", label: "Explore the Annapurna region" } : route.region === "Khumbu" ? { path: "/destinations/nepal/everest-region", label: "Explore the Everest region" } : { path: "/destinations/nepal", label: "Explore other Nepal destinations" };
   const plan = `/plan-your-trip?experience=${encodeURIComponent(route.name)}`;
+  const altitude = trekAltitude[slug];
+  const altitudeReferences = Array.from(new Map([...altitude.points.map(point=>point.source), ...(slug==="manaslu-circuit" ? [alternateManasluSource] : [])].map(source=>[source.href,source])).values());
   return <div className={shared.page}><div className={shared.wrap}>
     <TravelBreadcrumbs items={[{label:"Trekking",href:"/experiences/trekking"},{label:route.name}]} />
     <header className={styles.hero}>
@@ -38,8 +41,22 @@ export default async function TrekDetail({params}:Props) {
     <p className={shared.notice}>Editorial preview of a real trekking route, not an operating itinerary or bookable package. No departures, inclusions, prices, or availability are confirmed. The credited photograph documents a location on or near the route, not an AweEscapes operating trip.</p>
     <div className={styles.layout}>
       <div className={styles.body} role="region" aria-label="Route guide">
-        <nav aria-label="On this route" className={styles.contents}><a href="#route-stages">Route stages</a><a href="#fit">Is it for me?</a><a href="#prepare">Prepare</a><a href="#sources">Sources</a></nav>
+        <nav aria-label="On this route" className={styles.contents}><a href="#route-stages">Route stages</a><a href="#altitude-orientation">Altitude</a><a href="#fit">Is it for me?</a><a href="#prepare">Prepare</a><a href="#sources">Sources</a></nav>
         <section id="route-stages"><p className={styles.kicker}>THE WALK</p><h2>How the route unfolds</h2><p>Broad geographic stages, not fixed days or navigation directions. A qualified operator must plan actual overnight elevations, access, acclimatization and contingencies.</p><ol className={styles.stages}>{editorial.stages.map((stage,index)=><li key={stage.title}><span aria-hidden="true">{String(index+1).padStart(2,"0")}</span><div><h3>{stage.title}</h3><p>{stage.detail}</p></div></li>)}</ol></section>
+        <section id="altitude-orientation">
+          <p className={styles.kicker}>GET THE SCALE</p><h2>Selected altitude landmarks</h2>
+          <p>These approximate elevations help you understand the mountain setting. They are selected points, not a continuous elevation profile, a day-by-day route, or sleeping heights.</p>
+          <figure className={styles.altitudeFigure} aria-labelledby="altitude-caption">
+            <figcaption id="altitude-caption">Elevation above sea level <span>0–6,000 m scale</span></figcaption>
+            <ul className={styles.altitudePoints}>{altitude.points.map(point=><li key={point.name}>
+              <div className={styles.altitudeLabel}><div><strong>{point.name}</strong><span>{point.kind}</span></div><b>≈ {point.metres.toLocaleString("en-US")} m</b></div>
+              <div className={styles.altitudeTrack} aria-hidden="true"><div style={{width:`${point.metres/6000*100}%`}}/></div>
+            </li>)}</ul>
+            <p className={styles.altitudeNote}>{altitude.note}</p>
+            <p className={styles.altitudeSources}>Elevation references, checked 31 December 2026:</p><ul className={styles.altitudeReferences}>{altitudeReferences.map(source=><li key={source.href}><a href={source.href}>{source.label}</a></li>)}</ul>
+          </figure>
+          <div className={styles.askPanel}><h3>Ask about the nights, not just the high point.</h3><p>{altitude.question}</p><p>Have your operator explain the starting point, each planned sleeping altitude, acclimatization breaks and descent options. Do not use the gaps between these bars as daily ascent targets. <a href={trekSources.altitude}>Read altitude-health guidance.</a></p></div>
+        </section>
         <section id="fit"><p className={styles.kicker}>CHOOSE WELL</p><h2>Is this trek for you?</h2><p className={styles.best}>{editorial.bestFor}</p><div className={styles.tradeoffs}>{editorial.tradeoffs.map(item=><article key={item.title}><h3>{item.title}</h3><p>{item.detail}</p></article>)}</div><p><strong>Access: </strong>{editorial.access}</p>{slug==="annapurna-base-camp"&&<figure className={styles.contextPhoto}><TravelPhoto media={documentaryMedia.annapurnaSnow} ratio="editorial" sizes="(max-width: 767px) calc(100vw - 32px), 460px"/><figcaption><PhotoCredit media={documentaryMedia.annapurnaSnow}/><p>This historical photograph shows the trail following snowfall, not its current conditions. Ask about actual weather, terrain and equipment for your dates.</p></figcaption></figure>}</section>
         <section id="prepare"><p className={styles.kicker}>THE PRACTICAL STUFF</p><h2>Before you set off</h2><h3>Preparation checklist</h3><ul className={styles.checklist}>{editorial.checklist.map(item=><li key={item}>{item}</li>)}</ul><p><Link href="/guides/trekking-packing-checklist">Open the printable trekking packing checklist →</Link></p><h3>Permits and guides</h3><p>{editorial.permits} Requirements may change; check official sources before booking.</p><p><Link href={`/guides/nepal-trekking-seasons-permits#${route.slug}`}>Season and permit checks for this route →</Link></p><h3>Getting to the trail</h3><p><Link href={`/guides/nepal-trekking-arrival#${route.slug}`}>Arrival and transfer checks for this route →</Link></p><h3>Make room for altitude and weather</h3><p>Get professional advice about your health and fitness where appropriate. Plan gradual ascent and rest; do not ascend with symptoms of altitude illness. If symptoms worsen at rest or you develop severe symptoms, descend and seek urgent medical help. Verify local trail conditions, insurance and evacuation arrangements with your operator. <a href={trekSources.altitude}>CDC guidance</a>.</p><h3>What to ask before confirming a quote</h3><p>Confirm the licensed provider, guide and porter arrangements, detailed route and sleeping elevations, transport, permits, meals, accommodation, equipment, emergency contingencies, cancellation terms and the full price in writing. None of these is an inclusion confirmed by AweEscapes yet.</p></section>
         <section id="sources"><p className={styles.kicker}>TRAVEL INFORMED</p><h2>Route references</h2><p>Destination background checked 30 December 2026. Confirm current conditions and regulations for your own dates.</p><ul className={styles.sourceList}>{editorial.sources.map(source=><li key={source.href}><a href={source.href}>{source.title} ↗</a></li>)}<li><a href={trekSources.permits}>Nepal Tourism Board · TIMS and guide rules ↗</a></li><li><a href={trekSources.altitude}>CDC · traveling at high altitude ↗</a></li></ul></section>

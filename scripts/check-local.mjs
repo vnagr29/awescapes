@@ -135,6 +135,16 @@ for (let index = 0; index < routes.length; index++) {
   if (route.startsWith("/treks/")) {
     for (const text of ["How the route unfolds","Is this trek for you?", "Before you set off","Route references","Editorial preview","BreadcrumbList"]) assert.ok(html.includes(text), `Route guide contains ${text}`);
     assert.ok(html.includes(`rel="canonical" href="`) && html.includes(route), "Route guide canonical");
+    for (const term of ['id="altitude-orientation"','href="#altitude-orientation"',"Selected altitude landmarks","not a continuous elevation profile","not just the high point","Do not use the gaps between these bars as daily ascent targets","Elevation references, checked 31 December 2026"]) assert.ok(html.includes(term), `Altitude orientation contains ${term}`);
+    const altitudeFacts = {
+      "/treks/poon-hill":["2,834","3,210","rural-tourism.pdf#page=165"],
+      "/treks/annapurna-base-camp":["2,170","3,200","3,700","4,130","ACAP_Annual_report_2024-2025.pdf#page=103"],
+      "/treks/langtang-valley":["1,420","2,581","3,307","3,800","natural-treasures-of-nepal-insides.pdf#page=29"],
+      "/treks/everest-base-camp":["3,500","3,867","4,250","5,350","tengboche-monastery--solu"],
+      "/treks/manaslu-circuit":["1,370","3,830","5,160","5,106","Annual%20Report_2012.pdf#page=15","natural-treasures-of-nepal-insides.pdf#page=59"],
+    };
+    for (const fact of altitudeFacts[route]) assert.ok(html.includes(fact), `Altitude orientation includes ${fact}`);
+
   }
   if (route==="/treks/annapurna-base-camp") {
     assert.match(html,/data-photo-credit="\/images\/editorial\/annapurna-snow.webp"/);

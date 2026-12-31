@@ -418,3 +418,42 @@ inventing precise itineraries or implying a confirmed commercial route;
 use existing route-specific reference links and check what evidence
 actually supports. Continue toward qualified operator, approved business/
 legal details, final hero photography and production enquiry gates.
+
+## December 31, 2026 — selected altitude landmarks and operator questions
+
+Built on the tested three-route shortlist branch without changing the public
+release or DNS. All five actual trek guides now have an initial-HTML,
+mobile-friendly altitude orientation section, with a common 0–6,000 m scale,
+explicit values/landmark kinds, original planning copy and direct source links.
+The bars are independent place elevations, not a connected profile, fixed
+itinerary, daily gains, sleeping elevations, measured distances, or safety
+assessment. Added a distinct question for each route about itinerary pacing,
+overnight elevations, weather and descent arrangements. The Manaslu section
+discloses the differing NTB pass figures (5,160 m in the newer overview and
+5,106 m in the older publication). Existing editorial labels and launch guard
+remain intact.
+
+References reviewed: NTB trekking overview; NTB rural tourism reference p.165;
+NTNC Annapurna Conservation Area annual report 2024–25, route profile PDF p.103
+(intermediate points approximate); NTB Natural Treasures of Nepal p.29 and
+p.59; NTB Everest region, Tengboche and mountain safety pages; NTNC 2012
+annual report Manaslu PDF p.15. Linked on relevant pages, no copied maps or
+commercial itineraries. Reference elevations are approximate, not proof of
+current route conditions, village amenities, or medical service availability.
+
+Typecheck and Webpack build (59/59 generation), 53 HTML smoke pages, 2750
+internal anchors, six social cards and zero distinct SEO errors passed.
+Chromium checked all five routes at 320/390/768/1024/1440 widths, keyboard
+anchor navigation, point counts, content/source visibility, overflow and
+page errors; all five also worked without JavaScript. Two Everest-page axe
+checks (390/1440, WCAG A/AA) found zero violations. Visually reviewed the
+panel at those two widths. No additional runtime dependencies, public
+indexing, inquiry delivery, booking, DNS or staging changes. Public-domain
+deployment from the preceding release succeeded, but external DNS still
+needs owner access and HTTPS verification; do not auto-deploy development
+changes to either hosting target.
+
+Next: use verified operator details to plan explicit enquiry readiness and
+real commercial itinerary/availability fields; while blocked, prioritize
+portable, accessible planning resources and navigation rather than fake
+prices, dates, reviews or services.
