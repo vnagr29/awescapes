@@ -13,7 +13,7 @@ export function ExperienceCollection({ collection }: {collection: (typeof collec
     <TravelMasthead title={collection.title} description={collection.description} media={collection.media}
       breadcrumbs={[{label:"Experiences",href:"/experiences"},{label:collection.name}]}
       actions={[{href:collection.slug==="trekking"?"#compare-treks":"#journeys",label:collection.slug==="trekking"?"Compare trekking routes":"Explore journey ideas"},{href:"/tailor-made",label:"Design your own journey",secondary:true}]} />
-    {collection.slug==="trekking"?<ConceptNotice>Website preview · Masthead and sample journey imagery are AI-generated concepts. The five route comparison photographs below depict real locations and carry individual credits. Journey details, prices and availability are not confirmed.</ConceptNotice>:<ConceptNotice/>}
+    <ConceptNotice>Website preview · Credited photographs show real locations, not confirmed AweEscapes trips. Journey details, prices and availability are not confirmed.</ConceptNotice>
     <nav className={styles.categoryNav} aria-label="Experience categories">
       {collections.map(item=><Link key={item.slug} href={`/experiences/${item.slug}`} aria-current={item.slug===collection.slug?"page":undefined}>{item.name}</Link>)}
     </nav>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { homepageMedia } from "@/data/homepage-media";
+import { destinationMedia } from "@/data/homepage-media";
 import { ConceptNotice, PlanningInvitation, TravelMasthead } from "@/components/discovery/TravelPageElements";
 import styles from "@/components/discovery/Discovery.module.css";
 import { pageMetadata } from "@/lib/seo";
@@ -13,7 +13,7 @@ const preferences = [
 ];
 export default function TailorMadePage() {
   return <div className={styles.page}><div className={styles.wrap}>
-    <TravelMasthead title="A journey shaped around you." description="You do not need to start with a fixed itinerary. Begin with your interests, travel dates, companions and the way you like to explore." media={homepageMedia.lake} breadcrumbs={[{label:"Tailor-made travel"}]} actions={[{href:"/plan-your-trip?experience=Tailor-made%20journey",label:"Start planning"},{href:"/experiences/trekking#compare-treks",label:"Compare trek routes",secondary:true}]}/>
+    <TravelMasthead title="A journey shaped around you." description="You do not need to start with a fixed itinerary. Begin with your interests, travel dates, companions and the way you like to explore." media={destinationMedia.pokhara} breadcrumbs={[{label:"Tailor-made travel"}]} actions={[{href:"/plan-your-trip?experience=Tailor-made%20journey",label:"Start planning"},{href:"/experiences/trekking#compare-treks",label:"Compare trek routes",secondary:true}]}/>
     <ConceptNotice>Custom journey service preview. The process, support and quotations will require operating approval before launch. No live enquiry is sent.</ConceptNotice>
     <section className={styles.section}><h2>What makes a trip yours?</h2><div className={styles.grid}>{preferences.map(item=><article className={styles.card} key={item.title}><div className={styles.cardBody}><h3>{item.title}</h3><p>{item.text}</p></div></article>)}</div></section>
     <section className={styles.section}><h2>How planning could work</h2><ol className={styles.steps}>

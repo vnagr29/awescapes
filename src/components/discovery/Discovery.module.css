@@ -49,7 +49,9 @@
 .page .card > a:focus-visible { outline-offset: -4px; }
 .titleBlock { padding-bottom: 24px; }
 .titleBlock p { font-size: 18px; max-width: 64ch; margin: 0; }
-.detailPhoto { overflow: hidden; border-radius: 12px; }
+.detailPhoto { margin:0; min-width:0; }
+.detailPhoto > div { border-radius:12px; overflow:hidden; }
+.detailPhoto figcaption { margin-top:8px; }
 .detailHead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: center; }
 .detailHead .titleBlock { padding-bottom: 0; }
 .detailHead .actions { margin-top: 24px; }

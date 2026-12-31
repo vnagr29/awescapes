@@ -4,6 +4,7 @@ import { destinations, experiences, faqs, guides } from "@/data/content";
 import { collections } from "@/data/collections";
 import { ExperienceCollection } from "@/components/discovery/ExperienceCollection";
 import { experienceMedia, homepageMedia } from "@/data/homepage-media";
+import { PhotoCredit } from "@/components/ui/PhotoCredit";
 import { TravelPhoto } from "@/components/ui/TravelPhoto";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { ExperienceCard } from "@/components/discovery/ExperienceCard";
@@ -32,6 +33,7 @@ export default async function ExperiencePage({ params }: Props) {
   const destination = destinations.find(place => place.slug === item.destination);
   if (!destination) notFound();
   const category = collections.find(entry=>entry.name===item.category);
+  const media = experienceMedia[item.slug] || homepageMedia.hero;
   const planHref = `/plan-your-trip?experience=${encodeURIComponent(item.title)}`;
   return <div className={styles.page}><div className={styles.wrap}>
     <TravelBreadcrumbs items={[{label:"Experiences",href:"/experiences"},...(category?[{label:category.name,href:`/experiences/${category.slug}`}]:[]),{label:item.title}]} />
@@ -40,8 +42,8 @@ export default async function ExperiencePage({ params }: Props) {
       <h1>{item.title}</h1><p>{item.description}</p>
       <div className={styles.actions}><Link className={styles.primary} href={planHref}>Plan this journey</Link><a className={styles.secondary} href="#itinerary">See the itinerary idea</a></div>
     </div>
-    <div className={styles.detailPhoto}><TravelPhoto media={experienceMedia[item.slug] || homepageMedia.hero} ratio="landscape" sizes="(max-width: 767px) calc(100vw - 32px), 52vw" priority /></div></div>
-    <ConceptNotice>Sample journey concept, not a confirmed offer. AI-generated concept image. Operational details, prices and availability are to be confirmed.</ConceptNotice>
+    <figure className={styles.detailPhoto}><TravelPhoto media={media} ratio="landscape" sizes="(max-width: 767px) calc(100vw - 32px), 52vw" priority />{media.attribution && <figcaption><PhotoCredit media={media}/></figcaption>}</figure></div>
+    <ConceptNotice>Sample journey concept, not a confirmed offer. {media.attribution ? "The credited photo shows geographic context, not a hosted trip or promised sighting." : "AI-generated concept illustration."} Operational details, prices and availability are to be confirmed.</ConceptNotice>
     <dl className={styles.factGrid}>
       <div><dt>Proposed duration</dt><dd>{item.duration}</dd></div>
       <div><dt>Destination</dt><dd><Link href={`/destinations/nepal/${destination.slug}`}>{destination.title}</Link></dd></div>

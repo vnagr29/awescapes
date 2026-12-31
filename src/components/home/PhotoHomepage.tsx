@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { guides } from "@/data/content";
-import { homepageMedia, destinationMedia } from "@/data/homepage-media";
+import { homepageMedia, destinationMedia, editorialTrekMedia } from "@/data/homepage-media";
 import { TravelPhoto } from "@/components/ui/TravelPhoto";
 import { PhotoCredit } from "@/components/ui/PhotoCredit";
 import { HeroDiscovery, JourneyExplorer } from "./HomeDiscovery";
@@ -52,21 +52,21 @@ export function PhotoHomepage() {
           <JourneyExplorer />
         </section>
         <section className={styles.twoDirections} aria-label="Trekking preparation and Nepal discovery">
-          <Link href="/destinations/nepal" className={styles.directionTile}>
-            <TravelPhoto media={media.nepal} ratio="wide" sizes="(max-width: 767px) 94vw, 48vw" decorative />
+          <figure className={styles.directionFigure}><Link href="/destinations/nepal" className={styles.directionTile}>
+            <TravelPhoto media={destinationMedia["kathmandu-valley"]} ratio="wide" sizes="(max-width: 767px) 94vw, 48vw" decorative />
             <div><h2>Discover Nepal</h2><p>Mountains, culture, nature and more.</p><span>Explore Nepal <Arrow /></span></div>
-          </Link>
-          <Link href="/guides/choosing-a-nepal-trek" className={styles.directionTile}>
-            <TravelPhoto media={media.trail} ratio="wide" sizes="(max-width: 767px) 94vw, 48vw" decorative />
+          </Link><figcaption><PhotoCredit media={destinationMedia["kathmandu-valley"]}/></figcaption></figure>
+          <figure className={styles.directionFigure}><Link href="/guides/choosing-a-nepal-trek" className={styles.directionTile}>
+            <TravelPhoto media={editorialTrekMedia.poonHill} ratio="wide" sizes="(max-width: 767px) 94vw, 48vw" decorative />
             <div><h2>Your first Himalayan trek?</h2><p>Start with time, terrain and preparation.</p><span>Find your route <Arrow /></span></div>
-          </Link>
+          </Link><figcaption><PhotoCredit media={editorialTrekMedia.poonHill}/></figcaption></figure>
         </section>
         <section className={styles.editorial} aria-labelledby="editorial-title">
-          <TravelPhoto media={media.pottery} ratio="wide" sizes="(max-width: 767px) 94vw, 48vw" />
+          <figure className={styles.editorialFigure}><TravelPhoto media={destinationMedia.pokhara} ratio="wide" sizes="(max-width: 767px) 94vw, 48vw" /><figcaption><PhotoCredit media={destinationMedia.pokhara}/></figcaption></figure>
           <div className={styles.editorialCopy}>
             <h2 id="editorial-title">Travel that brings you closer.</h2>
             <p>Make time for local life, conversations and the moments in between.</p>
-            <Link className={styles.textLink} href="/stories/a-journey-around-a-table">Read our stories <Arrow /></Link>
+            <Link className={styles.textLink} href="/stories/the-space-between-plans">Read our stories <Arrow /></Link>
             <Link className={styles.textLink} href="/about">Our approach <Arrow /></Link>
           </div>
         </section>
@@ -82,7 +82,7 @@ export function PhotoHomepage() {
           <div><h2 id="closing-title">Your next trail starts here.</h2><p>Start planning a Nepal trek around your experience and available time.</p></div>
           <Link href="/tailor-made" className={styles.primary}>Plan a custom trip <Arrow /></Link>
         </section>
-        <p className={styles.preview}>Website preview · Credited route and destination photographs show real locations. Other AI-generated concept imagery and sample trips are illustrative; operating details are not confirmed. Hosted enquiry submission is disabled.</p>
+        <p className={styles.preview}>Website preview · Credited route and destination photographs show real locations. The hero uses AI-generated concept imagery; sample trips are illustrative; operating details are not confirmed. Hosted enquiry submission is disabled.</p>
       </div>
     </div>
   );

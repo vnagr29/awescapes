@@ -29,7 +29,7 @@ export default async function DestinationPage({ params }: Props) {
   const planHref = `/plan-your-trip?experience=${encodeURIComponent(item.title)}`;
   return <div className={styles.page}><div className={styles.wrap}>
     <TravelMasthead title={item.title} description={item.subtitle + ". " + item.description} media={destinationMedia[item.slug] || homepageMedia.nepal} breadcrumbs={[{label:"Destinations",href:"/destinations"},{label:"Nepal",href:"/destinations/nepal"},{label:item.title}]} actions={[hasRoutes ? {href:"#trek-routes",label:"Explore trek routes"} : {href:"#overview",label:"Explore this place"},{href:planHref,label:"Plan your visit",secondary:true}]} />
-    <ConceptNotice>Website preview · Credited location photos show real places; other AI-generated concept imagery is illustrative. Journey details, prices and availability are not confirmed.</ConceptNotice>
+    <ConceptNotice>Website preview · Credited location photos show real places, not hosted AweEscapes trips. Journey details, prices and availability are not confirmed.</ConceptNotice>
     <dl className={styles.factGrid + " " + styles.destinationFacts}><div><dt>Role in your journey</dt><dd>{planning.role}</dd></div><div><dt>Good fit for</dt><dd>{planning.bestFor}</dd></div></dl>
     {hasRoutes && <RegionalTrekRoutes destination={slug} title={item.title} />}
     <div className={styles.detailLayout}>

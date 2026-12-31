@@ -47,17 +47,6 @@ export const homepageMedia = {
   courtyard: concept("kathmandu-courtyard", "traditional Newar-style heritage architecture", "Kathmandu-inspired concept", 341),
 } satisfies Record<string, TravelMedia>;
 
-// Shared image selection for homepage, discovery cards and detail pages.
-export const experienceMedia: Record<string, TravelMedia> = {
-  "annapurna-trail-days": homepageMedia.trail,
-  "kathmandu-at-your-pace": homepageMedia.courtyard,
-  "pokhara-slow-mornings": homepageMedia.lake,
-  "chitwan-nature-pause": homepageMedia.wildlife,
-  "everest-region-trek": homepageMedia.hero,
-  "heritage-and-handmade": homepageMedia.pottery,
-  "chitwan-birdlife-and-quiet-mornings": homepageMedia.wildlife,
-  "pokhara-rest-and-explore": homepageMedia.lake,
-};
 // Credited documentary photography for geographic discovery, not operating evidence.
 // Review status is intentionally retained until the final brand/launch approval.
 function fromTrek(photo: TrekPhotograph, location: string): TravelMedia {
@@ -84,4 +73,17 @@ export const editorialTrekMedia = {
   poonHill: fromTrek(trekPhotos["poon-hill"], "Poon Hill"),
   langtang: fromTrek(trekPhotos["langtang-valley"], "Kyanjin Ri, Langtang"),
   manaslu: fromTrek(trekPhotos["manaslu-circuit"], "Shyala–Samagaun bridge, Manaslu"),
+};
+
+// Location context for sample journeys, not photographs of the proposed
+// itinerary, a particular workshop, or a promised wildlife sighting.
+export const experienceMedia: Record<string, TravelMedia> = {
+  "annapurna-trail-days": editorialTrekMedia.poonHill,
+  "kathmandu-at-your-pace": destinationMedia["kathmandu-valley"],
+  "pokhara-slow-mornings": destinationMedia.pokhara,
+  "chitwan-nature-pause": destinationMedia.chitwan,
+  "everest-region-trek": destinationMedia["everest-region"],
+  "heritage-and-handmade": destinationMedia["kathmandu-valley"],
+  "chitwan-birdlife-and-quiet-mornings": destinationMedia.chitwan,
+  "pokhara-rest-and-explore": destinationMedia.pokhara,
 };

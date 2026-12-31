@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { categories, experiences } from "@/data/content";
-import { homepageMedia } from "@/data/homepage-media";
+import { editorialTrekMedia } from "@/data/homepage-media";
 import { ExperienceCard } from "@/components/discovery/ExperienceCard";
 import { ConceptNotice, PlanningInvitation, TravelMasthead } from "@/components/discovery/TravelPageElements";
 import styles from "@/components/discovery/Discovery.module.css";
@@ -10,8 +10,8 @@ export const metadata = pageMetadata("Nepal trekking, tours and travel experienc
 
 export default function ExperiencesPage() {
   return <div className={styles.page}><div className={styles.wrap}>
-    <TravelMasthead title="Find your next escape in Nepal." description="From days on the trail to heritage walks, lakeside mornings and nature-focused journeys. Choose the way you want to travel." media={homepageMedia.hero} breadcrumbs={[{label:"Experiences"}]} actions={[{ href:"#journeys",label:"Browse journey ideas" },{ href:"/tailor-made",label:"Plan a custom trip",secondary:true }]} />
-    <ConceptNotice />
+    <TravelMasthead title="Find your next escape in Nepal." description="From days on the trail to heritage walks, lakeside mornings and nature-focused journeys. Choose the way you want to travel." media={editorialTrekMedia.poonHill} breadcrumbs={[{label:"Experiences"}]} actions={[{ href:"#journeys",label:"Browse journey ideas" },{ href:"/tailor-made",label:"Plan a custom trip",secondary:true }]} />
+    <ConceptNotice>Website preview · Credited photographs show real locations, not confirmed AweEscapes trips. Journey details, prices and availability are not confirmed.</ConceptNotice>
     <nav className={styles.categoryNav} aria-label="Experience categories">
       {categories.map(category => <Link href={`/experiences/${category.slug}`} key={category.slug}>{category.name}</Link>)}
     </nav>

@@ -40,7 +40,9 @@
 .filters button:hover:not([aria-pressed="true"]) { background: #eceef2; }
 .tripGrid,.guideGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
 .tripCard { background: white; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; min-width: 0; }
-.tripCard > a { display: block; }
+.tripCard { display:flex; flex-direction:column; }
+.tripCard > a { display: block; flex:1; }
+.tripCredit { border-top:1px solid var(--line); padding:12px 16px; }
 .tripCard > a > div:first-child { aspect-ratio: 1.8 / 1; }
 .tripCard:hover { box-shadow: 0 6px 20px #10152b10; }
 .tripCard a:focus-visible,.placeTile:focus-visible,.directionTile:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
@@ -51,6 +53,10 @@
 .tripAction { color: var(--accent); font-weight: 750; font-size: .86rem; }
 .allTrips { display: flex; justify-content: center; margin-top: 22px; }
 .twoDirections { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin-top: 42px; }
+.directionFigure,.editorialFigure { margin:0; min-width:0; }
+.directionFigure figcaption,.editorialFigure figcaption { padding:8px 4px; }
+.editorialFigure figcaption { padding-inline:16px; }
+.directionFigure > a { display:block; }
 .directionTile { position: relative; isolation: isolate; overflow: hidden; border-radius: 15px; color: white; min-width: 0; }
 .directionTile > div:first-child { aspect-ratio: 2.1 / 1; }
 .directionTile > div:last-child { position: absolute; bottom: 0; z-index: 1; left: 0; padding: 25px; right: 0; }

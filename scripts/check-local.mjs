@@ -30,7 +30,7 @@ for (let index = 0; index < routes.length; index++) {
     for (const slug of ["poon-hill","annapurna-base-camp","langtang-valley","everest-base-camp","manaslu-circuit"]) assert.ok(html.includes(`href="/treks/${slug}"`), `Homepage links to ${slug}`);
     assert.equal((html.match(/data-trek-photo=/g)||[]).length,3,"Homepage includes three credited route photographs");
     assert.match(html,/commons.wikimedia.org/,"Homepage photo sources linked");
-    assert.equal((html.match(/data-photo-credit=/g)||[]).length,5,"Five real destination photo credits on home");
+    assert.equal((html.match(/data-photo-credit=/g)||[]).length,10,"Five destination, two journey, and three supporting photographs credited on home");
     assert.match(html,/w=1440&amp;q=75 1440w/,"Responsive hero has a 1440px source candidate");
     assert.match(html,/w=400&amp;q=75 400w/,"Responsive route cards have a 400px source candidate");
   }
@@ -42,9 +42,14 @@ for (let index = 0; index < routes.length; index++) {
     assert.match(html,/Wikimedia|commons.wikimedia.org/,"Photo sources linked");
   assert.match(html, /name="robots" content="[^"]*noindex/, "Comparison stays out of index");
   }
-  if (["/destinations","/destinations/nepal"].includes(route)) assert.equal((html.match(/data-photo-credit=/g)||[]).length,5,"Five real destination photos credited in geographic discovery");
+  const discoveryCredits = {"/destinations":6,"/destinations/nepal":14,"/experiences":9,"/about":1,"/tailor-made":1} [route];
+  if (discoveryCredits !== undefined) assert.equal((html.match(/data-photo-credit=/g)||[]).length,discoveryCredits,"Documentary masthead and discovery cards credited");
+  if (route.startsWith("/experiences/")) {
+    assert.equal((html.match(/data-photo-credit=/g)||[]).length,3,"Each collection or concept has three credited context photographs");
+    assert.match(html,/not a confirmed offer|not confirmed AweEscapes trips/);
+  }
   if (route.startsWith("/destinations/nepal/")) {
-    assert.equal((html.match(/data-photo-credit=/g)||[]).length,3,"Destination masthead and two related cards credit real location photos");
+    assert.equal((html.match(/data-photo-credit=/g)||[]).length,({ "annapurna-region":4,"everest-region":4,"kathmandu-valley":5,"pokhara":5,"chitwan":5 })[route.split("/").at(-1)],"Destination masthead, journey cards and related regions credited");
     assert.match(html,/Credited location photos show real places/);
     for (const section of ["overview","planning","questions","references"]) assert.match(html,new RegExp('id="'+section+'"'),"Destination has distinct original orientation");
     assert.equal((html.match(/<section id="questions">([\s\S]*?)<\/section>/)?.[1].match(/<details(?:\s|>)/g)||[]).length,2,"Two destination-specific native FAQs");

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { homepageMedia } from "@/data/homepage-media";
+import { editorialTrekMedia } from "@/data/homepage-media";
 import { ConceptNotice, PlanningInvitation, TravelMasthead } from "@/components/discovery/TravelPageElements";
 import styles from "@/components/discovery/Discovery.module.css";
 import { pageMetadata } from "@/lib/seo";
@@ -13,8 +13,8 @@ const principles = [
 ];
 export default function AboutPage() {
   return <div className={styles.page}><div className={styles.wrap}>
-    <TravelMasthead title="Find your trail. Make it yours." description="AweEscapes is a Nepal trekking and adventure travel concept for curious travelers who want to get outdoors, explore thoughtfully and feel confident about the details." media={homepageMedia.pottery} breadcrumbs={[{label:"About AweEscapes"}]} />
-    <ConceptNotice>Brand and service preview. Image depicts a fictional concept, not the AweEscapes team or a confirmed host.</ConceptNotice>
+    <TravelMasthead title="Find your trail. Make it yours." description="AweEscapes is a Nepal trekking and adventure travel concept for curious travelers who want to get outdoors, explore thoughtfully and feel confident about the details." media={editorialTrekMedia.langtang} breadcrumbs={[{label:"About AweEscapes"}]} />
+    <ConceptNotice>Brand and service preview. The credited trail photograph shows a real location, not the AweEscapes team or a confirmed departure.</ConceptNotice>
     <section className={styles.section}><h2>Our approach to trekking and travel</h2><div className={styles.grid}>{principles.map(principle=><article className={styles.card} key={principle.title}><div className={styles.cardBody}><h3>{principle.title}</h3><p>{principle.text}</p></div></article>)}</div></section>
     <section className={styles.section}><h2>The people behind the journey</h2><p>Team biographies, business registration, qualifications and operating credentials will be published once verified. We do not present unconfirmed memberships, awards or reviews.</p><Link className={styles.textLink} href="/responsible-travel">Our responsible travel principles →</Link></section>
     <section className={styles.section}><h2>Start with the trail, not a sales promise.</h2><p>Explore five real Nepal trekking routes, compare time and effort, and see what questions to ask before you confirm arrangements.</p><div className={styles.actions}><Link href="/experiences/trekking#compare-treks" className={styles.primary}>Compare the routes</Link><Link href="/faqs#preview-status" className={styles.secondary}>What is confirmed?</Link></div></section>

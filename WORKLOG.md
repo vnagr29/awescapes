@@ -292,3 +292,39 @@ billing, indexing, domain, live enquiry or main merge. Next: replace
 remaining Nepal sample experience and collection photography with accurately
 captioned documentary assets, ensuring every shared card use has an adjacent
 credit; retain clearly marked, unverified concepts and operator release gates.
+
+## 2026-12-31 — Documentary journey discovery and collection photography (13:00 Nepal)
+
+Replaced all eight Nepal sample journey image mappings and four experience
+collection mastheads with location-specific documentary photography already
+licensed and credited in the route and region manifests. Every current
+experience card (including the dynamic homepage filters, destination
+discovery, collections and related concepts), detail masthead and supporting
+homepage tile now has its own caption, source, license and resize/display-crop
+disclosure alongside the image, outside the navigation link. Updated
+experience, destination and Nepal hubs, tailor-made and about mastheads,
+and the homepage editorial feature (Phewa Lake, linking to the slow-travel
+story). Credits describe actual places rather than implying a confirmed
+workshop, trek itinerary, hosted trip or promised sighting; sample journey
+details remain explicitly unconfirmed. Reused the already-reviewed photo
+assets without new asset or licensing claims. The approved people-led hero
+remains labeled AI-generated concept imagery; the overseas concept and
+food story remain separately labeled illustrations pending suitable
+documentary replacements. All existing routes and visual hierarchy intact.
+
+TypeScript and Webpack production build passed (59 generation steps).
+Production smoke passed 53 HTML pages, with specific per-page photo credit
+counts, link navigation, 404s and synthetic local enquiry validation and
+storage. Initial-HTML SEO crawl passed 53 pages, 2721 links, 52 reachable
+within two clicks, six social images and zero errors; noindex and empty sitemap
+remain. Chromium validated 23 affected routes at 320, 390, 768, 1024 and
+1440 CSS px (115 observations), every local photo decoded and matched its
+credit, separate source and license links, no nested links or horizontal
+overflow or page errors. Ten filter transitions, keyboard activation and
+no-JavaScript journey navigation passed. Visually reviewed phone/desktop
+homepage, Annapurna concept and culture collection screenshots. No runtime
+dependencies, deployment, indexing, domain, live enquiry or billing changes.
+Next: review the remaining people-led/food concept photo gaps with carefully
+matched rights-cleared documentary sources and explicit context; keep the
+owner-approved hero composition unless an authentic, suitable replacement
+is established. Continue launch-readiness testing and practical trek content.

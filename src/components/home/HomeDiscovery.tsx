@@ -5,6 +5,7 @@ import { useState } from "react";
 import { experiences } from "@/data/content";
 import { experienceMedia, homepageMedia } from "@/data/homepage-media";
 import { TravelPhoto } from "@/components/ui/TravelPhoto";
+import { PhotoCredit } from "@/components/ui/PhotoCredit";
 import styles from "@/app/home.module.css";
 
 export function HeroDiscovery() {
@@ -43,10 +44,10 @@ export function JourneyExplorer() {
       </div>
       <p className={styles.explorerIntro}>These illustrative itineraries are separate from the real route guides. They are planning concepts, not confirmed packages.</p>
       <div className={`${styles.tripGrid} ${visible.length === 2 ? styles.twoCards : ""}`} aria-live="polite">
-        {visible.map(experience => (
+        {visible.map(experience => { const media = experienceMedia[experience.slug] || homepageMedia.hero; return (
           <article key={experience.slug} className={styles.tripCard}>
             <Link href={`/experiences/${experience.slug}`} prefetch={false}>
-              <TravelPhoto media={experienceMedia[experience.slug] || homepageMedia.hero} ratio="wide" sizes={photoSizes} decorative />
+              <TravelPhoto media={media} ratio="wide" sizes={photoSizes} decorative />
               <div className={styles.tripBody}>
                 <h3>{experience.title}</h3>
                 <p>{experience.duration} <span aria-hidden="true">·</span> {experience.category}</p>
@@ -54,8 +55,9 @@ export function JourneyExplorer() {
                 <div className={styles.tripEnd}><span>Sample itinerary</span><span className={styles.tripAction}>Explore journey <span aria-hidden="true">→</span></span></div>
               </div>
             </Link>
+            <div className={styles.tripCredit}>{media.attribution ? <PhotoCredit media={media}/> : <small>AI-generated concept illustration.</small>}</div>
           </article>
-        ))}
+        ); })}
       </div>
       <div className={styles.allTrips}><Link href={category === "Trekking & Hiking" ? "/experiences/trekking" : "/experiences"} className={styles.outline}>{category === "Trekking & Hiking" ? "Explore all treks" : "View all experiences"} <span aria-hidden="true">→</span></Link></div>
     </>
