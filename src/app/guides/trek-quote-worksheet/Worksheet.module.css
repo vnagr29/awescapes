@@ -1,0 +1,46 @@
+.kicker,.sheetBrand {font-size:.76rem;font-weight:800;letter-spacing:.12em;color:#a51e2e}
+.sheet {border:1px solid #e2e5eb;border-radius:18px;padding:clamp(18px,3vw,36px);margin:18px 0 30px;min-width:0}
+.heading {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center}
+.heading h1 {font-size:clamp(2.3rem,5vw,4rem);max-width:18ch}
+.heading button {cursor:pointer;max-width:100%;white-space:normal}
+.lede {font-size:1.05rem;max-width:64ch}
+.note {font-size:.87rem;color:#535b6d;margin:8px 0}
+.notice {border-left:4px solid #c82d3f;background:#f5f6f9;padding:14px 16px;margin:14px 0 25px;font-size:.95rem}
+.fields,.stageGrid,.quoteGrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 24px}
+.fields div,.stage,.question {min-width:0;padding:15px;border:1px solid #e2e5eb;border-radius:12px}
+.fields dt,.stage dt {font-size:.9rem;font-weight:700}
+.fields dd,.stage dd {margin:0}
+.blank {display:block;min-height:24px;border-bottom:1px solid #737b8c}
+.inlineBlank {display:inline-block;width:60px;border-bottom:1px solid #737b8c}
+.stage h3,.question h3 {font-size:1.15rem;margin-bottom:10px}
+.stage dl {display:grid;gap:10px;margin:0}
+.question p {font-size:.92rem;margin-bottom:8px}
+.question .note {font-size:.8rem}
+.notes {margin-bottom:14px}
+.links {padding-left:24px;line-height:1.7;margin-bottom:28px}
+.links a {text-decoration:underline;color:#a51e2e;text-underline-offset:3px}
+@media(max-width:767px){.heading,.fields,.stageGrid,.quoteGrid {grid-template-columns:1fr;gap:12px}.sheet {padding:16px}.heading h1 {font-size:2.5rem}.fields div,.stage,.question{padding:12px}}
+@media print {
+  @page {size:A4 portrait;margin:12mm}
+  :global(body):has(.printPage) > :global(header),:global(body):has(.printPage) > :global(footer),:global(body):has(.printPage) > :global(.skip-link) {display:none!important}
+  .screenOnly {display:none!important}
+  .printPage {padding:0!important;background:white!important;color:#000;font-size:10pt}
+  .printPage>div {width:100%;max-width:none;padding:0}
+  .sheet {padding:0;margin:0;border:0;border-radius:0}
+  .sheet+.sheet {break-before:page}
+  .sheetBrand {font-size:9pt;color:#333;margin:0 0 5pt}
+  .heading {display:block}
+  .heading h1 {font-size:22pt;max-width:none;margin:0 0 5pt}
+  .lede,.sheet>p {font-size:10pt;margin:4pt 0 7pt}
+  .sheet h2 {font-size:17pt;margin:8pt 0 5pt}
+  .sheet h3 {font-size:12pt;margin:0 0 4pt}
+  .notice {border:1px solid #666;background:none;padding:6pt;margin:6pt 0;font-size:9pt}
+  .fields,.stageGrid,.quoteGrid {grid-template-columns:repeat(2,minmax(0,1fr));gap:6pt;margin:7pt 0}
+  .fields div,.stage,.question {border:1px solid #888;padding:6pt;border-radius:4pt;break-inside:avoid}
+  .fields dt,.stage dt {font-size:9pt}
+  .stage dl {gap:4pt}
+  .blank {min-height:17pt;border-color:#555}
+  .inlineBlank {border-color:#555}
+  .question p {font-size:9pt;margin:3pt 0}
+  .note,.sheet .note {font-size:9pt;color:#333}
+}

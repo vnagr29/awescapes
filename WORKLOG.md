@@ -457,3 +457,35 @@ Next: use verified operator details to plan explicit enquiry readiness and
 real commercial itinerary/availability fields; while blocked, prioritize
 portable, accessible planning resources and navigation rather than fake
 prices, dates, reviews or services.
+
+## December 31, 2026 — printable itinerary and quote worksheet
+
+Added the original two-sheet planning aid at /guides/trek-quote-worksheet:
+four headline fields, six blank reusable daily stage boxes, six operator
+questions on provider, route, permits, inclusions, itemized price and
+emergency/change terms. The itinerary sheet can be reprinted for a longer
+route. It is explicitly a record of the provider's proposal, not a planned
+ascent, a quote, safety determination or confirmed service. A small client
+print action has a plain browser-print fallback; there are no digital
+input fields, accounts, personal-data collection or saved entries. Links
+from both guide indexes, the arrival and permitting pages and all five
+route guides integrate this resource within the original trekking-first
+navigation and preserve the approved design.
+
+The initial smoke correctly caught a missing preview notice; added that
+label and rebuilt. Final typecheck and Webpack build (60/60 generation),
+54 HTML pages, 2798 links, six share cards and zero distinct SEO errors
+passed. Chromium checks at 320/390/768/1024/1440 verified no overflow,
+six stage boxes, zero inputs and keyboard print action; no-JS content and
+navigation checked. Two axe WCAG A/AA checks at 390 and 1440 returned zero
+violations; reviewed corresponding screen captures. Chromium's actual
+printed PDF was exactly two A4 portrait pages and both rendered sheets
+were visually inspected, with clear writing lines and no clipped content
+or extraneous site chrome. Added assertions to the local smoke and SEO
+audit. No runtime dependencies, booking, indexing, inquiry or hosting
+changes; the public domain still awaits DNS access and HTTPS validation.
+
+Next: continue focused on independent launch readiness; verify practical
+content links against real operating information when available, and
+improve discoverability and mobile readability without adding unsupported
+commercial details. No change to live staging or public deployment.

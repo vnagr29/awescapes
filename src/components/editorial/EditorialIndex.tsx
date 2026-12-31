@@ -31,6 +31,7 @@ export function EditorialIndex({ kind, title, description, items, base }: { kind
         {href:"/guides/nepal-trekking-seasons-permits", title:"Seasons & permit checks", description:"Understand route-specific permission and guide requirements before choosing dates."},
         {href:"/guides/nepal-trekking-arrival", title:"From landing to trailhead", description:"Plan entry documents, transfers, Lukla access and return buffers."},
         {href:"/guides/trekking-packing-checklist", title:"Printable packing checklist", description:"Check off layers, equipment and documents for your chosen route."},
+        {href:"/guides/trek-quote-worksheet", title:"Printable trek quote worksheet", description:"Record daily stages, overnight heights, inclusions and operator questions on two printable sheets."},
         {href:"/faqs", title:"Questions before you trek", description:"Find practical answers about group styles, safety, preparation and what to verify."},
       ].map(link=><article key={link.href} className={styles.card}><Link href={link.href} prefetch={false}><div className={styles.cardBody}><p className={styles.cardMeta}>Trekking essentials</p><h3>{link.title}<span className={styles.arrow} aria-hidden="true">→</span></h3><p>{link.description}</p></div></Link></article>)}
     </div></section>}

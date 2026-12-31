@@ -213,7 +213,7 @@ def run(origin, canonical, report_only=False, expected_pages=None):
         errors.append(f"Expected six distinct static share images, found {len(share_assets)}")
     for label, counts in [("title", titles), ("description", descriptions), ("canonical", canonicals)]:
         errors.extend(f"Duplicate {label}: {k}" for k, v in counts.items() if v > 1)
-    expected_critical = ["/experiences/trekking", "/guides/nepal", "/guides/nepal-trekking-seasons-permits", "/guides/nepal-trekking-arrival", "/guides/trekking-packing-checklist", "/treks/poon-hill", "/treks/annapurna-base-camp", "/treks/langtang-valley", "/treks/everest-base-camp", "/treks/manaslu-circuit"]
+    expected_critical = ["/experiences/trekking", "/guides/nepal", "/guides/nepal-trekking-seasons-permits", "/guides/nepal-trekking-arrival", "/guides/trekking-packing-checklist", "/guides/trek-quote-worksheet", "/treks/poon-hill", "/treks/annapurna-base-camp", "/treks/langtang-valley", "/treks/everest-base-camp", "/treks/manaslu-circuit"]
     for route in expected_critical:
         if depth.get(route, 99) > 2:
             errors.append(f"{route}: should be reachable from home in <= 2 links")

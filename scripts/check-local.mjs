@@ -173,6 +173,12 @@ for (let index = 0; index < routes.length; index++) {
   }
   if (route.startsWith("/treks/")) assert.ok(html.includes(`href="/guides/nepal-trekking-arrival#${route.split("/").pop()}"`), "Route links to its access checks");
   if (["/guides/nepal","/experiences/trekking","/guides/nepal-trekking-seasons-permits"].includes(route)) assert.match(html,/href="\/guides\/nepal-trekking-arrival"/,"Arrival guide linked from relevant planning pages");
+  if (route === "/guides/trek-quote-worksheet") {
+    for (const value of ["Make your trek plan tangible.", "Print or save as PDF", "Overnight place / elevation (m)", "Changes and emergencies", "there are no online fields", "A blank or a tick is not a guarantee of service"]) assert.ok(html.includes(value), "Worksheet contains " + value);
+    assert.equal((html.match(/<h3>Stage /g)||[]).length,6,"Six blank stage sheets");
+    assert.ok(!/<input(?:\s|>)/.test(html),"Worksheet has no input fields");
+    assert.match(html,/name="robots" content="[^"]*noindex/);
+  }
   if (route === "/guides/trekking-packing-checklist") {
     for (const text of ["Nepal trekking packing checklist.", "Pack the essentials.", "Insurance with the correct activity", "What changes with the season?", "Print checklist", "BreadcrumbList"]) assert.ok(html.includes(text), `Packing page HTML contains ${text}`);
     assert.equal((html.match(/type="checkbox"/g)||[]).length,19,"All packing items are in initial HTML");
