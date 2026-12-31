@@ -20,6 +20,7 @@ class Page(HTMLParser):
         self.canonicals = []
         self.robots = []
         self.og = {}
+        self.twitter = {}
         self.ids = []
         self.anchors = []
         self.h1s = []
@@ -44,6 +45,8 @@ class Page(HTMLParser):
                 self.robots.append(a.get("content", ""))
             if a.get("property", "").startswith("og:"):
                 self.og[a["property"]] = a.get("content", "")
+            if a.get("name", "").startswith("twitter:"):
+                self.twitter[a["name"]] = a.get("content", "")
         if tag == "link" and a.get("rel") == "canonical":
             self.canonicals.append(a.get("href", ""))
         if tag == "a" and "href" in a:
@@ -78,6 +81,29 @@ def read(url):
         return r.read().decode("utf-8")
 
 
+def jpeg_size(data):
+    """Read SOF dimensions from a JPEG without third-party image libraries."""
+    if data[:2] != b"\xff\xd8":
+        raise ValueError("not a JPEG")
+    i = 2
+    while i + 9 < len(data):
+        if data[i] != 0xff:
+            raise ValueError("malformed JPEG header")
+        while data[i] == 0xff:
+            i += 1
+        marker = data[i]
+        i += 1
+        if marker in (0xc0, 0xc1, 0xc2):
+            return (int.from_bytes(data[i+5:i+7], "big"), int.from_bytes(data[i+3:i+5], "big"))
+        if marker in (0xda, 0xd9):
+            break
+        length = int.from_bytes(data[i:i+2], "big")
+        if length < 2:
+            break
+        i += length
+    raise ValueError("no supported JPEG size header")
+
+
 def run(origin, canonical, report_only=False, expected_pages=None):
     origin, canonical = origin.rstrip("/"), canonical.rstrip("/")
     pages = {}
@@ -107,6 +133,8 @@ def run(origin, canonical, report_only=False, expected_pages=None):
         pages["/reviews"] = Page(read(origin + "/reviews"))
         notes.append("/reviews: intentionally unlinked feedback placeholder, noindex.")
     titles, descriptions, canonicals = Counter(), Counter(), Counter()
+    share_assets = set()
+    trek_slugs = {"poon-hill", "annapurna-base-camp", "langtang-valley", "everest-base-camp", "manaslu-circuit"}
     for route, p in sorted(pages.items()):
         target = canonical + ("/" if route == "/" else route)
         if len(p.titles) != 1 or not p.titles[0].strip():
@@ -138,6 +166,24 @@ def run(origin, canonical, report_only=False, expected_pages=None):
             errors.append(f"{route}: Open Graph title differs from title")
         if p.descriptions and p.og.get("og:description") != p.descriptions[0]:
             errors.append(f"{route}: Open Graph description differs from description")
+        slug = route.removeprefix("/treks/") if route.startswith("/treks/") else ""
+        filename = slug if slug in trek_slugs else "default"
+        image_path = f"/images/share/{filename}.jpg"
+        expected_image = canonical + image_path
+        if normalize(p.og.get("og:image", "")) != normalize(expected_image):
+            errors.append(f"{route}: incorrect Open Graph image")
+        if (p.og.get("og:image:width"), p.og.get("og:image:height"), p.og.get("og:image:type")) != ("1200", "630", "image/jpeg"):
+            errors.append(f"{route}: incorrect Open Graph image dimensions/type")
+        alt = p.og.get("og:image:alt", "")
+        if not alt or "Photo:" not in alt or "CC" not in alt:
+            errors.append(f"{route}: missing image attribution in alt")
+        if (p.twitter.get("twitter:card") != "summary_large_image"
+            or p.twitter.get("twitter:image") != expected_image
+            or p.twitter.get("twitter:image:alt") != alt
+            or p.twitter.get("twitter:title") != p.og.get("og:title")
+            or p.twitter.get("twitter:description") != p.og.get("og:description")):
+            errors.append(f"{route}: incomplete or mismatched Twitter card")
+        share_assets.add(image_path)
         dup_ids = [k for k, v in Counter(p.ids).items() if v > 1]
         if dup_ids:
             errors.append(f"{route}: duplicate IDs {dup_ids}")
@@ -152,6 +198,19 @@ def run(origin, canonical, report_only=False, expected_pages=None):
                 errors.append(f"{route}: unresolved internal link {href}")
             elif u.fragment and unquote(u.fragment) not in dest.ids:
                 errors.append(f"{route}: missing fragment {href}")
+    for image_path in sorted(share_assets):
+        # Fetch only local, known static image paths, not metadata-supplied domains.
+        try:
+            with urlopen(origin + image_path, timeout=20) as response:
+                data = response.read()
+                if response.status != 200 or response.headers.get_content_type() != "image/jpeg":
+                    raise ValueError("wrong response status or content type")
+                if jpeg_size(data) != (1200, 630) or len(data) > 200000:
+                    raise ValueError("wrong dimensions or exceeds 200 KB budget")
+        except Exception as error:
+            errors.append(f"{image_path}: {error}")
+    if len(share_assets) != 6:
+        errors.append(f"Expected six distinct static share images, found {len(share_assets)}")
     for label, counts in [("title", titles), ("description", descriptions), ("canonical", canonicals)]:
         errors.extend(f"Duplicate {label}: {k}" for k, v in counts.items() if v > 1)
     expected_critical = ["/experiences/trekking", "/guides/nepal", "/guides/nepal-trekking-seasons-permits", "/guides/nepal-trekking-arrival", "/guides/trekking-packing-checklist", "/treks/poon-hill", "/treks/annapurna-base-camp", "/treks/langtang-valley", "/treks/everest-base-camp", "/treks/manaslu-circuit"]
@@ -171,6 +230,7 @@ def run(origin, canonical, report_only=False, expected_pages=None):
         errors.append("Preview sitemap contains indexable URLs")
     link_count = sum(len(p.anchors) for p in pages.values())
     print(f"{len(pages)} pages; {len(reachable)} reachable from home; {link_count} HTML links checked.")
+    print(f"{len(share_assets)} static social images verified, 1200 × 630 JPEG, <= 200 KB.")
     print("Click depth:", dict(sorted(Counter(depth.values()).items())))
     print("Observed title lengths:", min(map(len, titles)), "to", max(map(len, titles)))
     print("Observed description lengths:", min(map(len, descriptions)), "to", max(map(len, descriptions)))

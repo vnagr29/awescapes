@@ -222,3 +222,34 @@ Reviewed Google Search Central title, snippet and crawlable-link guidance plus t
 Centralized absolute branded titles and canonical/Open Graph URL generation; concise route titles, distinct destination and guide hub intents, clearer travel concept and preview metadata. General Travel guides page now leads with five direct practical trekking links (comparison, seasons/permits, arrival, packing and FAQ) ahead of older sample articles, with all existing URLs unchanged. The preview indexability gate is now fail-closed: environment flag alone cannot publish anything, because approvedIndexablePaths is empty and shared by page metadata and sitemap. Layout defaults to noindex. Only a separate authorized page-by-page launch review can populate this list; no actual indexability, domain or external deployment changes. Existing preview query-form canonical remains the base URL. Added repeatable scripts/audit-preview-seo.py (standard-library Python, read-only locally, no external fetch or form submission) and documentation.
 
 TypeScript and Webpack production build passed (59 generation steps). A separate local build with the indexing flag deliberately set true still returned noindex on all 53 HTML pages, empty sitemap and no robots sitemap advertisement. Final ordinary build passed all 53 HTML smoke, linked routes, 404 and synthetic local inquiry tests. Repeatable crawl: 2538 anchors, 52 reachable within two clicks (30 one-click, 21 two-click plus home), 53 unique titles/descriptions/canonicals, title lengths 28–60 and description lengths 53–156, zero audit errors, all Open Graph title/description/URL pairs match, no missing internal fragments or empty link labels; noindex and sitemap safeguards verified including the prefilled form URL. Chromium at 320, 390, 768, 1024 and 1440 CSS px confirmed five essentials cards, keyboard link and correct title, no overflow/errors, no-JS packing link; reviewed phone and desktop screenshots. No runtime dependency, public ranking, or field performance claims. Morning progress sent before this pass. Next: improve authored social share previews with rights-cleared real route photography and explicit credit, then review remaining illustrative assets and operator-release gaps.
+
+## 2026-12-31 — Credited social-link preview artwork (09:00 Nepal)
+
+Created six original 1200 × 630 editorial share cards: one default documentary
+Annapurna image and five individually matched trek guides. Used only locally
+reviewed third-party route photographs; the layout is navy, white and yellow
+with bold sans type, an accurate location caption and full visible creator,
+source, license and resize/crop/composition disclosure. Namche is explicitly
+the Everest approach, not base camp. The complete Manaslu derivative JPEG is
+CC BY-SA 4.0; all original and derivative credits are recorded in the new
+share attribution manifest. Cards identify the website as a preview, not a
+booking or operating trip. Added optional offline Pillow generator, no site
+runtime dependence or font files. Assets range from 108321 to 149595 bytes
+(816731 bytes total); they are metadata-only, not extra page body imagery.
+Visually reviewed all six cards in a half-size contact sheet, including
+credit/license lines, and confirmed exact dimensions.
+
+Central metadata now yields route-specific or default Open Graph image with
+dimensions, JPEG type, attributed alt and matching Twitter large-image card.
+Reviewed pinned Next.js 16.5.3 metadata docs. Extended read-only audit to
+verify the expected image on every page, matching social titles/descriptions,
+alt and card type, six actual local HTTP JPEGs, their dimensions and <= 200 KB
+budget. TypeScript and Webpack build passed (59 generation steps); production
+smoke passed all 53 pages, links, detail 404s and synthetic local enquiry
+validation/storage/retries. Initial-HTML audit passed 53 pages, 2538 links,
+52 home-reachable, all six share photos and zero errors; noindex and empty
+sitemap preserved. Real social platform cropping and cache behavior have
+not been tested on staging. No external promotional posts, deployment,
+indexing, live enquiry delivery, billing or domain change. Next: review
+remaining illustrative guide and discovery imagery and clarify unsupported
+concept experiences, keeping route access and all release gates intact.

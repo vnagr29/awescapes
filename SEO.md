@@ -57,3 +57,19 @@ After authorized launch, verify the sitemap and indexing in Search Console, moni
 ## Repeatable preview crawl (31 December 2026)
 
 With the production build running locally, run `python scripts/audit-preview-seo.py --origin http://localhost:3193 --expected-pages 53` (use `--canonical-origin` if the build has a different site origin). It checks initial HTML via ordinary anchor links, title/description uniqueness, canonicals and matching Open Graph data, one H1, noindex, duplicate IDs, internal fragments, click depth, query-prefilled form canonical and empty sitemap. It never fetches external URLs or submits forms. Only the deliberately unlinked, noindex feedback placeholder is separately seeded. Keep the expected route count current as intentional pages are added. This is a local technical check, not external indexation, demand, accessibility or SEO ranking measurement. Review [Google title links](https://developers.google.com/search/docs/appearance/title-link), [snippet guidance](https://developers.google.com/search/docs/appearance/snippet) and [crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable).
+
+### Social link previews (2026-12-31)
+
+The centralized metadata helper assigns a 1200 × 630 JPEG and attributed alt
+text to every preview page. Each of the five trekking guides uses its own
+location-specific artwork; other preview pages use the independent brand's
+general documentary card. Open Graph and Twitter card metadata share the same
+canonical title, description, image and credit. The images are static files
+rather than a runtime image service; assets are limited to 200 KB each and
+are not loaded in the ordinary page body. See
+[the original photo and derivative licenses](public/images/share/ATTRIBUTION.md).
+The initial-HTML audit also checks expected card selection, metadata parity,
+local HTTP content type, real JPEG dimensions and byte budget. Actual platform
+rendering/cache behavior must be checked on reconnected staging before external
+sharing. The noindex allowlist remains empty; these previews do not authorize
+public indexing, social campaigns, or package sales.
