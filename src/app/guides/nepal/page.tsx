@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { guides } from "@/data/content";
-import { homepageMedia } from "@/data/homepage-media";
+import { destinationMedia } from "@/data/homepage-media";
 import { ConceptNotice, PlanningInvitation, TravelMasthead } from "@/components/discovery/TravelPageElements";
 import styles from "@/components/discovery/Discovery.module.css";
 import { pageMetadata } from "@/lib/seo";
@@ -9,8 +9,8 @@ export const metadata = pageMetadata("Nepal trek preparation & planning hub", "S
 export default function NepalGuideHub(){
   const articles=guides.filter(item=>item.category!=="Outbound travel");
   return <div className={styles.page}><div className={styles.wrap}>
-    <TravelMasthead title="Plan your Nepal journey." description="Make the big decisions before the small ones: where to go, how to travel, the pace that suits you and what to confirm before leaving." media={homepageMedia.ridge} breadcrumbs={[{label:"Travel guides",href:"/guides"},{label:"Nepal"}]} actions={[{href:"#articles",label:"Browse planning guides"},{href:"/destinations/nepal",label:"Explore destinations",secondary:true}]}/>
-    <ConceptNotice>Original editorial preview · AI-generated concept imagery. Review all practical travel requirements and arrangements before booking.</ConceptNotice>
+    <TravelMasthead title="Plan your Nepal journey." description="Make the big decisions before the small ones: where to go, how to travel, the pace that suits you and what to confirm before leaving." media={destinationMedia["everest-region"]} breadcrumbs={[{label:"Travel guides",href:"/guides"},{label:"Nepal"}]} actions={[{href:"#articles",label:"Browse planning guides"},{href:"/destinations/nepal",label:"Explore destinations",secondary:true}]}/>
+    <ConceptNotice>Original editorial preview · Credited photograph of Namche Bazaar on the Everest approach, not an AweEscapes trip. Review all practical travel requirements and arrangements before booking.</ConceptNotice>
     <section id="articles" className={styles.section}><h2>Planning guides for Nepal</h2><div className={styles.grid}>
       <article className={styles.card}><Link href="/experiences/trekking#compare-treks"><div className={styles.cardBody}><p className={styles.cardMeta}>Route discovery</p><h3>Compare five Nepal treks <span className={styles.arrow} aria-hidden="true">→</span></h3><p>Filter real routes by effort and time, then read detailed trail guides before deciding.</p></div></Link></article>
       <article className={styles.card}><Link href="/guides/trekking-packing-checklist"><div className={styles.cardBody}><p className={styles.cardMeta}>Interactive field notes</p><h3>Nepal trekking packing checklist <span className={styles.arrow}>→</span></h3><p>Tick off trail layers, daypack essentials, permits and insurance. Print a copy for your trip.</p></div></Link></article>

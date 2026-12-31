@@ -91,6 +91,33 @@ for (let index = 0; index < routes.length; index++) {
     for (const target of ["/experiences/trekking#compare-treks","/guides/nepal-trekking-seasons-permits","/guides/nepal-trekking-arrival","/guides/trekking-packing-checklist","/faqs"]) assert.ok(html.includes('href="'+target+'"'),"Guide index links critical resource "+target);
     assert.ok(html.indexOf("Start with the trek essentials") < html.indexOf("More travel planning advice"),"Real resources precede sample travel articles");
   }
+  const editorialCredits = {
+    "/guides":6, "/guides/nepal":1, "/stories":2,
+    "/guides/your-first-nepal-journey":1, "/guides/choose-your-travel-pace":1,
+    "/guides/before-you-pack":1, "/guides/choosing-a-nepal-trek":1,
+    "/guides/nepal-itinerary-planning":1, "/stories/the-space-between-plans":1,
+    "/guides/planning-an-overseas-holiday":0, "/stories/a-journey-around-a-table":0,
+  }[route];
+  if (editorialCredits !== undefined) {
+    assert.equal((html.match(/data-photo-credit=/g)||[]).length, editorialCredits,"Correct editorial photo attribution count");
+    if (editorialCredits) assert.match(html,/commons.wikimedia.org/,"Documentary source visible");
+    if (!editorialCredits || route==="/guides" || route==="/stories") assert.match(html,/AI-generated concept illustration/,"Concept illustrations explicitly labeled");
+  }
+  const editorialNextSteps = {
+    "/guides/your-first-nepal-journey":"/guides/nepal-trekking-arrival",
+    "/guides/choose-your-travel-pace":"/experiences/trekking#compare-treks",
+    "/guides/before-you-pack":"/guides/trekking-packing-checklist",
+    "/guides/choosing-a-nepal-trek":"/experiences/trekking#compare-treks",
+    "/guides/nepal-itinerary-planning":"/faqs#arrangements",
+    "/stories/the-space-between-plans":"/destinations/nepal/pokhara",
+    "/stories/a-journey-around-a-table":"/responsible-travel",
+  }[route];
+  if (editorialNextSteps) assert.ok(html.includes("Put this into practice") && html.includes('href="'+editorialNextSteps+'"'),"Practical next step linked");
+  if (route==="/experiences/annapurna-trail-days" || route==="/experiences/everest-region-trek") {
+    assert.match(html,/This concept is not a trekking itinerary/);
+    assert.ok(html.includes('href="/treks/'+(route.includes("annapurna")?"poon-hill":"everest-base-camp")+'"'));
+    assert.match(html,/Arrangements to confirm before booking/);
+  }
   if (route === "/guides/nepal") assert.match(html,/href="\/faqs"/,"Planning hub links FAQ");
   if (route === "/experiences/trekking") assert.match(html,/href="\/faqs#choosing"/,"Route finder links choosing FAQ");
   if (route === "/plan-your-trip") assert.match(html,/href="\/faqs#arrangements"/,"Planning form links quote checklist FAQ");

@@ -253,3 +253,42 @@ not been tested on staging. No external promotional posts, deployment,
 indexing, live enquiry delivery, billing or domain change. Next: review
 remaining illustrative guide and discovery imagery and clarify unsupported
 concept experiences, keeping route access and all release gates intact.
+
+## 2026-12-31 — Documentary editorial imagery and concrete planning paths (11:00 Nepal)
+
+Replaced generic concept photography on both guide hubs and the stories hub,
+five Nepal planning articles and the slow-travel story with existing,
+geographically accurate documentary photos. The selected imagery depicts
+Annapurna, Poon Hill, Phewa Lake, the Shyala–Samagaun trail, Langtang, Namche
+and Boudhanath; all sources, authors, original licenses and display-crop
+disclosures remain visible next to each use, with source/license links
+outside the main navigation link. No new assets or rights claims; the
+underlying attribution manifests remain the source of truth. Two remaining
+story/overseas illustrations are explicitly labeled on their cards and
+details, not represented as verified places or operating experiences.
+Card source sizes follow the two/three-column layout. The approved
+photography-led hierarchy and mastheads are preserved.
+
+Seven original editorial articles now connect readers directly to their
+relevant route comparison, packing, access, permits, responsible-travel or
+regional reference. Both older trek concept details distinguish the concept
+from real route guides and give direct route links; replaced the
+misleading "What's included" navigation with arrangements to confirm and
+"ideas to discuss". No itinerary, availability, service or commercial claim
+was invented; the existing route and staging architecture is unchanged.
+
+TypeScript and Webpack production build passed (59 steps). All 53 HTML
+pages passed smoke, including photo-credit counts, explicitly labeled
+illustrations, article links, sample route links, unknown detail 404s and
+synthetic local inquiries. Preview SEO crawl: 2581 links, 52 reachable
+within two clicks, 53 unique canonicals/titles/descriptions, all six social
+images, zero errors, noindex and empty sitemap preserved. Standalone
+Chromium checked eight pages at 320, 390, 768, 1024 and 1440 CSS px (40
+observations), correct local credited photos decoded, independent source
+and license anchors, no horizontal overflow or page errors. JavaScript-
+disabled route navigation worked. Reviewed guide index, Nepal hub, trek
+choice and story screenshots at phone/desktop sizes. No deployment,
+billing, indexing, domain, live enquiry or main merge. Next: replace
+remaining Nepal sample experience and collection photography with accurately
+captioned documentary assets, ensuring every shared card use has an adjacent
+credit; retain clearly marked, unverified concepts and operator release gates.

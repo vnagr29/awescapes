@@ -77,3 +77,11 @@ export const destinationMedia: Record<string, TravelMedia> = {
   chitwan: region("chitwan",693,"Chitwan National Park","A greater one-horned rhinoceros partly submerged in water","Rhinoceros in Chitwan National Park","Gerd Eichmann","https://commons.wikimedia.org/wiki/File:Chitwan-Nashorn-10-2013-gje.jpg","65% 45%"),
   "everest-region": fromTrek(trekPhotos["everest-base-camp"],"Namche Bazaar, Khumbu"),
 };
+
+// Documentary photography reused for editorial planning, with its original
+// caption and individual license preserved at every display.
+export const editorialTrekMedia = {
+  poonHill: fromTrek(trekPhotos["poon-hill"], "Poon Hill"),
+  langtang: fromTrek(trekPhotos["langtang-valley"], "Kyanjin Ri, Langtang"),
+  manaslu: fromTrek(trekPhotos["manaslu-circuit"], "Shyala–Samagaun bridge, Manaslu"),
+};

@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props) {
   const item = experiences.find(item => item.slug === slug);
   return item ? pageMetadata(item.title, item.description, `/experiences/${slug}`) : {};
 }
-const sections = [{id:"overview",label:"Overview"},{id:"itinerary",label:"Itinerary"},{id:"arrangements",label:"What’s included"},{id:"preparation",label:"Preparation"},{id:"questions",label:"FAQs"}];
+const sections = [{id:"overview",label:"Overview"},{id:"itinerary",label:"Itinerary"},{id:"arrangements",label:"Arrangements to confirm"},{id:"preparation",label:"Preparation"},{id:"questions",label:"FAQs"}];
 
 export default async function ExperiencePage({ params }: Props) {
   const { slug } = await params;
@@ -53,7 +53,8 @@ export default async function ExperiencePage({ params }: Props) {
         <nav className={styles.contents} aria-label="Journey sections">{sections.map(section => <a key={section.id} href={`#${section.id}`}>{section.label}</a>)}</nav>
         <section id="overview">
           <h2>Journey overview</h2><p>{item.description}</p>
-          <h3>What to look forward to</h3><ul>{item.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>
+          {item.category==="Trekking & Hiking" && <div className={styles.notice}><strong>Looking for a specific walking route?</strong><p>This concept is not a trekking itinerary. Read our independent route guides for terrain, timing, altitude landmarks and planning questions.</p><ul>{(item.slug==="annapurna-trail-days" ? [{href:"/treks/poon-hill",label:"Ghorepani & Poon Hill"},{href:"/treks/annapurna-base-camp",label:"Annapurna Base Camp"}] : [{href:"/treks/everest-base-camp",label:"Everest Base Camp"}]).map(route=><li key={route.href}><Link className={styles.textLink} href={route.href}>{route.label} →</Link></li>)}<li><Link className={styles.textLink} href="/experiences/trekking#compare-treks">Compare all five routes →</Link></li></ul></div>}
+          <h3>Ideas to discuss</h3><ul>{item.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>
           <h3>Is this idea right for you?</h3><p>{item.suitability}. Discuss your interests, activity preferences and comfort expectations before selecting a route.</p>
         </section>
         <section id="itinerary">
@@ -64,7 +65,7 @@ export default async function ExperiencePage({ params }: Props) {
           </li>)}</ol>
         </section>
         <section id="arrangements">
-          <h2>What’s included and what to confirm</h2>
+          <h2>Arrangements to confirm before booking</h2>
           <h3>Accommodation and transport</h3><p>Properties, room types, transport, facilities and accessibility are details to be confirmed.</p>
           <h3>Inclusions and exclusions</h3><p>Meals, activities, support, taxes, transport and any permits will require a written, verified inclusion list before booking.</p>
           <h3>Dates and pricing</h3><p>No departures or prices have been confirmed. Season, group size, route, start and end points and quotation conditions need review.</p>
