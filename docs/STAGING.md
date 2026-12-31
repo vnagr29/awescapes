@@ -13,3 +13,9 @@ Initial verified release: Hostinger build `01a28659-bef2-714f-88b7-2e72223955b9`
 
 
 Expanded verified release: build `01a287b7-ed8a-76a7-b645-1f018ce915c5`, source commit `1d392c9e27c1fb2af66ca375c6a7d7da5bb74739`, 45 HTML pages. Hostinger completed build, publication and app restart. To verify the hosted release, run `TEST_ORIGIN=https://graceful-chocolate-dog-54.hostingersite.com TEST_HOSTED=true npm run check:local` in the repository; this sends only a synthetic request that must be rejected by the disabled inquiry API. The temporary host is accessible to anyone with its URL and is noindex, not password-protected. No production site or enquiry connection has been changed.
+
+## Trekking-focused staging refresh — 31 December 2026
+
+The owner explicitly approved updating the existing temporary AweEscapes preview. Hostinger completed archive build `01a2cbb9-add5-70e9-959a-e1c6fca7ca62` using source `abc4a61dbc2c4213e8bde5763552e6fc9b35cbe5` (53 HTML pages), Node 24, npm, Next.js, `.next`, and `build:hostinger`. No environment values were replaced. The previous December 18 source `6dbc1bfa3d5379dcf2cd456c744638527f3058fa` remains in Git history.
+
+Hosted smoke test passed all 53 pages, matching canonical hostname, noindex metadata, linked routes, 404 handling, optimized images and disabled enquiries. The live homepage was visually verified in a browser. Sitemap is empty and a synthetic empty POST to the enquiry endpoint returned 503 as intended. Requests with a Googlebot user agent returned HTTP 403 on the staging hostname, so the dedicated hosted crawler audit could not be completed with that agent; the full local SEO audit passed before deployment. Hosted mobile-browser verification was not completed; local responsive tests passed before deployment. The temporary preview remains non-indexable, with no real enquiry delivery, booking, production merge or domain change.

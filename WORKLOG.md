@@ -369,3 +369,9 @@ usable without a live service and independently tested; preserve the
 current filtered and no-JS paths. Final operator identity, real hero
 photography, prices/itineraries, legally approved terms and live enquiry
 delivery remain launch gates.
+
+### 31 December 2026, 16:39 Kathmandu — owner-approved staging refresh
+
+- Verified the existing temporary Hostinger site, then deployed the exact tested source `abc4a61dbc2c4213e8bde5763552e6fc9b35cbe5` as a clean source ZIP (3,123,997 bytes). Build `01a2cbb9-add5-70e9-959a-e1c6fca7ca62` completed using Node 24, npm, Next.js and `build:hostinger` (Webpack), including publication and app restart.
+- Hosted smoke test verified all 53 HTML pages, canonical URLs, noindex, internal links, 404s, image optimization and disabled enquiries. Home, Everest route, empty sitemap and enquiry 503 were independently verified; opened and visually reviewed the updated homepage in a browser. Googlebot user agent requests returned 403, so full dedicated hosted crawler audit remains unverified. Full local SEO audit and five-width responsive verification passed in previous source iteration; hosted viewport sweep was not completed.
+- No production changes, live enquiry delivery, search indexing, billing, DNS, Neved or other site changes. Continue development on the feature branch, with route comparison/shortlist remaining the next priority.
