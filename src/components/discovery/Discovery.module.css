@@ -199,3 +199,16 @@
   .destinationFacts > div:last-child { border-bottom:0; }
   .destinationStep { padding:16px; }
 }
+
+/* Public planning hub: useful next steps ahead of the disabled prototype. */
+.planningSteps { margin: 0 0 32px; }
+.planningSteps > p { color: #535b6d; max-width: 65ch; }
+.planningSteps ol { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); list-style:none; padding:0; margin:20px 0 0; gap:14px; }
+.planningSteps li { display:grid; grid-template-columns:44px minmax(0,1fr); align-items:start; gap:14px; padding:clamp(14px,2.5vw,24px); border:1px solid #e2e5eb; border-radius:12px; background:#fff; }
+.planningNumber { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:#fff1d0; color:#10152b; font-weight:800; }
+.planningSteps h3 { font-size:1.25rem; margin:4px 0 6px; }
+.planningSteps li p { color:#535b6d; margin:0 0 6px; font-size:.96rem; }
+.planningSteps .textLink { overflow-wrap:anywhere; }
+.formPreview { margin-top:16px; }
+.formPreview summary { cursor:pointer; color:#a51e2e; text-decoration:underline; text-underline-offset:3px; min-height:44px; padding:11px 0; font-weight:650; }
+@media(max-width:767px) { .planningSteps ol { grid-template-columns:1fr; } }
