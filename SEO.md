@@ -73,3 +73,6 @@ local HTTP content type, real JPEG dimensions and byte budget. Actual platform
 rendering/cache behavior must be checked on reconnected staging before external
 sharing. The noindex allowlist remains empty; these previews do not authorize
 public indexing, social campaigns, or package sales.
+
+### January 1, 2027 — public editorial indexing approved
+For aweescapes.com only, the owner approved search discovery. The canonical allowlist in src/data/indexable-paths.json limits indexing and sitemap inclusion to reviewed trekking, hiking, geographic and planning pages. The site must be built with NEXT_PUBLIC_SITE_URL=https://aweescapes.com and NEXT_PUBLIC_INDEXABLE=true; a different origin remains noindex even if the flag is true. Review and extend the allowlist explicitly when additional factual content is ready. Illustrative/sample packages, outbound plans, review placeholder, forms, private or utility surfaces stay noindex. A sitemap is discovery guidance, not proof of indexing or ranking; no credentials, prices, dates, reviews or service claims are invented. Continue improving operator evidence, real response workflow, factual trek advice, performance and authority separately. Use scripts/audit-preview-seo.py --production-indexing --canonical-origin https://aweescapes.com for an indexable build, or the default preview check for staging.

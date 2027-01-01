@@ -25,7 +25,7 @@ export function PhotoHomepage() {
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroPhoto}><TravelPhoto media={heroPhoto} ratio="hero" sizes="(max-width: 767px) calc(100vw - 24px), (max-width: 1435px) 84vw, 1176px" priority /></div>
         <div className={styles.heroCopy}>
-          <h1 id="hero-title">Nepal, one trail<br className={styles.heroBreak} /> at a time<span>.</span></h1>
+          <h1 id="hero-title">Trekking in Nepal,<br className={styles.heroBreak} /> one trail at a time<span>.</span></h1>
           <p>Discover Himalayan treks for your time, experience and spirit of adventure.</p>
           <div className={styles.heroAccent} aria-hidden="true" />
         </div>
@@ -64,7 +64,7 @@ export function PhotoHomepage() {
             <TravelPhoto media={destinationMedia["kathmandu-valley"]} ratio="wide" sizes="(max-width: 767px) 94vw, 48vw" decorative />
             <div><h2>Discover Nepal</h2><p>Mountains, culture, nature and more.</p><span>Explore Nepal <Arrow /></span></div>
           </Link><figcaption><PhotoCredit media={destinationMedia["kathmandu-valley"]}/></figcaption></figure>
-          <figure className={styles.directionFigure}><Link href="/guides/choosing-a-nepal-trek" className={styles.directionTile}>
+          <figure className={styles.directionFigure}><Link href="/guides/best-short-treks-nepal" className={styles.directionTile}>
             <TravelPhoto media={editorialTrekMedia.poonHill} ratio="wide" sizes="(max-width: 767px) 94vw, 48vw" decorative />
             <div><h2>Your first Himalayan trek?</h2><p>Start with time, terrain and preparation.</p><span>Find your route <Arrow /></span></div>
           </Link><figcaption><PhotoCredit media={editorialTrekMedia.poonHill}/></figcaption></figure>

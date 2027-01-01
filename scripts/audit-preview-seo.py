@@ -6,6 +6,9 @@ preview canonical origin is the existing local build fallback. The audit
 never fetches external links or submits a form.
 """
 import argparse
+import json
+from pathlib import Path
+from xml.etree import ElementTree
 from collections import Counter, deque
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit, unquote
@@ -104,8 +107,9 @@ def jpeg_size(data):
     raise ValueError("no supported JPEG size header")
 
 
-def run(origin, canonical, report_only=False, expected_pages=None):
+def run(origin, canonical, report_only=False, expected_pages=None, production_indexing=False):
     origin, canonical = origin.rstrip("/"), canonical.rstrip("/")
+    expected_indexable = set(json.loads((Path(__file__).resolve().parents[1] / "src/data/indexable-paths.json").read_text())) if production_indexing else set()
     pages = {}
     depth = {}
     errors, notes = [], []
@@ -156,8 +160,8 @@ def run(origin, canonical, report_only=False, expected_pages=None):
             canonicals[target] += 1
         if len(p.h1s) != 1:
             errors.append(f"{route}: expected one H1, got {p.h1s}")
-        if len(p.robots) != 1 or "noindex" not in p.robots[0].lower():
-            errors.append(f"{route}: missing noindex")
+        if len(p.robots) != 1 or ("noindex" in p.robots[0].lower()) == (route in expected_indexable):
+            errors.append(f"{route}: wrong indexing directive: {p.robots}")
         if not all(p.og.get("og:" + key) for key in ("title", "description", "url", "type", "site_name")):
             errors.append(f"{route}: incomplete Open Graph metadata")
         if normalize(p.og.get("og:url", "")) != normalize(target):
@@ -224,10 +228,17 @@ def run(origin, canonical, report_only=False, expected_pages=None):
         errors.append("Prefilled planning URL does not canonicalize to the base form")
     if not any("noindex" in item.lower() for item in prefilled.robots):
         errors.append("Prefilled form is missing noindex")
-    if "sitemap:" in read(origin + "/robots.txt").lower():
-        errors.append("Preview robots advertises a sitemap")
-    if "<loc>" in read(origin + "/sitemap.xml"):
-        errors.append("Preview sitemap contains indexable URLs")
+    robots_text = read(origin + "/robots.txt").lower()
+    sitemap = ElementTree.fromstring(read(origin + "/sitemap.xml"))
+    found = [normalize(e.text) for e in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+    expected = {normalize(canonical + route) for route in expected_indexable}
+    if set(found) != expected or len(found) != len(expected):
+        errors.append("Sitemap differs from reviewed canonical allowlist")
+    if bool(expected_indexable) != ("sitemap:" in robots_text) or expected_indexable and (canonical + "/sitemap.xml").lower() not in robots_text:
+        errors.append("Robots sitemap advertisement does not match indexing mode")
+    if expected_indexable - set(pages):
+        errors.append("Indexing allowlist includes unreachable or missing pages")
+    print(f"{len(expected_indexable)} reviewed indexable paths; {len(pages)-len(expected_indexable)} excluded paths.")
     link_count = sum(len(p.anchors) for p in pages.values())
     print(f"{len(pages)} pages; {len(reachable)} reachable from home; {link_count} HTML links checked.")
     print(f"{len(share_assets)} static social images verified, 1200 × 630 JPEG, <= 200 KB.")
@@ -249,5 +260,6 @@ if __name__ == "__main__":
     parser.add_argument("--canonical-origin", default="http://localhost:3000")
     parser.add_argument("--report-only", action="store_true")
     parser.add_argument("--expected-pages", type=int)
+    parser.add_argument("--production-indexing", action="store_true")
     args = parser.parse_args()
-    run(args.origin, args.canonical_origin, args.report_only, args.expected_pages)
+    run(args.origin, args.canonical_origin, args.report_only, args.expected_pages, args.production_indexing)

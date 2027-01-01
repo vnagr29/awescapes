@@ -3,6 +3,14 @@ import { readFile, mkdir, rmdir, readdir, stat } from "node:fs/promises";
 
 const origin = process.env.TEST_ORIGIN || "http://localhost:3000";
 const hosted = process.env.TEST_HOSTED === "true";
+const productionIndexing = process.env.TEST_INDEXING === "true";
+const canonicalOrigin = process.env.TEST_CANONICAL_ORIGIN || (hosted ? origin : "http://localhost:3000");
+const indexPaths = new Set(productionIndexing ? JSON.parse(await readFile(new URL("../src/data/indexable-paths.json", import.meta.url), "utf8")) : []);
+function checkRobots(html, route) {
+  const value = html.match(/name="robots" content="([^"]+)"/)?.[1];
+  assert.ok(value, route + " has robots metadata");
+  assert.equal(value.includes("noindex"), !indexPaths.has(route), route + " matches editorial indexing policy");
+}
 const routes = ["/", "/experiences", "/destinations", "/destinations/nepal", "/travel-abroad", "/stories", "/guides", "/about", "/responsible-travel", "/reviews", "/plan-your-trip", "/contact", "/faqs"];
 const linkedPaths = new Set();
 for (let index = 0; index < routes.length; index++) {
@@ -15,7 +23,7 @@ for (let index = 0; index < routes.length; index++) {
   assert.match(html, /name="description"/, `${route} has a description`);
   assert.match(html, /rel="canonical"/, `${route} has a canonical`);
   assert.match(html, /<main id="main" tabindex="-1">/, `${route} supports keyboard skip-link focus`);
-  if (hosted) assert.ok(html.includes(`rel="canonical" href="${origin}${route === "/" ? "" : route}"`) || (route === "/" && html.includes(`rel="canonical" href="${origin}/"`)), `${route} canonical matches staging origin`);
+  if (hosted) assert.ok(html.includes(`rel="canonical" href="${canonicalOrigin}${route === "/" ? "" : route}"`) || (route === "/" && html.includes(`rel="canonical" href="${canonicalOrigin}/"`)), `${route} canonical matches staging origin`);
   for (const match of html.matchAll(/href="(\/[^" ]*)"/g)) {
     const href = match[1].replaceAll("&amp;", "&");
     const pathname = href.split(/[?#]/)[0];
@@ -26,7 +34,7 @@ for (let index = 0; index < routes.length; index++) {
     }
   }
   if (route === "/") {
-    for (const text of ["Nepal, one trail", "at a time", "Discover Himalayan treks", "Find your trail", "Find a trek that fits", "Explore treks", "Annapurna trail days", "Everest region trekking", "Website preview", "AI-generated concept imagery", "Sample journey ideas", "Compare all five routes", "Two more routes to discover", "Trekking packing checklist"]) assert.ok(html.includes(text), `Homepage HTML contains ${text}`);
+    for (const text of ["Trekking in Nepal,", "one trail at a time", "Discover Himalayan treks", "Find your trail", "Find a trek that fits", "Explore treks", "Annapurna trail days", "Everest region trekking", "Website preview", "AI-generated concept imagery", "Sample journey ideas", "Compare all five routes", "Two more routes to discover", "Trekking packing checklist"]) assert.ok(html.includes(text), `Homepage HTML contains ${text}`);
     for (const slug of ["poon-hill","annapurna-base-camp","langtang-valley","everest-base-camp","manaslu-circuit"]) assert.ok(html.includes(`href="/treks/${slug}"`), `Homepage links to ${slug}`);
     assert.equal((html.match(/data-trek-photo=/g)||[]).length,3,"Homepage includes three credited route photographs");
     assert.match(html,/href="\/photo-credits#editorial-everest-trekkers-hero"/,"Hero links to its complete credit record");
@@ -46,7 +54,7 @@ for (let index = 0; index < routes.length; index++) {
     assert.equal((html.match(/data-trek-photo=/g)||[]).length,5,"Five credited route photos in initial HTML");
     for(const slug of ["poon-hill","annapurna-base-camp","langtang-valley","everest-base-camp","manaslu-circuit"]) assert.ok(html.includes(`href="/photo-credits#treks-${slug}"`),"Route source and license linked");
     assert.match(html,/Mountain region/,"Region filter present");
-  assert.match(html, /name="robots" content="[^"]*noindex/, "Comparison stays out of index");
+  checkRobots(html, route);
   }
   const discoveryCredits = {"/destinations":6,"/destinations/nepal":14,"/experiences":9,"/about":1,"/tailor-made":1} [route];
   if (discoveryCredits !== undefined) assert.equal((html.match(/data-photo-credit=/g)||[]).length,discoveryCredits,"Documentary masthead and discovery cards credited");
@@ -188,7 +196,7 @@ for (let index = 0; index < routes.length; index++) {
     assert.equal((html.match(/<details data-route-faq="true">/g)||[]).length,3,"Three route-specific FAQs");
     assert.ok(html.includes('id="quote"') && html.includes('href="#quote"') && html.includes('id="questions"') && html.includes('href="#questions"'),"Quote and FAQ jump links");
   }
-  assert.match(html, /name="robots" content="[^"]*noindex/, `${route} is not indexable in preview`);
+  checkRobots(html, route);
   if (route === "/guides/nepal-trekking-seasons-permits") {
     for (const term of ["Four seasons. Different trade-offs.", "One country, different permissions.", "Khumbu Trek-Card", "Restricted-area authorization", "30 December 2026", "BreadcrumbList", "https://dhm.gov.np/", "https://immigration.gov.np/trekking-permit", "https://epermit.ntnc.org.np/support"]) assert.ok(html.includes(term), `Season guide contains ${term}`);
     for (const slug of ["poon-hill","annapurna-base-camp","langtang-valley","everest-base-camp","manaslu-circuit"]) { assert.ok(html.includes(`id="${slug}"`)); assert.ok(html.includes(`href="/treks/${slug}"`)); }
@@ -209,7 +217,7 @@ for (let index = 0; index < routes.length; index++) {
     for (const value of ["Make your trek plan tangible.", "Print or save as PDF", "Overnight place / elevation (m)", "Changes and emergencies", "there are no online fields", "A blank or a tick is not a guarantee of service"]) assert.ok(html.includes(value), "Worksheet contains " + value);
     assert.equal((html.match(/<h3>Stage /g)||[]).length,6,"Six blank stage sheets");
     assert.ok(!/<input(?:\s|>)/.test(html),"Worksheet has no input fields");
-    assert.match(html,/name="robots" content="[^"]*noindex/);
+    checkRobots(html, route);
   }
   if (route === "/guides/trekking-packing-checklist") {
     for (const text of ["Nepal trekking packing checklist.", "Pack the essentials.", "Insurance with the correct activity", "What changes with the season?", "Print checklist", "BreadcrumbList"]) assert.ok(html.includes(text), `Packing page HTML contains ${text}`);
@@ -224,8 +232,8 @@ for (const route of ["/treks/not-a-real-trek","/experiences/not-a-real-journey",
 const sharedShortlist = await fetch(origin + "/experiences/trekking?shortlist=poon-hill%2Clangtang-valley");
 assert.equal(sharedShortlist.status, 200, "Shared comparison URL loads");
 const sharedHtml = await sharedShortlist.text();
-assert.ok(sharedHtml.includes(`rel="canonical" href="${origin}/experiences/trekking"`) || (!hosted && sharedHtml.includes('rel="canonical" href="http://localhost:3000/experiences/trekking"')), "Shared comparison canonicalizes to the unfiltered collection");
-assert.match(sharedHtml,/name="robots" content="[^"]*noindex/,"Shared comparison stays noindex");
+assert.ok(sharedHtml.includes(`rel="canonical" href="${canonicalOrigin}/experiences/trekking"`), "Shared comparison canonicalizes to the unfiltered collection");
+checkRobots(sharedHtml, "/experiences/trekking");
 assert.match(sharedHtml,/id="trek-shortlist"/,"Shared comparison hash target is server-rendered");
 const prefill = await (await fetch(origin + "/plan-your-trip?experience=Langtang%20Valley")).text();
 assert.match(prefill, /value="Langtang Valley"/, "Route enquiry prefill matches selection");
@@ -241,7 +249,8 @@ const genericPlan = await (await fetch(origin + "/plan-your-trip?experience=Cust
 assert.ok(!genericPlan.includes('aria-label="Route planning context"') && genericPlan.includes('value="Custom idea"'), "Generic ideas remain editable without false route context");
 const sitemap = await fetch(origin + "/sitemap.xml");
 assert.equal(sitemap.status, 200);
-assert.ok(!(await sitemap.text()).includes("<loc>"), "Preview sitemap has no indexable URLs");
+const locs = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+assert.deepEqual(new Set(locs), new Set([...indexPaths].map(path=>new URL(path,canonicalOrigin).href)), "Sitemap matches reviewed editorial paths only");
 for (const route of ["/experiences/trekking","/experiences/culture","/experiences/wildlife","/experiences/slow-travel","/experiences/everest-region-trek","/destinations/nepal/everest-region","/guides/nepal","/travel-abroad/beach-and-island","/tailor-made","/privacy"]) {
   assert.ok(routes.includes(route), `${route} is reachable from internal navigation`);
 }
@@ -257,7 +266,7 @@ if (hosted) {
   const hero = await fetch(origin + "/_next/image?url=%2Fimages%2Feditorial%2Feverest-trekkers-hero.webp&w=1080&q=75");
   assert.equal(hero.status, 200, "Optimized hero image loads");
   assert.ok(hero.headers.get("content-type")?.startsWith("image/"), "Optimized image is an image");
-  console.log(`Passed: ${routes.length} hosted pages, canonicals, noindex, linked routes, 404s, image optimization and disabled enquiries.`);
+  console.log(`Passed: ${routes.length} hosted pages, canonicals, indexing policy, linked routes, 404s, image optimization and disabled enquiries.`);
   process.exit(0);
 }
 assert.equal((await post({ ...inquiry, email: "invalid" })).status, 400, "Invalid email rejected");
