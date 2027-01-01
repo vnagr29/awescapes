@@ -3,9 +3,10 @@ import { TravelBreadcrumbs, PlanningInvitation } from "@/components/discovery/Tr
 import shared from "@/components/discovery/Discovery.module.css";
 import { pageMetadata } from "@/lib/seo";
 import { PrintWorksheet } from "./PrintWorksheet";
+import { CompareCosts } from "./CompareCosts";
 import styles from "./Worksheet.module.css";
 
-export const metadata = pageMetadata("Nepal trek itinerary and quote worksheet", "Print a two-page trek planning worksheet for daily stages, sleeping elevations, transport, guide and permit arrangements, itemized costs and emergency contingencies.", "/guides/trek-quote-worksheet");
+export const metadata = pageMetadata("Nepal trek itinerary and quote worksheet", "Compare two trek quotes with known extras and print a two-page worksheet for itinerary, sleeping elevations, permits, costs and contingencies.", "/guides/trek-quote-worksheet");
 
 const questions = [
   ["Provider and crew", "Registered operator, licensed guide, porter arrangements, group size, guide language and responsibilities."],
@@ -25,7 +26,7 @@ export default function TrekQuoteWorksheet() {
     <section className={styles.sheet} aria-labelledby="worksheet-title">
       <div className={styles.heading}>
         <div><p className={styles.sheetBrand}>AWEESCAPES · FIELD SHEET 01</p><h1 id="worksheet-title">Make your trek plan tangible.</h1><p className={styles.lede}>Ask for the details in writing. Use this blank worksheet to record an actual operator's proposal, not a suggested itinerary.</p></div>
-        <div className={styles.screenOnly}><PrintWorksheet/><p className={styles.note}>Print two pages or save as PDF using your browser. With JavaScript off, use the browser's Print command. Write on the printed copy; there are no online fields, accounts or saved entries.</p></div>
+        <div className={styles.screenOnly}><PrintWorksheet/><p><a className={shared.textLink} href="#compare-costs">Compare two quotes on screen →</a></p><p className={styles.note}>Print two pages or save as PDF using your browser. With JavaScript off, use the browser's Print command. Write on the printed copy. The separate calculator below stays in your browser; there are no accounts or saved entries.</p></div>
       </div>
       <p className={styles.notice}>Original editorial preview · Planning aid only. Do not use it to create an ascent schedule, determine fitness or establish that a trek is safe. Confirm the route and pacing with a qualified provider.</p>
       <h2>01 · Itinerary notes</h2>
@@ -45,6 +46,7 @@ export default function TrekQuoteWorksheet() {
       <div className={styles.notes} aria-hidden="true"><span className={styles.blank}/><span className={styles.blank}/></div>
       <p className={styles.note}>Keep written terms and verify current conditions and permissions separately. This is not a booking form, quote, confirmed AweEscapes inclusion or a safety assessment.</p>
     </section>
+    <section id="compare-costs" className={`${styles.screenOnly} ${styles.costSection}`} aria-labelledby="compare-costs-heading"><p className={styles.kicker}>COMPARE BEFORE YOU COMMIT</p><h2 id="compare-costs-heading">Compare the whole trek, not just the quoted amount.</h2><p>Use two written quotes for the same route, dates and group size. Add only costs that the operator confirms are excluded, or your own known estimates. Ask for clarity on guide and porter arrangements, room sharing, meals, permits, luggage and insurance separately.</p><CompareCosts/><p>Check current <a href="https://ntb.gov.np/en/plan-your-trip/before-you-come/park-entry-fees">park entry fees</a>, <a href="https://ntb.gov.np/en/plan-your-trip/before-you-come/tims-card">TIMS requirements</a> and <a href="https://www.gov.uk/foreign-travel-advice/nepal/safety-and-security">mountain rescue and insurance considerations</a>. The lowest amount is not necessarily the right trek.</p></section>
     <section className={styles.screenOnly}>
       <h2>Useful checks before you complete the sheets</h2>
       <ul className={styles.links}><li><Link href="/experiences/trekking#compare-treks">Compare the five Nepal trek guides</Link> for route orientation.</li><li><Link href="/guides/nepal-trekking-arrival">Plan arrivals and transfers</Link> and leave a realistic return buffer.</li><li><Link href="/guides/nepal-trekking-seasons-permits">Check season and permit requirements</Link> against current guidance.</li><li><Link href="/guides/trekking-packing-checklist">Prepare equipment and documents</Link> for your confirmed route.</li><li><a href="https://ntb.gov.np/en/plan-your-trip/before-you-come/safety-in-the-mountains">Nepal Tourism Board mountain safety</a> and <a href="https://wwwnc.cdc.gov/travel/page/travel-to-high-altitudes">CDC high-altitude guidance</a> for general safety reading.</li></ul>

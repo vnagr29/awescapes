@@ -220,9 +220,11 @@ for (let index = 0; index < routes.length; index++) {
   if (route.startsWith("/treks/")) assert.ok(html.includes(`href="/guides/nepal-trekking-arrival#${route.split("/").pop()}"`), "Route links to its access checks");
   if (["/guides/nepal","/experiences/trekking","/guides/nepal-trekking-seasons-permits"].includes(route)) assert.match(html,/href="\/guides\/nepal-trekking-arrival"/,"Arrival guide linked from relevant planning pages");
   if (route === "/guides/trek-quote-worksheet") {
-    for (const value of ["Make your trek plan tangible.", "Print or save as PDF", "Overnight place / elevation (m)", "Changes and emergencies", "there are no online fields", "A blank or a tick is not a guarantee of service"]) assert.ok(html.includes(value), "Worksheet contains " + value);
+    for (const value of ["Make your trek plan tangible.", "Print or save as PDF", "Overnight place / elevation (m)", "Changes and emergencies", "there are no accounts or saved entries", "A blank or a tick is not a guarantee of service"]) assert.ok(html.includes(value), "Worksheet contains " + value);
     assert.equal((html.match(/<h3>Stage /g)||[]).length,6,"Six blank stage sheets");
-    assert.ok(!/<input(?:\s|>)/.test(html),"Worksheet has no input fields");
+    assert.equal((html.match(/<input(?:\s|>)/g)||[]).length,10,"Only anonymous browser-local quote amount fields");
+    assert.ok(!/<form(?:\s|>)/.test(html),"Quote calculator has no submission form");
+    for(const value of ["compare-costs","Known subtotal per person","Changing currency clears the values","Nothing is saved or sent"]) assert.ok(html.includes(value),"Cost comparison contains "+value);
     checkRobots(html, route);
   }
   if (route === "/guides/trekking-packing-checklist") {
