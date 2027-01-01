@@ -77,6 +77,9 @@ for (let index = 0; index < routes.length; index++) {
     }[route.split("/").at(-1)];
     for (const href of expected) assert.ok(html.includes('href="'+href+'"'),"Relevant source or planning link: "+href);
   }
+  if (route === "/guides/one-week-nepal-trekking") {
+    for (const value of ["Kathmandu-based week","Pokhara foothill week","Short guided multi-day trek","id=\"calendar-plans\"","id=\"time-check\"","/day-trips#kathmandu","/day-trips#pokhara","/guides/trek-quote-worksheet","/treks/poon-hill"]) assert.ok(html.includes(value), "One-week guide contains " + value);
+  }
   if (route === "/guides/solo-or-group-trekking-nepal") {
     for (const value of ["Join a guided group","Private guided trek","Travel with your own friends","Five questions to take to any trekking operator","id=\"compare\"","id=\"questions\"","/guides/trek-quote-worksheet","/guides/nepal-trekking-seasons-permits"]) assert.ok(html.includes(value), "Solo/group guide contains " + value);
   }
