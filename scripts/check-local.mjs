@@ -228,7 +228,7 @@ for (let index = 0; index < routes.length; index++) {
     checkRobots(html, route);
   }
   if (route === "/guides/trekking-packing-checklist") {
-    for (const text of ["Nepal trekking packing checklist.", "Pack the essentials.", "Insurance with the correct activity", "What changes with the season?", "Print checklist", "BreadcrumbList"]) assert.ok(html.includes(text), `Packing page HTML contains ${text}`);
+    for (const text of ["Nepal trekking packing checklist.", "Pack the essentials.", "Insurance with the correct activity", "What changes with the season?", "Print checklist", "Download checklist (.txt)", "Interactive checks and downloads need JavaScript", "BreadcrumbList"]) assert.ok(html.includes(text), `Packing page HTML contains ${text}`);
     assert.equal((html.match(/type="checkbox"/g)||[]).length,19,"All packing items are in initial HTML");
   }
   if (route.startsWith("/guides/") || route.startsWith("/stories/")) assert.match(html, /Original editorial preview/, "Article is labeled as preview");
