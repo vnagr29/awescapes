@@ -29,11 +29,11 @@ for (let index = 0; index < routes.length; index++) {
     for (const text of ["Nepal, one trail", "at a time", "Discover Himalayan treks", "Find your trail", "Find a trek that fits", "Explore treks", "Annapurna trail days", "Everest region trekking", "Website preview", "AI-generated concept imagery", "Sample journey ideas", "Compare all five routes", "Two more routes to discover", "Trekking packing checklist"]) assert.ok(html.includes(text), `Homepage HTML contains ${text}`);
     for (const slug of ["poon-hill","annapurna-base-camp","langtang-valley","everest-base-camp","manaslu-circuit"]) assert.ok(html.includes(`href="/treks/${slug}"`), `Homepage links to ${slug}`);
     assert.equal((html.match(/data-trek-photo=/g)||[]).length,3,"Homepage includes three credited route photographs");
-    assert.match(html,/commons.wikimedia.org/,"Homepage photo sources linked");
+    assert.match(html,/href="\/photo-credits#editorial-everest-trekkers-hero"/,"Hero links to its complete credit record");
     assert.match(html,/Documentary photograph for preview review; not an AweEscapes trip or a current trail report/,"Hero disclosure distinguishes history from operator evidence");
     assert.match(html,/data-photo-credit="\/images\/editorial\/everest-trekkers-hero.webp"/);
-    assert.ok(html.includes("https://commons.wikimedia.org/wiki/File:Trekkers_in_the_Everest_region.jpg"),"Hero source is credited");
-    assert.ok(html.includes("Agnes Kwong"),"Hero photographer identified");
+    assert.ok(!html.includes("resized and display-cropped"),"Long attribution text no longer in homepage");
+    assert.ok(html.includes("Photo credit: Trekkers in the Everest region"),"Hero credit link identifies the image");
     assert.equal((html.match(/data-photo-credit=/g)||[]).length,11,"Hero, five destination, two journey, and three supporting photographs credited on home");
     assert.match(html,/w=1440&amp;q=75 1440w/,"Responsive hero has a 1440px source candidate");
     assert.match(html,/w=400&amp;q=75 400w/,"Responsive route cards have a 400px source candidate");
@@ -44,8 +44,8 @@ for (let index = 0; index < routes.length; index++) {
     assert.match(html,/id="trek-shortlist"/,"Shortlist target exists in initial HTML");
     assert.match(html,/Your trekking shortlist/,"Shortlist is discoverable before hydration");
     assert.equal((html.match(/data-trek-photo=/g)||[]).length,5,"Five credited route photos in initial HTML");
-    assert.match(html,/CC BY-SA 4.0/,"Manaslu photo licence visible");
-    assert.match(html,/Wikimedia|commons.wikimedia.org/,"Photo sources linked");
+    for(const slug of ["poon-hill","annapurna-base-camp","langtang-valley","everest-base-camp","manaslu-circuit"]) assert.ok(html.includes(`href="/photo-credits#treks-${slug}"`),"Route source and license linked");
+    assert.match(html,/Mountain region/,"Region filter present");
   assert.match(html, /name="robots" content="[^"]*noindex/, "Comparison stays out of index");
   }
   const discoveryCredits = {"/destinations":6,"/destinations/nepal":14,"/experiences":9,"/about":1,"/tailor-made":1} [route];
@@ -86,6 +86,10 @@ for (let index = 0; index < routes.length; index++) {
     const destination = ["/treks/poon-hill","/treks/annapurna-base-camp"].includes(route) ? "annapurna-region" : route === "/treks/everest-base-camp" ? "everest-region" : "";
     assert.ok(html.includes(`href="/destinations/nepal${destination ? "/" + destination : ""}"`), "Route links back to the relevant destination");
   }
+  if(route === "/photo-credits") {
+    assert.equal((html.match(/id="(?:treks|regions|editorial)-[^"]+"/g)||[]).length,12,"All twelve documentary image records");
+    for(const term of ["Agnes Kwong","Vyacheslav Argenberg","Nrik kiran","CC BY-SA 4.0","CC BY 4.0","CC0 1.0","resized and display-cropped","commons.wikimedia.org","creativecommons.org"]) assert.ok(html.includes(term), "Complete credit record: "+term);
+  }
   if (route === "/faqs") {
     for (const section of ["choosing","preparing","arrangements","preview-status"]) assert.ok(html.includes(`id="${section}"`) && html.includes(`href="#${section}"`), "FAQ topic has native anchor");
     assert.equal((html.match(/data-trek-faq=/g)||[]).length,10,"Ten trekking FAQ answers in initial HTML");
@@ -113,7 +117,7 @@ for (let index = 0; index < routes.length; index++) {
   }[route];
   if (editorialCredits !== undefined) {
     assert.equal((html.match(/data-photo-credit=/g)||[]).length, editorialCredits,"Correct editorial photo attribution count");
-    if (editorialCredits) assert.match(html,/commons.wikimedia.org/,"Documentary source visible");
+    if (editorialCredits) assert.ok(html.includes('href="/photo-credits#'),"Documentary source record linked");
     if (!editorialCredits || route==="/guides") assert.match(html,/AI-generated concept illustration/,"Concept illustrations explicitly labeled");
   }
   const editorialNextSteps = {
@@ -165,8 +169,9 @@ for (let index = 0; index < routes.length; index++) {
   if (route.startsWith("/treks/")) {
     assert.ok(html.includes(`data-trek-photo="${route.split("/").pop()}"`),"Route photograph corresponds to slug");
     assert.match(html, /role="region" aria-label="Route guide"/, "Route content uses a named landmark");
-    assert.match(html,/commons.wikimedia.org/,"Route photo source link in HTML");
-    assert.match(html,/creativecommons.org/,"Route photo licence link in HTML");
+    assert.ok(html.includes(`href="/photo-credits#treks-${route.split("/").pop()}"`),"Per-photo source and license linked");
+    assert.equal((html.match(/<details data-route-faq="true">/g)||[]).length,3,"Three route-specific FAQs");
+    assert.ok(html.includes('id="quote"') && html.includes('href="#quote"') && html.includes('id="questions"') && html.includes('href="#questions"'),"Quote and FAQ jump links");
   }
   assert.match(html, /name="robots" content="[^"]*noindex/, `${route} is not indexable in preview`);
   if (route === "/guides/nepal-trekking-seasons-permits") {

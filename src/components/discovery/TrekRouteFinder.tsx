@@ -15,6 +15,7 @@ function readShortlist(search: string) {
 
 export function TrekRouteFinder() {
   const [time, setTime] = useState("any");
+  const [region, setRegion] = useState("any");
   const [effort, setEffort] = useState("any");
   const [interest, setInterest] = useState<TrekInterest | "any">("any");
   const [selected, setSelected] = useState<string[]>([]);
@@ -47,13 +48,14 @@ export function TrekRouteFinder() {
       setCopyMessage("Copy the link from the field below.");
     }
   }
-  function resetFilters() { setTime("any"); setEffort("any"); setInterest("any"); }
-  const matching = trekRoutes.filter(route => (time === "any" || route.time === time) && (effort === "any" || route.effort === effort) && (interest === "any" || route.interests.includes(interest)));
+  function resetFilters() { setTime("any"); setEffort("any"); setInterest("any"); setRegion("any"); }
+  const matching = trekRoutes.filter(route => (region === "any" || route.region === region) && (time === "any" || route.time === time) && (effort === "any" || route.effort === effort) && (interest === "any" || route.interests.includes(interest)));
   return <section id="compare-treks" className={styles.section} aria-labelledby="trek-compare-heading">
     <p className={styles.eyebrow}>Find your kind of mountain</p>
     <h2 id="trek-compare-heading">Five trails. Where would you start?</h2>
     <p className={styles.intro}>Compare real Nepal trekking routes before making a plan. These are route guides, not bookable departures or a fitness assessment. Time bands are broad planning estimates, not minimum safe durations. The photographs show real locations along or near the routes, credited to their creators; they do not depict AweEscapes trips.</p>
     <div className={styles.filters} aria-label="Filter route guides" role="group">
+      <label>Mountain region<select disabled={!origin} value={region} onChange={event=>setRegion(event.target.value)}><option value="any">All regions</option>{Array.from(new Set(trekRoutes.map(route=>route.region))).map(name=><option key={name} value={name}>{name === "Khumbu" ? "Everest / Khumbu" : name}</option>)}</select></label>
       <label>Time on your hands<select disabled={!origin} value={time} onChange={event => setTime(event.target.value)}>
         <option value="any">Any duration</option><option value="short">Several walking days</option><option value="week">Around a week or longer</option><option value="long">Two weeks or more</option>
       </select></label>
@@ -95,7 +97,7 @@ export function TrekRouteFinder() {
       </> : origin ? <p className={styles.shortlistNote}>Choose up to three of the five route guides below. Compare their practical details here, then copy a link or print a planning copy. Your choices stay on this page until you leave.</p> : null}
     </section>
     <p className={styles.result} role="status">{matching.length} {matching.length === 1 ? "route" : "routes"} to explore</p>
-    {!matching.length && <div className={styles.empty}><p>No routes match these filters. Try changing the route character, time band or effort level. Never shorten a trek just to match your calendar.</p><button type="button" onClick={resetFilters}>Show all routes</button></div>}
+    {!matching.length && <div className={styles.empty}><p>No routes match these filters. Try changing the region, route character, time band or effort level. Never shorten a trek just to match your calendar.</p><button type="button" onClick={resetFilters}>Show all routes</button></div>}
     {origin && selected.length > 0 && <a className={styles.jumpShortlist} href="#trek-shortlist">View shortlist ({selected.length}) ↑</a>}
     <div className={styles.grid}>
       {matching.map(route => <article className={styles.card} key={route.name}>

@@ -1,6 +1,6 @@
 # Trek route photography
 
-These documentary photographs are not supplied by AweEscapes and do not show its clients or services. They are licensed independently of the site code. Downloaded Wikimedia Commons 1280px versions on 30 December 2026; each converted to WebP at 1100px wide without adding, removing, or generating content. The site may crop the display using CSS and deliver additional resized versions through its image optimizer. Original camera metadata is not copied into the optimized file; authorship is recorded here and displayed alongside all uses. No photographer or subject endorsement is implied.
+These documentary photographs are not supplied by AweEscapes and do not show its clients or services. They are licensed independently of the site code. Downloaded Wikimedia Commons 1280px versions on 30 December 2026; each converted to WebP at 1100px wide without adding, removing, or generating content. The site may crop the display using CSS and deliver additional resized versions through its image optimizer. Original camera metadata is not copied into the optimized file; authorship is recorded here and linked from all uses in the public photo-credits page. No photographer or subject endorsement is implied.
 
 | Local file | Original title / source | Creator | Photo license |
 | --- | --- | --- | --- |

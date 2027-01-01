@@ -658,3 +658,8 @@ axe A/AA zero reported violations at 390px, no-JS navigation retained five
 plain guide links with disabled filter. Real-device, screen-reader and
 field-performance checks remain open; this is a local development
 iteration only, not a hosting, DNS, or launch change.
+
+## 2027-01-01 — Ace the Himalaya benchmark and attribution simplification
+Owner requested cleaner photo presentation and direct benchmark improvements. See docs/ACE-HIMALAYA-BENCHMARK-2027-01-01.md for observed gaps and release boundary. Replaced long attribution copy with per-image compact credit links, added complete dedicated credit index and footer link, region filter and route-level quote checklist/FAQs. Existing photos and social card licensing records retained. No invented availability, prices, operating facts, reviews, or copied text. Public deployment requires confirmed target and tested archive; no changes to DNS, indexability or live enquiry flag.
+
+Validation: typecheck and production Webpack 61/61 generation passed, smoke 55 HTML pages, SEO audit 2,834 HTML links, six share images and zero distinct errors. Chromium keyboard and region/shortlist, exact credit anchor, FAQs and quote checklist tested at 320, 390, 768, 1024 and 1440 CSS px; no-JS FAQ/credit links for all five routes, no reported axe A/AA violations on EBC detail at 390/1440. Real devices and commercial sign-off remain outstanding.

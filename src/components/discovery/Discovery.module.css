@@ -176,7 +176,7 @@
 /* Separate credit links from the primary destination navigation link. */
 .creditedCard { flex-direction:column; }
 .creditedCard > a { flex:1; }
-.cardCredit { padding:12px 20px; border-top:1px solid #e2e5eb; }
+.cardCredit { padding:3px 20px; border-top:1px solid #e2e5eb; }
 .mastheadPhoto { margin:0; min-width:0; }
 .mastheadPhoto > div { border-radius:12px; }
 .mastheadPhoto figcaption { margin:8px 0 0; }

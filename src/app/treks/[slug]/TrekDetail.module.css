@@ -84,3 +84,10 @@
 .interestLinks a { display:inline-flex; align-items:center; min-height:44px; padding:8px 14px; border:1px solid #d8dce5; border-radius:999px; color:#a51e2e; background:#fff7df; text-decoration:none; font-size:.9rem; font-weight:700; }
 .interestLinks a:hover { text-decoration:underline; }
 .interestLinks a:focus-visible { outline:2px solid #a51e2e; outline-offset:3px; }
+
+.quoteGrid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0;}
+.quoteGrid article {padding:18px;border:1px solid #e2e5eb;border-radius:12px;background:#f5f6f9;}
+.body section .quoteGrid h3 {margin:0 0 12px;font-size:1.15rem;}
+.quoteGrid ul {margin:0;padding-left:19px;}
+.quoteGrid li+li {margin-top:7px;}
+@media(max-width:767px){.quoteGrid{grid-template-columns:1fr;}}

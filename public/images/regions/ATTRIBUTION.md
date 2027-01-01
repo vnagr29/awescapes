@@ -1,6 +1,6 @@
 # Documentary destination photographs
 
-These photos are third-party documentary images, not evidence of AweEscapes guests, operations, or wildlife sightings on any trip. Originals retrieved from Wikimedia Commons on 31 December 2026; resized to 1100px wide, converted to WebP without adding or removing image content. Camera metadata not retained; CSS may display-crop and the image optimizer provides resized variants. No endorsement implied. Credit and license links appear alongside each use.
+These photos are third-party documentary images, not evidence of AweEscapes guests, operations, or wildlife sightings on any trip. Originals retrieved from Wikimedia Commons on 31 December 2026; resized to 1100px wide, converted to WebP without adding or removing image content. Camera metadata not retained; CSS may display-crop and the image optimizer provides resized variants. No endorsement implied. A compact link alongside every use opens the exact record on the public photo-credits page.
 
 | File | Original title / source | Creator | License |
 | --- | --- | --- | --- |
