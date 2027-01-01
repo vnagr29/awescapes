@@ -1,5 +1,5 @@
 import type { TravelMedia } from "@/data/homepage-media";
-import { photoCreditHref } from "@/data/photo-credits";
+import { photoCreditHref } from "@/lib/photo-credit-links";
 import styles from "./TravelPhoto.module.css";
 
 /** One compact link per use; the target contains the complete license record. */

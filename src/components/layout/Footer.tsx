@@ -13,7 +13,7 @@ export function Footer() {
       <div className={styles.footerInner}>
         <div className={styles.footerGrid}>
           <div className={styles.footerBrand}>
-            <Link href="/" className={styles.wordmark} aria-label="AweEscapes home">AweEscapes</Link>
+            <Link href="/" prefetch={false} className={styles.wordmark} aria-label="AweEscapes home">AweEscapes</Link>
             <p>Find your trail. Discover Nepal.</p>
             <p className={styles.previewNote}>Website preview. Operating details and photography are pending approval.</p>
           </div>

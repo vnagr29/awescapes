@@ -1,13 +1,5 @@
 import type { Destination, Editorial, Experience, FAQ } from "@/types/content";
 
-export const navigation = [
-  { href: "/experiences/trekking", label: "Trekking" },
-  { href: "/day-trips", label: "Day trips" },
-  { href: "/destinations/nepal", label: "Explore Nepal" },
-  { href: "/experiences", label: "All experiences" },
-  { href: "/tailor-made", label: "Custom trips" },
-  { href: "/guides", label: "Travel guides" },
-];
 export const categories = [
   { slug: "trekking", name: "Trekking & Hiking", description: "Find your rhythm on the trail.", mark: "01" },
   { slug: "culture", name: "Culture & Local Life", description: "Make room for everyday discoveries.", mark: "02" },

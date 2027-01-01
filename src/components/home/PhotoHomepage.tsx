@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { guides } from "@/data/content";
-import { destinationMedia, editorialTrekMedia, documentaryMedia } from "@/data/homepage-media";
+import { guides, experiences } from "@/data/content";
+import { destinationMedia, editorialTrekMedia, documentaryMedia, experienceMedia, homepageMedia } from "@/data/homepage-media";
 import { TravelPhoto } from "@/components/ui/TravelPhoto";
 import { PhotoCredit } from "@/components/ui/PhotoCredit";
-import { HeroDiscovery, JourneyExplorer } from "./HomeDiscovery";
+import { JourneyExplorer } from "./HomeDiscovery";
+import { HeroDiscovery } from "./HeroDiscovery";
 import { FeaturedTrekRoutes } from "./FeaturedTrekRoutes";
 import { DayTripCards } from "@/components/discovery/DayTripCards";
 import { dayTrips } from "@/data/day-trips";
@@ -35,14 +36,14 @@ export function PhotoHomepage() {
       <div className={styles.container}>
         <FeaturedTrekRoutes />
         <section className={styles.section} aria-labelledby="day-trip-heading">
-          <div className={styles.sectionHeading}><h2 id="day-trip-heading">Only a day to spare?</h2><Link className={styles.textLink} href="/day-trips">All six day trips <Arrow/></Link></div>
+          <div className={styles.sectionHeading}><h2 id="day-trip-heading">Only a day to spare?</h2><Link prefetch={false} className={styles.textLink} href="/day-trips">All six day trips <Arrow/></Link></div>
           <p className={styles.explorerIntro}>Make a short escape from Kathmandu or Pokhara; choose a morning viewpoint, green hillside or full-day walk.</p>
           <DayTripCards trips={dayTrips.filter(t=>["jamacho","sarangkot"].includes(t.slug))}/>
         </section>
         <section className={styles.section} aria-labelledby="destination-heading">
           <div className={styles.sectionHeading}>
             <h2 id="destination-heading">Mountain regions and places to unwind</h2>
-            <Link className={styles.textLink} href="/destinations">All destinations <Arrow /></Link>
+            <Link prefetch={false} className={styles.textLink} href="/destinations">All destinations <Arrow /></Link>
           </div>
           <div className={styles.placeGrid}>
             {places.map(place => (
@@ -57,14 +58,14 @@ export function PhotoHomepage() {
           </div>
         </section>
         <section className={styles.section} aria-labelledby="journeys-heading">
-          <JourneyExplorer />
+          <JourneyExplorer cards={experiences.map(({slug,title,category,duration,suitability})=>({slug,title,category,duration,suitability,media:experienceMedia[slug] || homepageMedia.hero}))} />
         </section>
         <section className={styles.twoDirections} aria-label="Trekking preparation and Nepal discovery">
-          <figure className={styles.directionFigure}><Link href="/destinations/nepal" className={styles.directionTile}>
+          <figure className={styles.directionFigure}><Link prefetch={false} href="/destinations/nepal" className={styles.directionTile}>
             <TravelPhoto media={destinationMedia["kathmandu-valley"]} ratio="wide" sizes="(max-width: 767px) 94vw, 48vw" decorative />
             <div><h2>Discover Nepal</h2><p>Mountains, culture, nature and more.</p><span>Explore Nepal <Arrow /></span></div>
           </Link><figcaption><PhotoCredit media={destinationMedia["kathmandu-valley"]}/></figcaption></figure>
-          <figure className={styles.directionFigure}><Link href="/guides/best-short-treks-nepal" className={styles.directionTile}>
+          <figure className={styles.directionFigure}><Link prefetch={false} href="/guides/best-short-treks-nepal" className={styles.directionTile}>
             <TravelPhoto media={editorialTrekMedia.poonHill} ratio="wide" sizes="(max-width: 767px) 94vw, 48vw" decorative />
             <div><h2>Your first Himalayan trek?</h2><p>Start with time, terrain and preparation.</p><span>Find your route <Arrow /></span></div>
           </Link><figcaption><PhotoCredit media={editorialTrekMedia.poonHill}/></figcaption></figure>
@@ -74,21 +75,21 @@ export function PhotoHomepage() {
           <div className={styles.editorialCopy}>
             <h2 id="editorial-title">Travel that brings you closer.</h2>
             <p>Make time for local life, conversations and the moments in between.</p>
-            <Link className={styles.textLink} href="/stories/the-space-between-plans">Read our stories <Arrow /></Link>
-            <Link className={styles.textLink} href="/about">Our approach <Arrow /></Link>
+            <Link prefetch={false} className={styles.textLink} href="/stories/the-space-between-plans">Read our stories <Arrow /></Link>
+            <Link prefetch={false} className={styles.textLink} href="/about">Our approach <Arrow /></Link>
           </div>
         </section>
         <section className={styles.section} aria-label="Travel planning guides">
-          <div className={styles.sectionHeading}><h2>Plan with confidence</h2><Link className={styles.textLink} href="/guides">All travel guides <Arrow /></Link></div>
+          <div className={styles.sectionHeading}><h2>Plan with confidence</h2><Link prefetch={false} className={styles.textLink} href="/guides">All travel guides <Arrow /></Link></div>
           <div className={styles.guideGrid}>
             {[guides.find(guide => guide.slug === "choosing-a-nepal-trek")!, {slug:"trekking-packing-checklist", title:"Trekking packing checklist", description:"Check off the essentials, then print your list."}, guides.find(guide => guide.slug === "your-first-nepal-journey")!].map(guide => <article key={guide.slug} className={styles.guideCard}>
-              <Link href={`/guides/${guide.slug}`}><h3>{guide.title}</h3><p>{guide.description}</p><span className={styles.textLink}>Read guide <Arrow /></span></Link>
+              <Link prefetch={false} href={`/guides/${guide.slug}`}><h3>{guide.title}</h3><p>{guide.description}</p><span className={styles.textLink}>Read guide <Arrow /></span></Link>
             </article>)}
           </div>
         </section>
         <section className={styles.closing} aria-labelledby="closing-title">
           <div><h2 id="closing-title">Your next trail starts here.</h2><p>Start planning a Nepal trek around your experience and available time.</p></div>
-          <Link href="/tailor-made" className={styles.primary}>Plan a custom trip <Arrow /></Link>
+          <Link prefetch={false} href="/tailor-made" className={styles.primary}>Plan a custom trip <Arrow /></Link>
         </section>
         <p className={styles.preview}>Website preview · Credited documentary photographs show real locations; some other pages use labelled AI-generated concept imagery. Sample trips are illustrative; operating details are not confirmed. Hosted enquiry submission is disabled.</p>
       </div>

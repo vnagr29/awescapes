@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { navigation } from "@/data/content";
+import { navigation } from "@/data/navigation";
 import styles from "./SiteChrome.module.css";
 
 // Native disclosure remains usable without JavaScript.
@@ -27,7 +27,7 @@ export function MobileNavigation() {
         {navigation.map(item => (
           <Link href={item.href} key={item.href} prefetch={false} onClick={close} aria-current={pathname === item.href ? "page" : undefined}>{item.label}</Link>
         ))}
-        <Link href="/plan-your-trip" onClick={close} className={styles.mobileCta}>Plan your trip</Link>
+        <Link href="/plan-your-trip" prefetch={false} onClick={close} className={styles.mobileCta}>Plan your trip</Link>
       </nav>
     </details>
   );

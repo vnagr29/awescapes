@@ -2,14 +2,7 @@ import { destinationMedia, documentaryMedia, editorialTrekMedia } from "./homepa
 import { trekPhotos } from "./trek-photos";
 import { dayTripPhotos } from "./day-trip-photos";
 
-// Stable one-to-one anchors allow short credits beside photos without losing
-// authorship, source, license or modification information.
-export function photoCreditId(src: string) {
-  return src.replace(/^\/images\//, "").replace(/\.webp$/, "").replaceAll("/", "-");
-}
-export function photoCreditHref(src: string) {
-  return "/photo-credits#" + photoCreditId(src);
-}
+export { photoCreditId, photoCreditHref } from "@/lib/photo-credit-links";
 type Credit = {src:string; caption:string; author:string; source:string; license:string; licenseUrl:string};
 const trekCredits: Credit[] = Object.values(trekPhotos).map(photo => ({
   src:photo.src,caption:photo.caption,author:photo.author,source:photo.source,

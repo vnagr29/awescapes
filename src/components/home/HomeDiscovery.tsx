@@ -1,22 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { experiences } from "@/data/content";
-import { experienceMedia, homepageMedia } from "@/data/homepage-media";
+import { useEffect, useState } from "react";
+import type { Experience } from "@/types/content";
+import type { TravelMedia } from "@/data/homepage-media";
 import { TravelPhoto } from "@/components/ui/TravelPhoto";
 import { PhotoCredit } from "@/components/ui/PhotoCredit";
 import styles from "@/app/home.module.css";
-
-export function HeroDiscovery() {
-  return (
-    <nav className={`${styles.discoveryBar} ${styles.trekDiscovery}`} aria-label="Start planning a Nepal trek">
-      <strong>Find your trail</strong>
-      <Link className={styles.outline} href="/guides/choosing-a-nepal-trek">First time trekking?</Link>
-      <Link className={styles.primary} href="/experiences/trekking">Explore treks <span aria-hidden="true">→</span></Link>
-    </nav>
-  );
-}
 
 const filters = [
   { label: "Trekking", category: "Trekking & Hiking" },
@@ -25,8 +15,11 @@ const filters = [
   { label: "Nature", category: "Nature & Wildlife" },
   { label: "Slow travel", category: "Slow Travel & Retreats" },
 ];
-const order = [...experiences].sort((a, b) => Number(b.category === "Trekking & Hiking") - Number(a.category === "Trekking & Hiking"));
-export function JourneyExplorer() {
+type JourneyCard = Pick<Experience, "slug" | "title" | "category" | "duration" | "suitability"> & { media: TravelMedia };
+export function JourneyExplorer({cards}: {cards: JourneyCard[]}) {
+  const order = [...cards].sort((a, b) => Number(b.category === "Trekking & Hiking") - Number(a.category === "Trekking & Hiking"));
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [category, setCategory] = useState("Trekking & Hiking");
   const choices = order.filter(experience => category === "all" || experience.category === category);
   const visible = category === "all" ? choices.slice(0, 3) : choices;
@@ -39,12 +32,12 @@ export function JourneyExplorer() {
       <div className={styles.explorerHeading}>
         <h2 id="journeys-heading">Sample journey ideas</h2>
         <div className={styles.filters} role="group" aria-label="Filter sample journey concepts">
-          {filters.map(filter => <button key={filter.category} type="button" aria-pressed={filter.category === category} onClick={() => setCategory(filter.category)}>{filter.label}</button>)}
+          {filters.map(filter => <button key={filter.category} type="button" disabled={!ready} aria-pressed={filter.category === category} onClick={() => setCategory(filter.category)}>{filter.label}</button>)}
         </div>
       </div>
-      <p className={styles.explorerIntro}>These illustrative itineraries are separate from the real route guides. They are planning concepts, not confirmed packages.</p>
+      <p className={styles.explorerIntro}>These illustrative itineraries are separate from the real route guides. They are planning concepts, not confirmed packages. <Link href="/experiences" prefetch={false}>View all experiences.</Link></p>
       <div className={`${styles.tripGrid} ${visible.length === 2 ? styles.twoCards : ""}`} aria-live="polite">
-        {visible.map(experience => { const media = experienceMedia[experience.slug] || homepageMedia.hero; return (
+        {visible.map(experience => { const media = experience.media; return (
           <article key={experience.slug} className={styles.tripCard}>
             <Link href={`/experiences/${experience.slug}`} prefetch={false}>
               <TravelPhoto media={media} ratio="wide" sizes={photoSizes} decorative />
@@ -59,7 +52,7 @@ export function JourneyExplorer() {
           </article>
         ); })}
       </div>
-      <div className={styles.allTrips}><Link href={category === "Trekking & Hiking" ? "/experiences/trekking" : "/experiences"} className={styles.outline}>{category === "Trekking & Hiking" ? "Explore all treks" : "View all experiences"} <span aria-hidden="true">→</span></Link></div>
+      <div className={styles.allTrips}><Link href={category === "Trekking & Hiking" ? "/experiences/trekking" : "/experiences"} prefetch={false} className={styles.outline}>{category === "Trekking & Hiking" ? "Explore all treks" : "View all experiences"} <span aria-hidden="true">→</span></Link></div>
     </>
   );
 }
