@@ -13,6 +13,7 @@ export function DayTripCards({trips}:{trips:DayTrip[]}) {
     <div className={styles.cardBody}>
      <p className={styles.tag}>{trip.city} · {trip.time}</p><h3>{trip.shortTitle}</h3>
      <p className={styles.effort}><span>{trip.theme}</span><span>{trip.effort}</span></p>
+     {trip.parkEntry&&<p className={styles.entryBadge}>Nature guide required for international visitors</p>}
      <p>{trip.intro}</p><Link href={`/day-trips/${trip.slug}`} className={styles.cardLink} aria-label={`Explore day trip: ${trip.shortTitle}`} prefetch={false}>Explore day trip →</Link>
     </div>
   </article>
