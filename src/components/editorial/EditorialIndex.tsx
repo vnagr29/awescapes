@@ -27,6 +27,7 @@ export function EditorialIndex({ kind, title, description, items, base }: { kind
     <ConceptNotice>Original AweEscapes editorial preview. Credited photographs show real places and cultural details, not AweEscapes trips. {base==="/guides" ? "The overseas concept illustration is labeled." : "The photographs are contextual illustrations of the stories."} Review content before launch.</ConceptNotice>
     {base==="/guides"&&<section className={styles.section} aria-labelledby="trek-planning"><div className={styles.headingRow}><h2 id="trek-planning">Start with the trek essentials</h2><Link className={styles.textLink} href="/guides/nepal">Full Nepal planning hub →</Link></div><div className={styles.grid}>
       {[
+        {href:"/guides/solo-or-group-trekking-nepal", title:"Solo or small-group trekking", description:"Compare guided travel styles, rooming, pace and questions to ask before booking."},
         {href:"/guides/best-short-treks-nepal", title:"Best short treks for beginners", description:"Find one-day hikes and multi-day routes by time, effort and altitude."},
         {href:"/experiences/trekking#compare-treks", title:"Choose the right trail", description:"Compare five routes by time, effort, season and altitude landmarks."},
         {href:"/guides/nepal-trekking-seasons-permits", title:"Seasons & permit checks", description:"Understand route-specific permission and guide requirements before choosing dates."},

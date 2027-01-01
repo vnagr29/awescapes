@@ -1,0 +1,35 @@
+import Link from "next/link";
+import { TravelBreadcrumbs, PlanningInvitation } from "@/components/discovery/TravelPageElements";
+import shared from "@/components/discovery/Discovery.module.css";
+import styles from "../nepal-trekking-seasons-permits/Seasons.module.css";
+import { trekSources } from "@/data/trek-routes";
+import { pageMetadata } from "@/lib/seo";
+
+const path = "/guides/solo-or-group-trekking-nepal";
+export const metadata = pageMetadata("Solo or small-group trekking in Nepal", "Travelling alone or with friends? Compare guided private and shared treks, room arrangements, pace, safety and costs to confirm before booking.", path);
+
+const choices = [
+  { title:"Join a guided group", fit:"You're arriving alone and want company on the trail.", tradeoff:"Shared walking stages and decisions; a group may need to adjust for the slowest person. A departure can depend on a minimum number.", ask:"Maximum group size, guide-to-trekker ratio, who confirms the departure, and what happens if someone needs to descend." },
+  { title:"Private guided trek", fit:"You want a plan tailored to your pace, interests or travel dates.", tradeoff:"More flexibility can come at a higher per-person cost, especially alone. Some routes have additional group or permit requirements.", ask:"Whether the exact route is permitted for one traveler, the expected pace and guide arrangements, and any solo-traveler or room supplement." },
+  { title:"Travel with your own friends", fit:"You already know your companions and want a shared adventure.", tradeoff:"Fitness and expectations can differ even among close friends. Agree on rest days and options for turning back before choosing a route.", ask:"Written itinerary, total costs and rooming, guide coverage, and how the agency supports people who cannot continue together." },
+];
+const questions = [
+  ["Travel style", "Who else might join? What is the minimum and maximum number, and when is the departure confirmed?"],
+  ["Sleeping arrangements", "Will I share a room? How are roommates assigned, and what does a private room cost where available?"],
+  ["Pace and support", "Who stays with a slower walker or a person descending early? How does the guide communicate if mobile service is unavailable?"],
+  ["Price and changes", "What is included in the per-person quote, what costs are shared, and what changes if the group is smaller or the route changes?"],
+  ["Insurance and emergencies", "What emergency plan applies to this route, who coordinates assistance, and what activity and altitude do I need my own policy to cover?"],
+];
+
+export default function SoloOrGroupGuide() {
+  return <div className={shared.page}><div className={shared.wrap}>
+    <TravelBreadcrumbs items={[{label:"Travel guides",href:"/guides"},{label:"Nepal",href:"/guides/nepal"},{label:"Solo or group trekking"}]}/>
+    <header className={styles.hero}><div><p className={styles.kicker}>FIELD NOTES · FIND YOUR PEOPLE</p><h1>Solo or small-group trekking in Nepal?</h1><p className={styles.lede}>Coming to Nepal alone does not mean walking alone. Compare a guided shared group, your own private guided trip, and a trek with friends. Start with the route rules and the pace that feels right for you.</p><div className={shared.actions}><a className={shared.primary} href="#compare">Compare travel styles</a><a className={shared.secondary} href="#questions">Questions to ask</a></div></div><aside className={styles.heroAside}><p className={styles.tag}>THE SHORT ANSWER</p><h2>Choose your companions, then confirm your guide.</h2><p>Being a solo traveler and trekking independently are different. Many Himalayan routes require a licensed guide; some require additional group arrangements.</p><Link href="/guides/nepal-trekking-seasons-permits#permits">Read route-specific permit checks →</Link></aside></header>
+    <p className={shared.notice}>Original editorial preview · References reviewed 1 January 2027. Travel styles are examples, not AweEscapes departures, prices, matching services or operating promises.</p>
+    <section id="compare" className={styles.section}><p className={styles.kicker}>01 · THE COMPANIONS</p><h2>Three ways to share the trail</h2><div className={styles.routeList}>{choices.map(choice=><article className={styles.route} key={choice.title}><div><h3>{choice.title}</h3><p>{choice.fit}</p></div><dl><div><dt>The trade-off</dt><dd>{choice.tradeoff}</dd></div><div><dt>Ask before you commit</dt><dd>{choice.ask}</dd></div></dl></article>)}</div></section>
+    <section id="rules" className={styles.section}><p className={styles.kicker}>02 · THE ROUTE</p><h2>Can you trek in Nepal without companions?</h2><p>Check the exact trail, nationality and current rules before paying. Nepal Tourism Board lists specific protected-area itineraries that require a licensed guide and agency-issued TIMS card, including Langtang and Everest Base Camp. Restricted areas such as Manaslu have separate immigration authorization and group conditions. A guide, a permit and a group requirement are not interchangeable.</p><p>Start with our <Link href="/guides/best-short-treks-nepal">beginner route comparison</Link> for a shorter first experience, then consult the <Link href="/guides/nepal-trekking-seasons-permits">route-by-route permit guide</Link> before choosing a travel style. Ask a registered operator to confirm the legal requirements and local implementation for the actual route.</p><p>At altitude, the schedule must adapt to the person, not the other way around. Allow gradual ascent and recovery; do not ascend while experiencing altitude illness. Discuss health concerns with a qualified clinician before travel and seek assistance if symptoms worsen.</p></section>
+    <section id="questions" className={styles.section}><p className={styles.kicker}>03 · THE ARRANGEMENTS</p><h2>Five questions to take to any trekking operator</h2><ol className={styles.confirm}>{questions.map(([label,question])=><li key={label}><strong>{label}:</strong> {question}</li>)}</ol><p>Write down the answers before you book. Compare quotations on the same route, dates, overnight stops and inclusions rather than just the headline price. Use the <Link href="/guides/trek-quote-worksheet">printable trek quote worksheet</Link> and the <Link href="/guides/trekking-packing-checklist">packing checklist</Link>.</p></section>
+    <section className={styles.section}><h2>Official sources</h2><ul className={styles.sources}><li><a href={trekSources.permits}>Nepal Tourism Board · TIMS and guide requirements</a></li><li><a href={trekSources.restricted}>Nepal Tourism Board · trekking permits</a></li><li><a href="https://www.immigration.gov.np/">Department of Immigration · restricted-area authorization</a></li><li><a href={trekSources.altitude}>CDC · high-altitude travel guidance</a></li></ul></section>
+    <PlanningInvitation title="Find a route worth sharing." description="Compare real trails by time, effort and landscape." href="/experiences/trekking#compare-treks" label="Compare Nepal treks"/>
+  </div></div>;
+}

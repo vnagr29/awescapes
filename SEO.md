@@ -44,7 +44,7 @@ Link experiences to their destinations, preparation guides, and suitable alterna
 
 ## Current preview safeguards
 
-The metadata helper uses NEXT_PUBLIC_SITE_URL with a localhost fallback. The preview is fail-closed: NEXT_PUBLIC_INDEXABLE=true by itself cannot expose pages. The explicit approvedIndexablePaths list in src/lib/seo.ts is empty until a separate authorized page-by-page launch review. The same list supplies page robots directives and sitemap URLs; the layout defaults to noindex. Preserve this empty list during development. Existing documentation records titles, descriptions, canonicals, Open Graph metadata, and breadcrumb structured data.
+The metadata helper uses NEXT_PUBLIC_SITE_URL with a localhost fallback. The preview is fail-closed: NEXT_PUBLIC_INDEXABLE=true by itself cannot expose pages. The explicit approvedIndexablePaths list is sourced from src/data/indexable-paths.json and only applies to the exact authorized production origin with the flag enabled. The same list supplies page robots directives and sitemap URLs; the layout defaults to noindex. Staging remains noindex during development. Existing documentation records titles, descriptions, canonicals, Open Graph metadata, and breadcrumb structured data.
 
 Keep the preview safeguards until content is approved and the real domain is configured. Review sitemap eligibility page by page before deliberately adding approved canonical paths or enabling the flag. Placeholder reviews, preview enquiries and sample offerings must remain excluded. The root and share metadata use matching branded titles and canonical URLs. Google may generate its own snippets and title links; concise lengths are editorial heuristics, not limits or ranking guarantees.
 

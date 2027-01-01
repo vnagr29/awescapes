@@ -77,6 +77,9 @@ for (let index = 0; index < routes.length; index++) {
     }[route.split("/").at(-1)];
     for (const href of expected) assert.ok(html.includes('href="'+href+'"'),"Relevant source or planning link: "+href);
   }
+  if (route === "/guides/solo-or-group-trekking-nepal") {
+    for (const value of ["Join a guided group","Private guided trek","Travel with your own friends","Five questions to take to any trekking operator","id=\"compare\"","id=\"questions\"","/guides/trek-quote-worksheet","/guides/nepal-trekking-seasons-permits"]) assert.ok(html.includes(value), "Solo/group guide contains " + value);
+  }
   if (route === "/destinations/nepal") for (const value of ["Build a journey around your trek","01 · ARRIVE","02 · WALK","03 · UNWIND","/guides/nepal-trekking-seasons-permits"]) assert.ok(html.includes(value),"Nepal journey hub: "+value);
   const regionalGuideSlugs = {
     "/destinations/nepal": ["poon-hill","annapurna-base-camp","langtang-valley","everest-base-camp","manaslu-circuit"],
