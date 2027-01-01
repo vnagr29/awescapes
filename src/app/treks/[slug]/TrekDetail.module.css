@@ -91,3 +91,27 @@
 .quoteGrid ul {margin:0;padding-left:19px;}
 .quoteGrid li+li {margin-top:7px;}
 @media(max-width:767px){.quoteGrid{grid-template-columns:1fr;}}
+
+/* Keep long route guides usable with native touch and keyboard navigation. */
+.contents > p {flex-basis:100%;margin:0;color:#535b6d;font-size:.82rem;font-weight:750;letter-spacing:.03em;}
+.contents a {min-width:44px;padding:4px 8px;border-radius:6px;}
+.contents a:focus-visible {outline-offset:2px;}
+.mobileActions {display:none;}
+@media(max-width:767px) {
+  .contents {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px 0;}
+  .contents > p {grid-column:1/-1;}
+  .contents a {justify-content:center;text-align:center;min-height:48px;min-width:0;padding:8px;border:1px solid #e2e5eb;background:#f5f6f9;}
+  .body section,.alternatives {scroll-margin-top:10px;}
+}
+/* Portrait / comfortably tall phone viewports: avoid covering a landscape or zoomed viewport. */
+@media(max-width:767px) and (min-height:480px) {
+  .mobileActions {position:fixed;z-index:19;inset:auto 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:white;border-top:1px solid #dce0e9;box-shadow:0 -4px 18px #10152b13;}
+  .mobileActions a {min-width:0;min-height:48px;padding:8px;font-size:.9rem;overflow-wrap:anywhere;}
+  :global(html):has(.mobileActions){scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom,0px));}
+  :global(body):has(.mobileActions){padding-bottom:calc(100px + env(safe-area-inset-bottom,0px));}
+}
+@media print {
+  .mobileActions {display:none!important;}
+  :global(html):has(.mobileActions){scroll-padding-bottom:0;}
+  :global(body):has(.mobileActions){padding-bottom:0;}
+}

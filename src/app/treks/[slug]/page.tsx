@@ -49,7 +49,7 @@ export default async function TrekDetail({params}:Props) {
     <p className={shared.notice}>Editorial preview of a real trekking route, not an operating itinerary or bookable package. No departures, inclusions, prices, or availability are confirmed. The credited photograph documents a location on or near the route, not an AweEscapes operating trip.</p>
     <div className={styles.layout}>
       <div className={styles.body} role="region" aria-label="Route guide">
-        <nav aria-label="On this route" className={styles.contents}><a href="#route-stages">Route stages</a><a href="#altitude-orientation">Altitude</a><a href="#fit">Is it for me?</a><a href="#prepare">Prepare</a><a href="#quote">Quote checklist</a><a href="#questions">FAQs</a><a href="#sources">Sources</a><a href="#alternatives">Compare trails</a></nav>
+        <nav aria-label="On this route" className={styles.contents}><p>Jump to the good stuff</p><a href="#route-stages">Route stages</a><a href="#altitude-orientation">Altitude</a><a href="#fit">Is it for me?</a><a href="#prepare">Prepare</a><a href="#quote">Quote checklist</a><a href="#questions">FAQs</a><a href="#sources">Sources</a><a href="#alternatives">Compare trails</a></nav>
         <section id="route-stages"><p className={styles.kicker}>THE WALK</p><h2>How the route unfolds</h2><p>Broad geographic stages, not fixed days or navigation directions. A qualified operator must plan actual overnight elevations, access, acclimatization and contingencies.</p><ol className={styles.stages}>{editorial.stages.map((stage,index)=><li key={stage.title}><span aria-hidden="true">{String(index+1).padStart(2,"0")}</span><div><h3>{stage.title}</h3><p>{stage.detail}</p></div></li>)}</ol></section>
         <section id="altitude-orientation">
           <p className={styles.kicker}>GET THE SCALE</p><h2>Selected altitude landmarks</h2>
@@ -91,5 +91,6 @@ export default async function TrekDetail({params}:Props) {
       <p className={styles.moreRoutes}><Link href={regionDestination.path} className={shared.textLink}>{regionDestination.label} →</Link><Link href="/experiences/trekking#compare-treks" className={shared.textLink}>See all five route guides →</Link></p>
     </section>
     <PlanningInvitation title="Your route, your pace." description="Start a planning enquiry with this route already selected." href={plan} label="Plan this trek"/>
+    <nav className={styles.mobileActions} aria-label="Quick trek actions"><a href="#alternatives" className={shared.secondary}>Compare trails</a><Link href={plan} prefetch={false} className={shared.primary}>Plan this trek</Link></nav>
   </div></div>;
 }
