@@ -54,6 +54,7 @@ export function TrekRouteFinder() {
     <p className={styles.eyebrow}>Find your kind of mountain</p>
     <h2 id="trek-compare-heading">Five trails. Where would you start?</h2>
     <p className={styles.intro}>Compare real Nepal trekking routes before making a plan. These are route guides, not bookable departures or a fitness assessment. Time bands are broad planning estimates, not minimum safe durations. The photographs show real locations along or near the routes, credited to their creators; they do not depict AweEscapes trips.</p>
+    <p className={styles.filterNote}><Link className={styles.jumpShortlist} href="/day-trips">Only one day? Find short hikes from Kathmandu or Pokhara →</Link></p>
     <div className={styles.filters} aria-label="Filter route guides" role="group">
       <label>Mountain region<select disabled={!origin} value={region} onChange={event=>setRegion(event.target.value)}><option value="any">All regions</option>{Array.from(new Set(trekRoutes.map(route=>route.region))).map(name=><option key={name} value={name}>{name === "Khumbu" ? "Everest / Khumbu" : name}</option>)}</select></label>
       <label>Time on your hands<select disabled={!origin} value={time} onChange={event => setTime(event.target.value)}>

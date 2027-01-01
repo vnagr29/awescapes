@@ -11,6 +11,7 @@ export const metadata = pageMetadata("Nepal trekking, tours and travel experienc
 export default function ExperiencesPage() {
   return <div className={styles.page}><div className={styles.wrap}>
     <TravelMasthead title="Find your next escape in Nepal." description="From days on the trail to heritage walks, lakeside mornings and nature-focused journeys. Choose the way you want to travel." media={editorialTrekMedia.poonHill} breadcrumbs={[{label:"Experiences"}]} actions={[{ href:"#journeys",label:"Browse journey ideas" },{ href:"/tailor-made",label:"Plan a custom trip",secondary:true }]} />
+    <p><Link className={styles.textLink} href="/day-trips">Only a day or a morning? Explore day trips around Kathmandu and Pokhara →</Link></p>
     <ConceptNotice>Website preview · Credited photographs show real locations, not confirmed AweEscapes trips. Journey details, prices and availability are not confirmed.</ConceptNotice>
     <nav className={styles.categoryNav} aria-label="Experience categories">
       {categories.map(category => <Link href={`/experiences/${category.slug}`} key={category.slug}>{category.name}</Link>)}

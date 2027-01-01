@@ -34,7 +34,7 @@ for (let index = 0; index < routes.length; index++) {
     assert.match(html,/data-photo-credit="\/images\/editorial\/everest-trekkers-hero.webp"/);
     assert.ok(!html.includes("resized and display-cropped"),"Long attribution text no longer in homepage");
     assert.ok(html.includes("Photo credit: Trekkers in the Everest region"),"Hero credit link identifies the image");
-    assert.equal((html.match(/data-photo-credit=/g)||[]).length,11,"Hero, five destination, two journey, and three supporting photographs credited on home");
+    assert.equal((html.match(/data-photo-credit=/g)||[]).length,13,"Hero, five destination, two day trip, two journey, and three supporting photographs credited on home");
     assert.match(html,/w=1440&amp;q=75 1440w/,"Responsive hero has a 1440px source candidate");
     assert.match(html,/w=400&amp;q=75 400w/,"Responsive route cards have a 400px source candidate");
   }
@@ -86,8 +86,23 @@ for (let index = 0; index < routes.length; index++) {
     const destination = ["/treks/poon-hill","/treks/annapurna-base-camp"].includes(route) ? "annapurna-region" : route === "/treks/everest-base-camp" ? "everest-region" : "";
     assert.ok(html.includes(`href="/destinations/nepal${destination ? "/" + destination : ""}"`), "Route links back to the relevant destination");
   }
+  if(route === "/day-trips") {
+    for(const slug of ["jamacho","sundarijal","nagarkot","sarangkot","peace-pagoda","australian-camp"]) {
+      assert.ok(html.includes('href="/day-trips/'+slug+'"'),"Day trip card link");
+      assert.ok(html.includes('href="/photo-credits#day-trips-'+slug+'"'),"Matching photo record");
+    }
+    assert.ok(html.includes('id="kathmandu"') && html.includes('id="pokhara"'));
+  }
+  if(route.startsWith("/day-trips/")) {
+    const slug=route.split("/").at(-1);
+    assert.ok(html.includes('id="day-outline"') && html.includes('id="access"') && html.includes('id="prepare"') && html.includes('id="references"'));
+    assert.ok(html.includes('href="/photo-credits#day-trips-'+slug+'"'));
+    assert.ok(html.includes('aria-label="Quick day trip actions"'));
+    assert.ok(html.includes("not a confirmed tour or bookable itinerary"));
+    if(slug==="jamacho") assert.ok(html.includes("protected national park with controlled visitor access") && html.includes("not a public military facility"));
+  }
   if(route === "/photo-credits") {
-    assert.equal((html.match(/id="(?:treks|regions|editorial)-[^"]+"/g)||[]).length,12,"All twelve documentary image records");
+    assert.equal((html.match(/id="(?:treks|regions|editorial|day-trips)-[^"]+"/g)||[]).length,18,"All eighteen documentary image records");
     for(const term of ["Agnes Kwong","Vyacheslav Argenberg","Nrik kiran","CC BY-SA 4.0","CC BY 4.0","CC0 1.0","resized and display-cropped","commons.wikimedia.org","creativecommons.org"]) assert.ok(html.includes(term), "Complete credit record: "+term);
   }
   if (route === "/faqs") {

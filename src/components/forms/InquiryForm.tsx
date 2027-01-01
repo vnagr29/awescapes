@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { experiences } from "@/data/content";
+import { dayTrips } from "@/data/day-trips";
 import { trekRoutes } from "@/data/trek-routes";
 import { trekExperienceOptions, tripStyleOptions } from "@/lib/trek-planning";
 
@@ -12,7 +13,7 @@ export function InquiryForm({ initialExperience = "", allowLocalSave = false }: 
   const [conflict, setConflict] = useState(false);
   const resultPanel = useRef<HTMLElement>(null);
   const submitButton = useRef<HTMLButtonElement>(null);
-  const routeOptions = [...new Set([...trekRoutes.map(item => item.name), ...experiences.map(item => item.title)])];
+  const routeOptions = [...new Set([...trekRoutes.map(item => item.name), ...experiences.map(item => item.title), ...dayTrips.map(item => item.title)])];
   const requestId = useRef("");
   const sending = useRef(false);
   useEffect(() => { setReady(true); }, []);

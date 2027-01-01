@@ -32,6 +32,7 @@ export default async function DestinationPage({ params }: Props) {
     <ConceptNotice>Website preview · Credited location photos show real places, not hosted AweEscapes trips. Journey details, prices and availability are not confirmed.</ConceptNotice>
     <dl className={styles.factGrid + " " + styles.destinationFacts}><div><dt>Role in your journey</dt><dd>{planning.role}</dd></div><div><dt>Good fit for</dt><dd>{planning.bestFor}</dd></div></dl>
     {hasRoutes && <RegionalTrekRoutes destination={slug} title={item.title} />}
+    {["kathmandu-valley","pokhara"].includes(slug)&&<p><Link className={styles.textLink} href={`/day-trips#${slug==="pokhara"?"pokhara":"kathmandu"}`}>Explore short hikes and day trips from {item.title} →</Link></p>}
     <div className={styles.detailLayout}>
       <div className={styles.article}>
         <nav className={styles.contents} aria-label="Destination sections"><a href="#overview">Overview</a><a href="#planning">Planning</a><a href="#experiences">Journey ideas</a><a href="#questions">FAQs</a></nav>

@@ -5,6 +5,8 @@ import { TravelPhoto } from "@/components/ui/TravelPhoto";
 import { PhotoCredit } from "@/components/ui/PhotoCredit";
 import { HeroDiscovery, JourneyExplorer } from "./HomeDiscovery";
 import { FeaturedTrekRoutes } from "./FeaturedTrekRoutes";
+import { DayTripCards } from "@/components/discovery/DayTripCards";
+import { dayTrips } from "@/data/day-trips";
 import styles from "@/app/home.module.css";
 
 const heroPhoto = documentaryMedia.everestTrekkersHero;
@@ -32,6 +34,11 @@ export function PhotoHomepage() {
       <div className={styles.heroDisclosure}><PhotoCredit media={heroPhoto} /><p>Documentary photograph for preview review; not an AweEscapes trip or a current trail report.</p></div>
       <div className={styles.container}>
         <FeaturedTrekRoutes />
+        <section className={styles.section} aria-labelledby="day-trip-heading">
+          <div className={styles.sectionHeading}><h2 id="day-trip-heading">Only a day to spare?</h2><Link className={styles.textLink} href="/day-trips">All six day trips <Arrow/></Link></div>
+          <p className={styles.explorerIntro}>Make a short escape from Kathmandu or Pokhara; choose a morning viewpoint, green hillside or full-day walk.</p>
+          <DayTripCards trips={dayTrips.filter(t=>["jamacho","sarangkot"].includes(t.slug))}/>
+        </section>
         <section className={styles.section} aria-labelledby="destination-heading">
           <div className={styles.sectionHeading}>
             <h2 id="destination-heading">Mountain regions and places to unwind</h2>
