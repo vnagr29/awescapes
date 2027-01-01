@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { trekRoutes, trekSources } from "@/data/trek-routes";
+import { trekRoutes, trekSources, trekInterests, type TrekInterest } from "@/data/trek-routes";
 import styles from "./TrekRouteFinder.module.css";
 import { TrekPhoto } from "@/components/ui/TrekPhoto";
 
@@ -16,6 +16,7 @@ function readShortlist(search: string) {
 export function TrekRouteFinder() {
   const [time, setTime] = useState("any");
   const [effort, setEffort] = useState("any");
+  const [interest, setInterest] = useState<TrekInterest | "any">("any");
   const [selected, setSelected] = useState<string[]>([]);
   const [origin, setOrigin] = useState("");
   const [copyMessage, setCopyMessage] = useState("");
@@ -43,20 +44,26 @@ export function TrekRouteFinder() {
       setCopyMessage("Copy the link from the field below.");
     }
   }
-  const matching = trekRoutes.filter(route => (time === "any" || route.time === time) && (effort === "any" || route.effort === effort));
+  function resetFilters() { setTime("any"); setEffort("any"); setInterest("any"); }
+  const matching = trekRoutes.filter(route => (time === "any" || route.time === time) && (effort === "any" || route.effort === effort) && (interest === "any" || route.interests.includes(interest)));
   return <section id="compare-treks" className={styles.section} aria-labelledby="trek-compare-heading">
     <p className={styles.eyebrow}>Find your kind of mountain</p>
     <h2 id="trek-compare-heading">Five trails. Where would you start?</h2>
     <p className={styles.intro}>Compare real Nepal trekking routes before making a plan. These are route guides, not bookable departures or a fitness assessment. Time bands are broad planning estimates, not minimum safe durations. The photographs show real locations along or near the routes, credited to their creators; they do not depict AweEscapes trips.</p>
-    <div className={styles.filters}>
-      <label>Time on your hands<select value={time} onChange={event => setTime(event.target.value)}>
+    <div className={styles.filters} aria-label="Filter route guides" role="group">
+      <label>Time on your hands<select disabled={!origin} value={time} onChange={event => setTime(event.target.value)}>
         <option value="any">Any duration</option><option value="short">Several walking days</option><option value="week">Around a week or longer</option><option value="long">Two weeks or more</option>
       </select></label>
-      <label>Type of effort<select value={effort} onChange={event => setEffort(event.target.value)}>
+      <label>Type of effort<select disabled={!origin} value={effort} onChange={event => setEffort(event.target.value)}>
         <option value="any">All levels</option><option value="intro">Introductory</option><option value="strong">Demanding multi-day</option><option value="advanced">High-altitude endurance</option>
       </select></label>
-      <button type="button" onClick={() => {setTime("any");setEffort("any");}}>Reset filters</button>
+      <label>What draws you in?<select disabled={!origin} value={interest} onChange={event => setInterest(event.target.value as TrekInterest | "any")}>
+        <option value="any">All route characters</option>
+        {Object.entries(trekInterests).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+      </select></label>
+      <button type="button" disabled={!origin} onClick={resetFilters}>Reset filters</button>
     </div>
+    <p className={styles.filterNote}>Filters describe route character and broad planning bands, not your fitness or a safe itinerary. Combine them or reset to see all five routes. Shortlist choices stay selected when hidden by filters.</p>
     <section id="trek-shortlist" className={`${styles.shortlist} ${selected.length ? styles.printReady : ""}`} aria-labelledby="shortlist-heading">
       <div className={styles.shortlistHeader}>
         <div><p className={styles.eyebrow}>MAKE A SHORTLIST</p><h3 id="shortlist-heading">Your trekking shortlist</h3>
@@ -85,12 +92,13 @@ export function TrekRouteFinder() {
       </> : origin ? <p className={styles.shortlistNote}>Choose up to three of the five route guides below. Compare their practical details here, then copy a link or print a planning copy. Your choices stay on this page until you leave.</p> : null}
     </section>
     <p className={styles.result} role="status">{matching.length} {matching.length === 1 ? "route" : "routes"} to explore</p>
-    {!matching.length && <div className={styles.empty}><p>No routes match both filters. Try a different time band or effort level. Never shorten a trek just to match your calendar.</p><button type="button" onClick={() => {setTime("any");setEffort("any");}}>Show all routes</button></div>}
+    {!matching.length && <div className={styles.empty}><p>No routes match these filters. Try changing the route character, time band or effort level. Never shorten a trek just to match your calendar.</p><button type="button" onClick={resetFilters}>Show all routes</button></div>}
     {origin && selected.length > 0 && <a className={styles.jumpShortlist} href="#trek-shortlist">View shortlist ({selected.length}) ↑</a>}
     <div className={styles.grid}>
       {matching.map(route => <article className={styles.card} key={route.name}>
         <TrekPhoto slug={route.slug} sizes="(max-width: 767px) calc(100vw - 66px), (max-width: 1023px) calc((100vw - 174px) / 2), (max-width: 1295px) calc((100vw - 206px) / 2), 545px"/><p className={styles.region}>{route.region}</p><h3>{route.name}</h3>
         <p className={styles.route}>{route.route}</p>
+        <ul className={styles.interests} aria-label="Route character">{route.interests.map(item => <li key={item}>{trekInterests[item]}</li>)}</ul>
         <dl><div><dt>Time to allow</dt><dd>{route.timeLabel}</dd></div><div><dt>Effort</dt><dd>{route.effortLabel}</dd></div><div><dt>Altitude landmark</dt><dd>{route.landmark}</dd></div><div><dt>Season to investigate</dt><dd>{route.season}</dd></div></dl>
         <p>{route.reason}</p><p className={styles.consideration}>{route.consideration}</p>
         {origin && <div className={styles.selectRow}><button type="button" className={styles.selectRoute} aria-pressed={selected.includes(route.slug)} aria-label={`Shortlist route: ${route.name}`} disabled={!selected.includes(route.slug) && selected.length >= shortlistLimit} onClick={()=>toggleRoute(route.slug)}>{selected.includes(route.slug) ? "✓ Shortlist route" : "+ Shortlist route"}</button>{selected.includes(route.slug) && <a className={styles.jumpShortlist} href="#trek-shortlist">View shortlist ↑</a>}</div>}

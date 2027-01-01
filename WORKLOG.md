@@ -602,3 +602,31 @@ No production/staging deployment, DNS, indexing, asset or runtime-dependency
 changes. Remaining gates: verified public domain/HTTPS, operator/asset/legal
 approval, production enquiry storage, privacy, delivery and monitoring,
 real-device/screen reader and field performance evidence.
+
+## 2027-01-01 — Trek discovery by route character
+
+Within the approved December 18 design and December 30 trekking-first
+direction, add a route-character filter alongside time and effort: forest
+and mountain views, villages and valleys, iconic base camps, remote high
+passes. The labels summarize existing sourced route editorial descriptions;
+they are non-exclusive browsing categories, not medical or fitness advice,
+trail conditions, safe duration, or commercial inventory. Initial HTML
+includes all five cards and labeled interest tags; filters remain visibly
+disabled before hydration/without JavaScript. Combined filters can be reset
+together without clearing the existing three-route shortlist. Empty results
+explicitly warn against shortening a trek to fit a calendar.
+
+Typecheck and Webpack build passed, 60/60 generation. Local production-mode
+smoke passed 54 HTML pages including inquiry validation/storage/retries;
+SEO crawl passed 2,825 links, six social images, zero distinct errors.
+Repeatable optional local Chromium check in scripts/check-route-interest-browser.cjs
+passed 320/390/768/1024/1440px combined filtering, empty-state reset,
+retained hidden shortlist, native keyboard operation and no overflow.
+Axe A/AA at 390 and 1440px found no violations; no-JS test verifies all
+five guide links and tags and disabled selection. Initially the no-JS test
+matched six elements by substring (the filter option plus five lists);
+narrowed to an exact named list selector and reran successfully.
+Reviewed 390/1440 screenshots of filters with shortlist, no visual issue.
+No runtime dependencies or hosting, DNS, indexability, inquiry or live
+commercial changes. Real-device and assistive technology testing and
+operator/asset/production approvals remain necessary.
