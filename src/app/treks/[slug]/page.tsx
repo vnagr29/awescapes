@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
-import { trekRoutes, trekSources } from "@/data/trek-routes";
+import { trekRoutes, trekSources, trekInterests } from "@/data/trek-routes";
 import { trekEditorials } from "@/data/trek-editorials";
 import { trekAltitude, alternateManasluSource } from "@/data/trek-altitude";
 import { trekAlternatives } from "@/data/trek-alternatives";
@@ -41,6 +41,10 @@ export default async function TrekDetail({params}:Props) {
       <TrekPhoto slug={route.slug} priority/>
     </header>
     <div className={styles.heroFacts}><div className={styles.heroLine} aria-hidden="true"><span>↑</span> TREK ORIENTATION</div><dl><div><dt>Time to allow</dt><dd>{route.timeLabel}</dd></div><div><dt>Effort</dt><dd>{route.effortLabel}</dd></div><div><dt>Altitude landmark</dt><dd>{route.landmark}</dd></div><div><dt>Season to investigate</dt><dd>{route.season}</dd></div></dl><p>{editorial.landmarkNote}</p></div>
+    <nav aria-label="Explore similar route characters" className={styles.interestLinks}>
+      <p>Explore more trails by interest</p>
+      <ul>{route.interests.map(interest=><li key={interest}><Link href={`/experiences/trekking?interest=${interest}#compare-treks`} prefetch={false}>{trekInterests[interest]} →</Link></li>)}</ul>
+    </nav>
     <p className={shared.notice}>Editorial preview of a real trekking route, not an operating itinerary or bookable package. No departures, inclusions, prices, or availability are confirmed. The credited photograph documents a location on or near the route, not an AweEscapes operating trip.</p>
     <div className={styles.layout}>
       <div className={styles.body} role="region" aria-label="Route guide">

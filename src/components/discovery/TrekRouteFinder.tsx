@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { trekRoutes, trekSources, trekInterests, type TrekInterest } from "@/data/trek-routes";
+import { trekRoutes, trekSources, trekInterests, isTrekInterest, type TrekInterest } from "@/data/trek-routes";
 import styles from "./TrekRouteFinder.module.css";
 import { TrekPhoto } from "@/components/ui/TrekPhoto";
 
@@ -22,7 +22,10 @@ export function TrekRouteFinder() {
   const [copyMessage, setCopyMessage] = useState("");
   useEffect(() => {
     setOrigin(window.location.origin);
-    setSelected(readShortlist(window.location.search));
+    const search = window.location.search;
+    setSelected(readShortlist(search));
+    const requestedInterest = new URLSearchParams(search).get("interest");
+    setInterest(isTrekInterest(requestedInterest) ? requestedInterest : "any");
   }, []);
   const shortlist = selected.flatMap(slug => trekRoutes.filter(route => route.slug === slug));
   const shareUrl = origin && selected.length
@@ -63,7 +66,7 @@ export function TrekRouteFinder() {
       </select></label>
       <button type="button" disabled={!origin} onClick={resetFilters}>Reset filters</button>
     </div>
-    <p className={styles.filterNote}>Filters describe route character and broad planning bands, not your fitness or a safe itinerary. Combine them or reset to see all five routes. Shortlist choices stay selected when hidden by filters.</p>
+    <p className={styles.filterNote}>Filters describe route character and broad planning bands, not your fitness or a safe itinerary. Combine them or reset to see all five routes. Shortlist choices stay selected when hidden by filters. Linked route interests appear here when JavaScript is enabled; all five guides remain available without it.</p>
     <section id="trek-shortlist" className={`${styles.shortlist} ${selected.length ? styles.printReady : ""}`} aria-labelledby="shortlist-heading">
       <div className={styles.shortlistHeader}>
         <div><p className={styles.eyebrow}>MAKE A SHORTLIST</p><h3 id="shortlist-heading">Your trekking shortlist</h3>

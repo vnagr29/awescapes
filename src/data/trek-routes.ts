@@ -18,6 +18,10 @@ export const trekInterests = {
   remote: "Remote high passes",
 } as const;
 export type TrekInterest = keyof typeof trekInterests;
+// Only known editorial categories may initialize the discovery filter.
+export function isTrekInterest(value: string | null): value is TrekInterest {
+  return value !== null && Object.prototype.hasOwnProperty.call(trekInterests, value);
+}
 export type TrekRoute = {
   slug: string;
   name: string; region: string; interests: TrekInterest[]; time: "short" | "week" | "long";

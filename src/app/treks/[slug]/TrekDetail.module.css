@@ -77,3 +77,10 @@
 .askPanel { padding:18px 20px; border-left:4px solid #c82d3f; border-radius:0 12px 12px 0; background:#fff4f5; }
 .body section .askPanel h3 { margin:0 0 10px; }
 .askPanel p:last-child { margin:0; }
+
+.interestLinks { margin:20px 0 14px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; }
+.interestLinks p { margin:0; color:#535b6d; font-size:.9rem; font-weight:650; }
+.interestLinks ul { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:0; }
+.interestLinks a { display:inline-flex; align-items:center; min-height:44px; padding:8px 14px; border:1px solid #d8dce5; border-radius:999px; color:#a51e2e; background:#fff7df; text-decoration:none; font-size:.9rem; font-weight:700; }
+.interestLinks a:hover { text-decoration:underline; }
+.interestLinks a:focus-visible { outline:2px solid #a51e2e; outline-offset:3px; }

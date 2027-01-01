@@ -630,3 +630,31 @@ Reviewed 390/1440 screenshots of filters with shortlist, no visual issue.
 No runtime dependencies or hosting, DNS, indexability, inquiry or live
 commercial changes. Real-device and assistive technology testing and
 operator/asset/production approvals remain necessary.
+
+## 2027-01-01 — Explore route characters directly from trek guides
+
+Build on approved December 18 design/December 30 trekking-first direction
+and the previous route interest filter. Every route guide now links its
+existing editorial interests to the discovery page with the chosen filter
+preselected. Links are original, visible in initial HTML, keyboard and
+touch accessible, and share the same established route-character labels.
+Known interest values only are accepted; unknown and prototype-key
+values fall back to all routes. No personal data or route safety assessment
+is added. The existing three-route shortlist still works independently;
+without JavaScript the discovery page shows all five routes and disables
+the filter controls. No canonical, sitemap, indexability, live inquiry or
+commercial change.
+
+Typecheck and Webpack production build passed (60/60 generation). Local
+smoke passed all 54 HTML pages including synthetic inquiry validation and
+storage/retry checks; SEO audit passed 2,834 HTML links, six social
+images, zero distinct errors. Optional local browser regression in
+scripts/check-route-interest-links.cjs passed five route-guide keyboard
+navigation paths at 320/390/768/1024/1440, correct initial category and
+matching result counts, reset to five routes, 44px targets and no
+horizontal overflow. Invalid values including constructor/__proto__
+fell back correctly, valid interest and independent shortlist retained,
+axe A/AA zero reported violations at 390px, no-JS navigation retained five
+plain guide links with disabled filter. Real-device, screen-reader and
+field-performance checks remain open; this is a local development
+iteration only, not a hosting, DNS, or launch change.
