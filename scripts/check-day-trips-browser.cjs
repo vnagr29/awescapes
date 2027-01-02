@@ -13,6 +13,18 @@ const {chromium}=require('../.local/browser/node_modules/playwright');
   assert.equal(await p.locator('article[data-day-trip]').count(),2);
   await p.getByRole('link',{name:'All six day trips'}).focus();await p.keyboard.press('Enter');await p.waitForURL('**/day-trips');
   assert.equal(await p.locator('[data-day-trip]').count(),6);
+  const choices=p.getByRole('region',{name:'How much time do you have?'});
+  assert.equal(await choices.locator('[data-time-choice]').count(),3);
+  assert.equal(await choices.getByRole('link').count(),6);
+  for(const link of await choices.getByRole('link').all())assert.ok((await link.boundingBox()).height>=44);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  if([390,1440].includes(width)){
+   await p.addScriptTag({path:require.resolve('../.local/browser/node_modules/axe-core/axe.min.js')});
+   assert.deepEqual(await p.evaluate(async()=> (await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>v.id)),[]);
+   await p.screenshot({path:'.local/day-trip-choices-'+width+'.png',fullPage:true});
+  }
+  await choices.getByRole('link',{name:/Sarangkot/}).focus();await p.keyboard.press('Enter');await p.waitForURL('**/day-trips/sarangkot');
+  await p.goto(base+'/day-trips');
   assert.equal(await p.locator('#kathmandu [data-day-trip]').count(),3);
   assert.equal(await p.locator('#pokhara [data-day-trip]').count(),3);
   assert.equal(await p.getByText('Nature guide required for international visitors',{exact:true}).count(),2);
@@ -62,6 +74,7 @@ const {chromium}=require('../.local/browser/node_modules/playwright');
   await p.locator('a[href="/photo-credits#day-trips-'+slug+'"]').first().click();
   assert.equal(await p.locator('#day-trips-'+slug).count(),1);
  }
+ await p.goto(base+'/day-trips');await p.getByRole('region',{name:'How much time do you have?'}).getByRole('link',{name:/Nagarjun/}).click();await p.waitForURL('**/day-trips/jamacho');
  await p.goto(base+'/day-trips');await p.getByRole('link',{name:'From Pokhara ↓'}).click();await p.waitForURL('**#pokhara');
  console.log('All six day outlines, park rules and exact photo credits work without JS; city links work.');
  const landscape=await browser.newPage({viewport:{width:667,height:375}});

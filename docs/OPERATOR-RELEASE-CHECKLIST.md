@@ -1,6 +1,6 @@
 # AweEscapes trekking operator and release acceptance checklist
 
-Status: **development preview — not an operating approval**. The owner has authorized continuous independent development on the feature branch, not taking bookings, payments, public indexing, or deployment to an unrelated website. Do not use Neved Holidays identity, supplier agreements, customer records, rates, credentials, logos or contact information. Unknowns remain unknown; record evidence and an approver before marking any gate complete.
+Status: **public editorial site — not an operating approval**. The owner has authorized continuous independent development on the feature branch and the reviewed public editorial indexing policy for aweescapes.com. No bookings, payments, production enquiry activation, unverified commercial pages, staging indexing, or unrelated deployment are authorized. Do not use Neved Holidays identity, supplier agreements, customer records, rates, credentials, logos or contact information. Unknowns remain unknown; record evidence and an approver before marking any gate complete.
 
 ## 1. Operator and route evidence
 
@@ -37,6 +37,11 @@ Five independent route records: Ghorepani & Poon Hill; Annapurna Base Camp; Lang
 - [ ] Preview robots remain noindex; sitemap empty; hosted form disabled and API 503. Test valid, invalid, retry, storage failure and recovery using fictitious information only in local opt-in execution.
 - [ ] Owner reviews preview and remaining open gates. Reconnection of staging access and verified deployment are currently outstanding.
 
-## 4. Production go/no-go — not authorized now
+## 4. Commercial operation go/no-go — not authorized now
 
-Approval of staging is not approval of live activation. Proceed only when route/operator, brand/legal, privacy, payment and delivery gates above are verified. Obtain separate scope for deployment, enquiry activation, domain changes and indexing. Before opening real enquiries, test durable private storage, access restrictions, retries, validation/honeypot, notifications, backup/recovery, deletion and failure visibility. Review operational team responsibilities and confirm consumer-visible receipts describe what was actually received. Do not collect deposits or publish a price without verified terms and separate approval. Validate canonical HTTPS domains, sitemap and robots only after authorized production publication; check Search Console and genuine lead funnel outcomes without exposing personal data.
+Approval of public editorial publishing and indexing is not approval of commercial activation. Preserve the reviewed production editorial allowlist, the separate staging noindex guard and the disabled hosted enquiry service. Proceed only when route/operator, brand/legal, privacy, payment and delivery gates above are verified. Obtain separate scope for deployment, enquiry activation, domain changes and indexing. Before opening real enquiries, test durable private storage, access restrictions, retries, validation/honeypot, notifications, backup/recovery, deletion and failure visibility. Review operational team responsibilities and confirm consumer-visible receipts describe what was actually received. Do not collect deposits or publish a price without verified terms and separate approval. Validate canonical HTTPS domains, sitemap and robots only after authorized production publication; check Search Console and genuine lead funnel outcomes without exposing personal data.
+
+
+## 5. Editorial release checkpoint (January 2, 2027)
+
+The last verified live editorial deployment contains 65 HTML pages and 31 sitemap-eligible editorial paths. The remaining 34 are deliberately excluded; the staging-origin build remains fully noindex. A submitted sitemap and successful live URL eligibility check are not evidence that Google has indexed or ranked the site. Published editorial content, the quote worksheet and the packing checklist are planning aids, not operating products. The latest feature-branch changes await renewed hosting access and a verified deploy; do not infer a live release from a GitHub commit. The operator, contact, privacy, service, emergency-response, pricing and booking gates above remain open.
