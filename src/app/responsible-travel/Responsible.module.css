@@ -1,0 +1,9 @@
+.heroActions { margin-top: 20px; }
+.welfare { scroll-margin-top: 100px; }
+.welfare > p { max-width: 80ch; margin-block: 16px; }
+.welfare > p a { color: #a51e2e; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.checks { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin-block: 24px; }
+.checks > article > div { display: flex; flex-direction: column; }
+.checks > article > div > p:last-child { margin-top: auto; }
+.sourceLinks { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; margin: 12px 0; padding: 0; }
+@media (max-width: 767px) { .checks { grid-template-columns: 1fr; gap: 12px; } }

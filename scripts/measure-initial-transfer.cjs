@@ -1,0 +1,8 @@
+// Fresh browser context, DPR 1, after network idle and a 1.8s observation window.
+// ResourceTiming transfer bytes include headers and compression; not a field CWV measurement.
+// Run from the repository root against a local production build at 127.0.0.1:3193.
+// Optional browser tools: npm install --prefix .local/browser playwright-core axe-core @sparticuz/chromium.
+const {chromium}=require('../.local/browser/node_modules/playwright-core');
+(async()=>{const {default:b}=await import('../.local/browser/node_modules/@sparticuz/chromium/build/index.js'); const browser=await chromium.launch({executablePath:await b.executablePath(),args:b.args.filter(a=>a!=='--disable-web-security')});try{
+for(const [path,width] of [['/',390],['/',1440],['/treks/everest-base-camp',390]]){const p=await browser.newPage({viewport:{width,height:844},deviceScaleFactor:1});let failures=[];p.on('pageerror',e=>failures.push(e.message));await p.goto('http://127.0.0.1:3193'+path,{waitUntil:'networkidle'});await p.waitForTimeout(1800);const result=await p.evaluate(()=>{const r=performance.getEntriesByType('resource');const js=r.filter(e=>e.name.includes('.js')&&e.initiatorType!=='img'),pre=r.filter(e=>new URL(e.name).searchParams.has('_rsc')),img=r.filter(e=>e.initiatorType==='img');const sum=a=>a.reduce((s,e)=>s+e.transferSize,0);return {jsCount:js.length,jsBytes:sum(js),rscCount:pre.length,rscBytes:sum(pre),imageBytes:sum(img),totalBytes:sum(r)+performance.getEntriesByType('navigation')[0].transferSize,overflow:document.documentElement.scrollWidth>innerWidth}});console.log(JSON.stringify({path,width,...result,failures}));await p.close()}
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

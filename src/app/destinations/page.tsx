@@ -1,7 +1,17 @@
 import Link from "next/link";
-import { PageIntro } from "@/components/ui/PageIntro";
-import { ScenePlaceholder } from "@/components/ui/ScenePlaceholder";
-import { DestinationGrid } from "@/components/home/DestinationGrid";
+import { destinations } from "@/data/content";
+import { destinationMedia } from "@/data/homepage-media";
+import { DestinationCard } from "@/components/discovery/DestinationCard";
+import { ConceptNotice, TravelMasthead, PlanningInvitation } from "@/components/discovery/TravelPageElements";
+import styles from "@/components/discovery/Discovery.module.css";
 import { pageMetadata } from "@/lib/seo";
-export const metadata = pageMetadata("Destinations", "Explore Nepal through places, interests, and thoughtful journey ideas.", "/destinations");
-export default function DestinationsPage() { return <><PageIntro eyebrow="Destinations" title="Begin with a place. Leave with a feeling." description="Our first chapter starts in Nepal. Explore places through the experiences you might have there." /><section className="container split"><ScenePlaceholder scene="mountain" label="Nepal destination overview" className="editorial-art" /><div><p className="eyebrow">Our first destination</p><h2>Nepal</h2><p className="lede muted">City discoveries, walking journeys, nature pauses, and a little space between plans.</p><Link href="/destinations/nepal" className="button">Explore Nepal ↗</Link></div></section><DestinationGrid /></>; }
+
+export const metadata = pageMetadata("Nepal trekking regions & destinations", "Discover Kathmandu, Pokhara, Annapurna, Everest and Chitwan around a Nepal trek, with other holiday ideas as a secondary option.", "/destinations");
+export default function DestinationsPage() {
+  return <div className={styles.page}><div className={styles.wrap}>
+    <TravelMasthead title="Explore Nepal, place by place." description="Discover Himalayan trekking regions and the places that help you prepare, rest and experience Nepal beyond the trail." breadcrumbs={[{label:"Destinations"}]} media={destinationMedia["annapurna-region"]} actions={[{href:"/destinations/nepal",label:"Explore Nepal"},{href:"/travel-abroad",label:"Travel abroad",secondary:true}]} />
+    <ConceptNotice>Website preview · Credited location photos show real places, not hosted AweEscapes trips. Journey details, prices and availability are not confirmed.</ConceptNotice>
+    <section className={styles.section}><div className={styles.headingRow}><h2>Discover Nepal</h2><Link className={styles.textLink} href="/destinations/nepal">Explore Nepal →</Link></div><div className={styles.grid}>{destinations.map(destination=><DestinationCard key={destination.slug} destination={destination} />)}</div></section>
+    <PlanningInvitation />
+  </div></div>;
+}

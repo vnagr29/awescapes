@@ -13,7 +13,7 @@ export function ExperienceCategories() {
       <SectionHeading eyebrow="01 / Follow your curiosity" title="Your escape. Your own rhythm." />
       <div className="category-grid">
         {categories.map((category, index) => (
-          <Link className="category" key={category.name} href={`/experiences#${category.mark}`}>
+          <Link className="category" key={category.name} href={`/experiences/${category.slug}`}>
             <div className="category-top">
               <svg viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={categoryPaths[index]} /></svg>
               <span className="number">{category.mark}</span>
@@ -26,3 +26,4 @@ export function ExperienceCategories() {
     </section>
   );
 }
+

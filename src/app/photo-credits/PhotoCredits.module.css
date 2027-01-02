@@ -1,0 +1,9 @@
+.grid {display:grid; gap:18px; margin:24px 0;}
+.card {display:grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap:24px; align-items:start; padding:18px; background:white; border:1px solid #e2e5eb; border-radius:14px; scroll-margin-top:108px;}
+.card:target {border:2px solid #a51e2e; box-shadow:0 0 0 4px #f9d8dd;}
+.thumb {width:100%; aspect-ratio:3/2; height:auto; object-fit:cover; border-radius:9px;}
+.card h2 {font-size:clamp(1.35rem,2.5vw,2rem); margin:4px 0 12px;}
+.card p {margin:0 0 8px; overflow-wrap:anywhere;}
+.card a,.note a {color:#a51e2e; text-decoration:underline; text-underline-offset:3px; display:inline-flex; min-height:44px; align-items:center;}
+.note {font-size:.88rem; color:#535b6d;}
+@media(max-width:767px) {.card {grid-template-columns:1fr;gap:12px;} .thumb {max-width:360px;}}
