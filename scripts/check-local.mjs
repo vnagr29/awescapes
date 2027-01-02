@@ -121,7 +121,7 @@ for (let index = 0; index < routes.length; index++) {
   }
   if (route === "/faqs") {
     for (const section of ["choosing","preparing","arrangements","preview-status"]) assert.ok(html.includes(`id="${section}"`) && html.includes(`href="#${section}"`), "FAQ topic has native anchor");
-    assert.equal((html.match(/data-trek-faq=/g)||[]).length,11,"Eleven trekking FAQ answers in initial HTML");
+    assert.equal((html.match(/data-trek-faq=/g)||[]).length,12,"Twelve trekking FAQ answers in initial HTML");
     for (const phrase of ["Traveling without your own companions", "AweEscapes has no confirmed departures", "No availability, prices or live enquiry delivery", "What is ready on AweEscapes?"]) assert.ok(html.includes(phrase), "FAQ makes operational status explicit");
     for (const href of ["/treks/poon-hill","/guides/nepal-trekking-seasons-permits","/guides/nepal-trekking-arrival","/guides/trekking-packing-checklist","/responsible-travel","/privacy"]) assert.ok(html.includes(`href="${href}"`), "FAQ links further guidance");
   }
@@ -166,6 +166,11 @@ for (let index = 0; index < routes.length; index++) {
     assert.match(html,/This concept is not a trekking itinerary/);
     assert.ok(html.includes('href="/treks/'+(route.includes("annapurna")?"poon-hill":"everest-base-camp")+'"'));
     assert.match(html,/Arrangements to confirm before booking/);
+  }
+  if (route === "/guides/best-short-treks-nepal") {
+    assert.match(html,/id="prepare-fitness"/);
+    assert.match(html,/href="#prepare-fitness"/);
+    for (const text of ["Build a walking habit","Practice different surfaces","Try the gear before travel","Plan consecutive walking days","Fitness is not acclimatization."]) assert.ok(html.includes(text), "First-trek preparation guidance");
   }
   if (route === "/guides/nepal") assert.match(html,/href="\/faqs"/,"Planning hub links FAQ");
   if (route === "/experiences/trekking") assert.match(html,/href="\/faqs#choosing"/,"Route finder links choosing FAQ");

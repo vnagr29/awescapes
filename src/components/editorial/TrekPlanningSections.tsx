@@ -10,6 +10,7 @@ const stages = [
     {href:"/guides/solo-or-group-trekking-nepal", title:"Solo or small-group trekking", description:"Consider group pace, rooming and guided travel styles."},
   ] },
   { id: "prepare-for-the-trail", title: "Prepare for the trail", description: "Check requirements and logistics once you have a route in mind.", links: [
+    {href:"/guides/best-short-treks-nepal#prepare-fitness", title:"Prepare for your first trek", description:"Build walking experience and compare the actual demands of your route."},
     {href:"/guides/nepal-trekking-seasons-permits", title:"Seasons & permit checks", description:"Compare seasonal trade-offs and route-specific permission checks."},
     {href:"/guides/nepal-trekking-seasons-permits#insurance", title:"Travel insurance & rescue checks", description:"Check the route altitude, medical cover and emergency arrangements."},
     {href:"/guides/nepal-trekking-arrival", title:"From landing to trailhead", description:"Plan entry documents, transfers, Lukla access and return buffers."},
