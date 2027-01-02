@@ -754,3 +754,11 @@ and commercial launch restrictions. Live sitemap returned HTTP 200 with 31
 URLs; Hostinger reauthentication is still pending, so prior tested improvement
 commits await publication. This test-only release does not change the existing
 live site.
+
+## 2027-01-02 15:00 Nepal — trek insurance and rescue planning
+- Benchmarked published trek preparation and insurance guidance from Nepal Hiking Team, Ace the Himalaya and Intrepid. The existing seasons and permits guide now answers the insurance question using Nepal Tourism Board, CDC and UK government travel-health references; no named insurer, policy endorsement, price, provider promise or medical assessment. The checklist separates medical/evacuation benefits from non-medical delays and planned helicopter travel, emphasizes the route's maximum elevation and side trips, and asks about authorization, costs, offline information and local emergency arrangements.
+- Four accessible server-rendered advice cards and direct links from all five trek details, route finder, FAQ and both guide hubs; existing indexing allowlist and disabled enquiry behavior unchanged. No new route or dependency.
+- Final production build and hosted smoke passed all 65 pages; SEO crawl checked 3,649 HTML links and six share assets, zero errors, 31 indexable and 34 excluded. Both guide hubs passed link navigation, target and keyboard checks at 320/390/768/1024/1440px; screenshots reviewed for the insurance section at 390 and 1440; no-JS guide jumps and packing navigation passed. The preceding build passed 130 automated A/AA and overflow/runtime checks; subsequent edits were a single added route-finder link and title, with final browser guide tests repeated. No claim of full accessibility conformance.
+- Existing public sitemap verified 31 URLs; authenticated Hostinger connector still requires reconnection. This is tested source only and is not a claim of publication.
+
+- Staging-origin true-flag build and hosted smoke passed all 65 excluded pages with an empty sitemap.

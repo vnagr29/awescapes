@@ -11,6 +11,7 @@ const stages = [
   ] },
   { id: "prepare-for-the-trail", title: "Prepare for the trail", description: "Check requirements and logistics once you have a route in mind.", links: [
     {href:"/guides/nepal-trekking-seasons-permits", title:"Seasons & permit checks", description:"Compare seasonal trade-offs and route-specific permission checks."},
+    {href:"/guides/nepal-trekking-seasons-permits#insurance", title:"Travel insurance & rescue checks", description:"Check the route altitude, medical cover and emergency arrangements."},
     {href:"/guides/nepal-trekking-arrival", title:"From landing to trailhead", description:"Plan entry documents, transfers, Lukla access and return buffers."},
     {href:"/guides/trekking-packing-checklist", title:"Printable packing checklist", description:"Tick off 19 items and download a copy to use offline."},
   ] },

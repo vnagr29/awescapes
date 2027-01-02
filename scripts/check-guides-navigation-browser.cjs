@@ -22,7 +22,7 @@ assert.match(origin,/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/);
           assert.equal(await heading.isVisible(),true);
           const y=await heading.evaluate(e=>e.getBoundingClientRect().top);
           assert.ok(y>=0&&y<400, "Heading visible after anchor: "+y);
-          assert.equal(await page.locator("#"+id).getByRole("link").count(),[4,3,3][i]);
+          assert.equal(await page.locator("#"+id).getByRole("link").count(),[4,4,3][i]);
         }
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
         if([390,1440].includes(width)){
@@ -30,6 +30,14 @@ assert.match(origin,/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/);
           assert.deepEqual(await page.evaluate(async()=> (await axe.run({runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}})).violations.map(v=>v.id)),[]);
           await page.screenshot({path:".local/guide-stages-"+(route.endsWith("nepal")?"nepal":"all")+"-"+width+".png",fullPage:true});
         }
+        await page.getByRole("link",{name:/Travel insurance & rescue checks/}).click();
+        await page.waitForURL("**/guides/nepal-trekking-seasons-permits#insurance");
+        const insurance=page.getByRole("heading",{name:"Do I need travel insurance for trekking in Nepal?"});
+        assert.equal(await insurance.isVisible(),true);
+        assert.equal(await page.locator("#insurance article").count(),4);
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+        if ([390,1440].includes(width)) await page.locator("#insurance").screenshot({path:".local/insurance-"+width+".png"});
+        await page.goto(origin+route);
         await page.getByRole("link",{name:/Compare two trek quotes/}).click();
         await page.waitForURL("**/guides/trek-quote-worksheet#compare-costs");
         assert.equal(await page.locator("#compare-costs").count(),1);

@@ -207,7 +207,11 @@ for (let index = 0; index < routes.length; index++) {
     for (const term of ["Four seasons. Different trade-offs.", "One country, different permissions.", "Khumbu Trek-Card", "Restricted-area authorization", "30 December 2026", "BreadcrumbList", "https://dhm.gov.np/", "https://immigration.gov.np/trekking-permit", "https://epermit.ntnc.org.np/support"]) assert.ok(html.includes(term), `Season guide contains ${term}`);
     for (const slug of ["poon-hill","annapurna-base-camp","langtang-valley","everest-base-camp","manaslu-circuit"]) { assert.ok(html.includes(`id="${slug}"`)); assert.ok(html.includes(`href="/treks/${slug}"`)); }
   }
+  if (route === "/guides/nepal-trekking-seasons-permits") {
+    for (const term of ["id=\"insurance\"", "Do I need travel insurance for trekking in Nepal?", "Treatment and rescue", "Authorization and costs", "Disruption and alternatives", "https://www.cdc.gov/yellow-book/hcp/health-care-abroad/travel-insurance.html", "2 January 2027"]) assert.ok(html.includes(term), "Insurance checklist: " + term);
+  }
   if (route.startsWith("/treks/")) assert.ok(html.includes(`href="/guides/nepal-trekking-seasons-permits#${route.split("/").pop()}"`), "Route links to its permit checks");
+  if (route.startsWith("/treks/") || ["/faqs","/guides/nepal","/experiences/trekking"].includes(route)) assert.ok(html.includes('href="/guides/nepal-trekking-seasons-permits#insurance"'),"Link to insurance checklist: "+route);
   if (["/guides/nepal","/experiences/trekking","/guides/trekking-packing-checklist"].includes(route)) assert.match(html,/href="\/guides\/nepal-trekking-seasons-permits"/,"Season guide linked from relevant planning pages");
   if (route === "/guides/nepal-trekking-arrival") {
     for (const term of ["From landing to trailhead.", "Four steps around the trek.", "Five trails, different ways in.", "Ramechhap", "Before you confirm a quote.", "30 December 2026", "BreadcrumbList", "https://immigration.gov.np/visa-information", "https://taraair.com/"]) assert.ok(html.includes(term), `Arrival guide contains ${term}`);
