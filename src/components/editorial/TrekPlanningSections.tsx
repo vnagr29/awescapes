@@ -13,6 +13,7 @@ const stages = [
     {href:"/guides/nepal-trekking-seasons-permits", title:"Seasons & permit checks", description:"Compare seasonal trade-offs and route-specific permission checks."},
     {href:"/guides/nepal-trekking-seasons-permits#insurance", title:"Travel insurance & rescue checks", description:"Check the route altitude, medical cover and emergency arrangements."},
     {href:"/guides/nepal-trekking-arrival", title:"From landing to trailhead", description:"Plan entry documents, transfers, Lukla access and return buffers."},
+    {href:"/guides/nepal-trekking-arrival#teahouses", title:"What to expect in teahouses", description:"Check rooms, meals, bathrooms, charging and costs."},
     {href:"/guides/trekking-packing-checklist", title:"Printable packing checklist", description:"Tick off 19 items and download a copy to use offline."},
   ] },
   { id: "before-you-book", title: "Before you book", description: "Compare written proposals and check what your operator will actually provide.", links: [

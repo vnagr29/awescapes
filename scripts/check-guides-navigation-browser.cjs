@@ -22,7 +22,7 @@ assert.match(origin,/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/);
           assert.equal(await heading.isVisible(),true);
           const y=await heading.evaluate(e=>e.getBoundingClientRect().top);
           assert.ok(y>=0&&y<400, "Heading visible after anchor: "+y);
-          assert.equal(await page.locator("#"+id).getByRole("link").count(),[4,4,3][i]);
+          assert.equal(await page.locator("#"+id).getByRole("link").count(),[4,5,3][i]);
         }
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
         if([390,1440].includes(width)){
@@ -38,6 +38,19 @@ assert.match(origin,/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/);
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
         if ([390,1440].includes(width)) await page.locator("#insurance").screenshot({path:".local/insurance-"+width+".png"});
         await page.goto(origin+route);
+        await page.getByRole("link",{name:/What to expect in teahouses/}).click();
+        await page.waitForURL("**/guides/nepal-trekking-arrival#teahouses");
+        const lodge=page.locator("#teahouses");
+        assert.equal(await lodge.getByRole("heading",{name:"What are Nepal trekking teahouses like?"}).count(),1);
+        assert.equal(await lodge.locator("article").count(),4);
+        assert.equal(await lodge.getByRole("link",{name:"Nepal Tourism Board accommodation guidance"}).getAttribute("href"),"https://trade.ntb.gov.np/travel-essentials/accommodations/");
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+        if ([390,1440].includes(width)) {
+          await page.addScriptTag({path:require.resolve("../.local/browser/node_modules/axe-core/axe.min.js")});
+          assert.deepEqual(await page.evaluate(async()=> (await axe.run({runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}})).violations.map(v=>v.id)),[]);
+          await lodge.screenshot({path:".local/teahouses-"+width+".png"});
+        }
+        await page.goto(origin+route);
         await page.getByRole("link",{name:/Compare two trek quotes/}).click();
         await page.waitForURL("**/guides/trek-quote-worksheet#compare-costs");
         assert.equal(await page.locator("#compare-costs").count(),1);
@@ -52,6 +65,10 @@ assert.match(origin,/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/);
     await page.waitForURL("**#prepare-for-the-trail");
     await page.getByRole("link",{name:/Printable packing checklist/}).click();
     await page.waitForURL("**/guides/trekking-packing-checklist");
+    await page.goto(origin+"/guides/nepal");
+    await page.getByRole("link",{name:/What to expect in teahouses/}).click();
+    await page.waitForURL("**/guides/nepal-trekking-arrival#teahouses");
+    assert.equal(await page.locator("#teahouses article").count(),4);
     await page.goto(origin+"/guides#before-you-pack");
     assert.equal(await page.locator("#before-you-pack").count(),1);
     await page.close(); console.log("No-JS jump, packing navigation, existing guide card anchor PASS");

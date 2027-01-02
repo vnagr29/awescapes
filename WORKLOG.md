@@ -762,3 +762,10 @@ live site.
 - Existing public sitemap verified 31 URLs; authenticated Hostinger connector still requires reconnection. This is tested source only and is not a claim of publication.
 
 - Staging-origin true-flag build and hosted smoke passed all 65 excluded pages with an empty sitemap.
+
+## 2027-01-02 17:00 Nepal — practical teahouse accommodation questions
+
+- Benchmark: Intrepid's youth-focused Everest and Langtang travel notes answer accommodation and connectivity questions; Nepal Tourism Board accommodation and trekking guides support the general distinction between lodges/teahouses and camping. Added original editorial section to the existing arrival guide covering rooms and warmth, food and safe-water arrangements, bathrooms, charging/connectivity and separate costs. Four concrete questions help compare actual overnight arrangements. No claimed AweEscapes accommodation, meals, facilities, prices, or inventory.
+- Added direct links from the five trek details, both planning hubs and the FAQ, with an in-page jump; reused the approved existing responsive card system. No new page, dependency, indexing list or commercial behavior.
+- Production build and hosted smoke passed all 65 pages; SEO audit 3,661 links and six share assets, zero errors, 31 reviewed eligible/34 excluded. True-flag staging build and 65-page hosted smoke passed all noindex/empty sitemap and zero SEO errors. Both guide hubs passed keyboard jumps, link/anchor navigation and no overflow/page errors at 320/390/768/1024/1440; accommodation cards, references and no-JS navigation verified, automated axe A/AA zero at 390/1440, mobile and desktop section screenshots reviewed. Not a full accessibility certification.
+- Public sitemap remains 31; the Hostinger connector still requires reauthentication. This tested branch iteration is not a public release.
