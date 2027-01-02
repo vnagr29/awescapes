@@ -1,6 +1,6 @@
 # AweEscapes: premium Nepal trekking launch roadmap
 
-Owner direction, 30 December 2026: develop continuously until the independent AweEscapes brand is competitive with established trekking websites. Its primary audience is young, Gen Z visitors interested in Nepal trekking and adventure. It is not affiliated with other travel businesses. Maintain the approved modern, energetic discovery design; shift hierarchy from generic inbound/outbound holidays to trekking. Preserve existing routes and useful content while working towards launch readiness. The staging site is a preview: no live enquiry delivery, indexing, pricing, departures or operator commitments until independently verified and authorized.
+Owner direction, 30 December 2026: develop continuously until the independent AweEscapes brand is competitive with established trekking websites. Its primary audience is young, Gen Z visitors interested in Nepal trekking and adventure. It is not affiliated with other travel businesses. Maintain the approved modern, energetic discovery design; shift hierarchy from generic inbound/outbound holidays to trekking. Preserve existing routes and useful content while working towards launch readiness. The staging site remains a noindex preview; the owner-approved public editorial allowlist on aweescapes.com may be indexed, but live enquiry delivery, pricing, departures and operator commitments remain unavailable until independently verified and authorized.
 
 ## Benchmarks (reviewed 30 December 2026)
 

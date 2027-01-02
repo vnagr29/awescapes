@@ -45,3 +45,12 @@ Approval of public editorial publishing and indexing is not approval of commerci
 ## 5. Editorial release checkpoint (January 2, 2027)
 
 The last verified live editorial deployment contains 65 HTML pages and 31 sitemap-eligible editorial paths. The remaining 34 are deliberately excluded; the staging-origin build remains fully noindex. A submitted sitemap and successful live URL eligibility check are not evidence that Google has indexed or ranked the site. Published editorial content, the quote worksheet and the packing checklist are planning aids, not operating products. The latest feature-branch changes await renewed hosting access and a verified deploy; do not infer a live release from a GitHub commit. The operator, contact, privacy, service, emergency-response, pricing and booking gates above remain open.
+
+### Full-site automated accessibility evidence (January 2, 11:00 Nepal)
+
+Run `node scripts/check-site-accessibility-browser.cjs` against a local hosted-mode
+production build (instructions in README). The first full sweep checked 65 pages
+at 390 and 1440 CSS pixels, 130 page/viewport combinations, with no axe WCAG
+2/2.1 A/AA violations, horizontal overflow, or runtime page errors. This evidence
+does not check all manual WCAG criteria or prove real-device accessibility;
+the remaining operational and publishing gates are unchanged.

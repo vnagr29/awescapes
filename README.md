@@ -133,3 +133,25 @@ See `docs/IMPLEMENTATION.md` for decisions and local inquiry details.
 ## December 2026 design review
 
 The original photo-led homepage and consistent experience, destination, overseas, story/guide and planning templates are implemented in this review branch. Next.js is pinned at 16.5.3. See [staging notes](docs/STAGING.md) for the separate Hostinger preview and security/indexing settings. The temporary site is not a confirmed travel service: images and journeys are labeled concepts. Enquiry saving is enabled during local development or explicit local-production testing only; hosted submissions are disabled.
+
+### Full-site browser regression sweep
+
+After installing the project's dependencies, prepare optional QA dependencies
+in the ignored local folder (no production dependency changes):
+```sh
+npm install --prefix .local/browser --no-audit --no-fund playwright axe-core @sparticuz/chromium
+NEXT_PUBLIC_SITE_URL=https://aweescapes.com NEXT_PUBLIC_INDEXABLE=true ENABLE_LOCAL_INQUIRIES=false npm run build:hostinger
+npm run start -- --hostname 127.0.0.1 --port 3193
+```
+
+In another local shell, run:
+```sh
+TEST_ORIGIN=http://127.0.0.1:3193 node scripts/check-site-accessibility-browser.cjs
+```
+
+The script only opens loopback URLs and checks the linked 65 HTML pages at
+390 and 1440 CSS px; optionally set `TEST_WIDTHS=320,390,768,1440`.
+It separately includes the deliberately unlinked review placeholder. This is
+an automated accessibility/overflow/runtime regression check, not a substitute
+for manual assistive-technology and real-device acceptance. It does not submit
+forms. Update `EXPECTED_PAGES` only when the intentional page inventory changes.

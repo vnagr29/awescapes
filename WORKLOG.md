@@ -732,3 +732,25 @@ Added a source-reviewed, original guide comparing three guided travel arrangemen
 - Production webpack build and hosted smoke passed all 65 pages, 31 reviewed indexable and 34 excluded paths; SEO crawl 3,635 links and six share images, zero distinct errors. Staging-origin true-flag build and smoke also passed, all 65 noindex and empty sitemap.
 - Browser QA at 320/390/768/1024/1440px: all six chooser links, 44px minimum targets, keyboard navigation to Sarangkot, city jumps, Jamacho route/access/fees, prefilled planner, no overflow, and landscape toolbar fallback. Automated axe WCAG A/AA zero findings on the collection and Jamacho at 390/1440px, screenshots reviewed. No-JS chooser and all six route outlines and source credits passed.
 - Reconciled the operator release checklist with the approved public editorial-only indexing scope. Actual legal/operating details, safety and commercial terms remain unverified; hosted enquiries disabled. Public sitemap confirmed 31 paths. Hostinger connector requires reauthentication: this is a tested source change, not a public deployment.
+
+## 2027-01-02 — 11:00 Nepal, full-site accessibility release gate
+
+Added a repeatable production-browser accessibility sweep that follows all local
+HTML route links from the homepage, separately seeds the intentional noindex
+reviews placeholder, and checks each discovered page at 390 and 1440 CSS px.
+The sweep checks HTTP 200, main H1, WCAG 2/2.1 A/AA axe violations, page-level
+horizontal overflow, runtime errors, and exactly 65 distinct pages. A fresh
+production build of parent 0365414 completed; all 130 page/viewport checks
+reported zero violations, overflow, or page errors. Production smoke checks
+covered all 65 pages and disabled hosted enquiries; the SEO crawl checked
+3,635 internal links, six social assets, 31 approved indexable paths and 34
+deliberately excluded paths with zero distinct errors. These are automated
+local Chromium observations, not a claim of complete WCAG conformance; real
+devices, assistive technology, keyboard workflows, and manual visual review
+remain distinct acceptance checks. No public-facing code, indexing scope,
+commercial functions, or operating claims changed. Corrected outdated top-level
+documentation to distinguish public editorial indexing from staging noindex
+and commercial launch restrictions. Live sitemap returned HTTP 200 with 31
+URLs; Hostinger reauthentication is still pending, so prior tested improvement
+commits await publication. This test-only release does not change the existing
+live site.
