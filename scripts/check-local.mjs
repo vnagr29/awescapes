@@ -121,13 +121,16 @@ for (let index = 0; index < routes.length; index++) {
   }
   if (route === "/faqs") {
     for (const section of ["choosing","preparing","arrangements","preview-status"]) assert.ok(html.includes(`id="${section}"`) && html.includes(`href="#${section}"`), "FAQ topic has native anchor");
-    assert.equal((html.match(/data-trek-faq=/g)||[]).length,10,"Ten trekking FAQ answers in initial HTML");
+    assert.equal((html.match(/data-trek-faq=/g)||[]).length,11,"Eleven trekking FAQ answers in initial HTML");
     for (const phrase of ["Traveling without your own companions", "AweEscapes has no confirmed departures", "No availability, prices or live enquiry delivery", "What is ready on AweEscapes?"]) assert.ok(html.includes(phrase), "FAQ makes operational status explicit");
     for (const href of ["/treks/poon-hill","/guides/nepal-trekking-seasons-permits","/guides/nepal-trekking-arrival","/guides/trekking-packing-checklist","/responsible-travel","/privacy"]) assert.ok(html.includes(`href="${href}"`), "FAQ links further guidance");
   }
   if (route === "/responsible-travel") {
     assert.equal((html.match(/<strong>Ask before booking:<\/strong>/g)||[]).length,5,"Five responsible-travel operator questions");
     assert.match(html,/not claims of AweEscapes operating practices/);
+    assert.match(html,/id="porter-welfare"/);
+    assert.equal((html.match(/<strong>Ask:<\/strong>/g)||[]).length,4,"Four guide and porter welfare questions");
+    assert.match(html,/www.ippg.net\/tx\/guidelines\//);
     assert.match(html,/trade.ntb.gov.np\/travel-essentials\/responsible-tourism/);
   }
   if (route === "/guides") {

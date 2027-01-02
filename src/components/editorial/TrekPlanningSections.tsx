@@ -19,6 +19,7 @@ const stages = [
   { id: "before-you-book", title: "Before you book", description: "Compare written proposals and check what your operator will actually provide.", links: [
     {href:"/guides/trek-quote-worksheet", title:"Printable trek quote worksheet", description:"Record stages, overnight heights, inclusions and operator questions."},
     {href:"/guides/trek-quote-worksheet#compare-costs", title:"Compare two trek quotes", description:"Use the anonymous browser-local cost comparison tool."},
+    {href:"/responsible-travel#porter-welfare", title:"Guide and porter welfare", description:"Ask about total loads, equipment, pay and support."},
     {href:"/faqs", title:"Questions before you trek", description:"Find practical answers about safety, preparation and arrangements."},
   ] },
 ] as const;
